@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>نوور – قورئانی پیرۆز</title>
+<title>قورئانی پیرۆز</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap">
 <style>
-:root{--bg:#06100f;--bg2:#0e2a27;--card:#0b1f1c;--ink:#eee8d6;--mute:#93a8a2;--gold:#d9b26a;--gold-dim:rgba(217,178,106,.25);--paper:#f3ecdc;--paper-edge:#dfd4bc;--page-ink:#111;--green-line:#16a34a;--border:#23423d;color-scheme:dark}
+:root{--bg:#06100f;--bg2:#0e2a27;--card:#0b1f1c;--ink:#eee8d6;--mute:#93a8a2;--gold:#d9b26a;--gold-dim:rgba(217,178,106,.25);--paper:#E8F0E6;--paper-edge:#d2dfd0;--page-ink:#111;--page-header:#5a4210;--page-box:rgba(255,255,255,.68);--green-line:#16a34a;--border:#23423d;color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;min-height:100vh;padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(64px + env(safe-area-inset-bottom,0px));background:radial-gradient(110% 65% at 50% 0%,var(--bg2),var(--bg) 72%) var(--bg);color:var(--ink);font:400 18px/1.7 "Noto Naskh Arabic",Amiri,serif}
@@ -38,6 +38,10 @@ input:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-dim);outlin
 .go:active{transform:scale(.98)}
 .top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px;flex-wrap:wrap}
 .top h2{margin:0;font:700 21px Amiri,serif;color:var(--gold)}
+.top-user{display:flex;align-items:center;gap:10px}
+.mini-avatar{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--gold);background:#14221d;overflow:hidden;display:grid;place-items:center;flex:none;cursor:pointer;padding:0}
+.mini-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.mini-avatar span{font:700 16px Amiri,serif;color:var(--gold)}
 .top-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .chip{background:rgba(14,42,39,.72);border:1px solid var(--border);border-radius:999px;padding:6px 14px;font-size:14px;transition:background .2s,border-color .2s}
 .chip:hover,.chip.active{border-color:var(--gold);background:rgba(217,178,106,.18)}
@@ -65,31 +69,31 @@ details[open] summary{margin-bottom:12px}
 .nm small{display:block;font-size:13px;color:var(--mute);font-weight:400}
 .ct{color:var(--mute);font-size:14px}
 .reader-tools{display:flex;gap:7px;justify-content:center;margin-bottom:10px;flex-wrap:wrap}
-.paper-themes{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.paper-themes{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
 .paper-themes span{font-size:13px;color:var(--mute)}
-.swatch{width:25px;height:25px;border-radius:50%;border:2px solid var(--border);padding:0;transition:transform .15s,border-color .2s}
+.swatch{width:28px;height:28px;border-radius:50%;border:2px solid var(--border);padding:0;transition:transform .15s,border-color .2s}
 .swatch.active{border-color:var(--gold);transform:scale(1.16);box-shadow:0 0 0 2px rgba(217,178,106,.35)}
 /* لاپەڕەی مصحەف */
-.page{--fz:26px;position:relative;overflow:hidden;background:linear-gradient(90deg,var(--paper-edge),var(--paper) 6%,var(--paper) 94%,var(--paper-edge));touch-action:pan-y;color:var(--page-ink);border:0;border-radius:6px;padding:0 0 10px;min-height:70vh;box-shadow:0 0 0 3px #0b1f1c,0 0 0 5px #b8903f,0 0 0 9px #0b1f1c,0 0 0 10px #8a6a26,0 24px 50px #000a;font:400 var(--fz)/2.15 Amiri,serif;text-align:justify;text-align-last:center;transform-origin:left center;transition:background .6s ease}
+.page{--fz:26px;position:relative;overflow:hidden;background:linear-gradient(90deg,var(--paper-edge),var(--paper) 6%,var(--paper) 94%,var(--paper-edge));touch-action:pan-y;color:var(--page-ink);border:0;border-radius:6px;padding:0 0 10px;min-height:70vh;box-shadow:0 0 0 3px #0b1f1c,0 0 0 5px #b8903f,0 0 0 9px #0b1f1c,0 0 0 10px #8a6a26,0 24px 50px #000a;font:400 var(--fz)/2.15 Amiri,serif;text-align:justify;text-align-last:center;transform-origin:left center;transition:background .3s ease,color .3s ease}
 .page.flip{animation:flip .45s ease-out}
 @keyframes flip{from{transform:perspective(1200px) rotateY(35deg);opacity:.3}to{transform:none;opacity:1}}
 .page .inner{margin:0 10px 10px;padding:10px 14px;border:2px solid #b8903f;outline:1px solid #b8903f;outline-offset:3px;border-radius:4px;min-height:58vh}
-.mh{display:flex;justify-content:space-between;align-items:center;margin:10px 10px 12px;padding:4px 12px;font:700 17px Amiri,serif;color:#5a4210;border-bottom:2px solid #b8903f;background:linear-gradient(90deg,transparent,rgba(184,144,63,.25),transparent)}
-.pn{display:grid;place-items:center;width:46px;height:46px;margin:16px auto 6px;border:2px solid #b8903f;border-radius:50%;font:700 18px Amiri,serif;color:#5a4210;background:rgba(255,255,255,.55);outline:3px double #b8903f;outline-offset:2px;text-align-last:auto}
+.mh{display:flex;justify-content:space-between;align-items:center;margin:10px 10px 12px;padding:4px 12px;font:700 17px Amiri,serif;color:var(--page-header);border-bottom:2px solid #b8903f;background:linear-gradient(90deg,transparent,rgba(184,144,63,.25),transparent)}
+.pn{display:grid;place-items:center;width:46px;height:46px;margin:16px auto 6px;border:2px solid #b8903f;border-radius:50%;font:700 18px Amiri,serif;color:var(--page-header);background:var(--page-box);outline:3px double #b8903f;outline-offset:2px;text-align-last:auto}
 .surah-progress-track{position:relative;width:100%;height:6px;background:rgba(22,163,74,.16);border-radius:999px;margin:0 0 14px;overflow:hidden}
 .surah-progress-bar{height:100%;width:0%;background:linear-gradient(90deg,#15803d,#22c55e,#4ade80);border-radius:999px;box-shadow:0 0 10px rgba(34,197,94,.55);transition:width .25s linear}
 .page-green-marker{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(22,163,74,.18)}
 .page-green-marker-fill{height:100%;width:0%;background:var(--green-line);transition:width .25s linear}
-.banner{text-align:center;border:2px solid #b8903f;border-radius:12px;padding:4px 12px;margin:8px 0 12px;background:rgba(255,255,255,.68);font:700 26px Amiri,serif;color:#111}
-.bs{text-align:center;color:#181818;margin:6px 0 14px;font-size:.9em}
+.banner{text-align:center;border:2px solid #b8903f;border-radius:12px;padding:4px 12px;margin:8px 0 12px;background:var(--page-box);font:700 26px Amiri,serif;color:var(--page-ink)}
+.bs{text-align:center;color:var(--page-ink);margin:6px 0 14px;font-size:.9em}
 .v{border-radius:6px;color:var(--page-ink);transition:background .2s,box-shadow .2s}
-.v.reading-now{background:rgba(34,197,94,.2);box-shadow:inset 0 -3px 0 var(--green-line)}
+.v.reading-now{background:rgba(34,197,94,.25);box-shadow:inset 0 -3px 0 var(--green-line)}
 .w{cursor:pointer;border-radius:5px;padding:0 1px;color:var(--page-ink)}
 .w:hover,.w.sel,.v.sel{background:rgba(217,178,106,.45)}
-.no{cursor:pointer;display:inline-grid;place-items:center;min-width:1.55em;height:1.55em;margin:0 .25em;border:1.5px solid #785a1c;border-radius:50%;font-size:.55em;color:#111;line-height:1;vertical-align:middle;background:rgba(255,255,255,.68)}
+.no{cursor:pointer;display:inline-grid;place-items:center;min-width:1.55em;height:1.55em;margin:0 .25em;border:1.5px solid #9e7b2f;border-radius:50%;font-size:.55em;color:var(--page-ink);line-height:1;vertical-align:middle;background:var(--page-box)}
 .no.bm-on{background:#16a34a;border-color:#15803d;color:#fff}
-.inline-tr{display:block;font:400 16px/1.85 "Noto Naskh Arabic",serif;color:#141414;background:rgba(255,255,255,.68);border-right:3px solid #16a34a;padding:6px 12px;margin:6px 0 14px;border-radius:6px;text-align:right;text-align-last:right}
-.loading{text-align:center;padding:50px 10px;color:#111;font:600 18px "Noto Naskh Arabic",serif}
+.inline-tr{display:block;font:400 16px/1.85 "Noto Naskh Arabic",serif;color:var(--page-ink);background:var(--page-box);border-right:3px solid #16a34a;padding:6px 12px;margin:6px 0 14px;border-radius:6px;text-align:right;text-align-last:right}
+.loading{text-align:center;padding:50px 10px;color:var(--page-ink);font:600 18px "Noto Naskh Arabic",serif}
 .hint{color:var(--mute);font-size:14px;text-align:center;margin:14px 0 0}
 .nav{display:flex;justify-content:space-between;align-items:center;margin-top:16px;color:var(--mute)}
 .nav button{background:rgba(14,42,39,.75);border:1px solid var(--border);border-radius:999px;padding:9px 24px;color:var(--ink)}
@@ -101,11 +105,13 @@ details[open] summary{margin-bottom:12px}
 .sheet .tr{color:var(--ink);text-align:center;margin:8px 0 12px;font-size:17px}
 .note{color:var(--mute);font-size:13px;text-align:center;margin:0 0 12px}
 .prof-top-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.prof-avatar-wrap{position:relative;width:112px;height:112px;margin:6px auto 12px;display:grid;place-items:center}
+.prof-avatar-wrap{position:relative;width:116px;height:116px;margin:6px auto 8px;display:grid;place-items:center}
 .prof-ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--gold) var(--prog,8%),rgba(255,255,255,.14) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px))}
-.prof-avatar-btn{width:94px;height:94px;border-radius:50%;padding:0;border:2px solid rgba(217,178,106,.45);background:#14221d;overflow:hidden;display:grid;place-items:center}
+.prof-avatar-btn{width:96px;height:96px;border-radius:50%;padding:0;border:2px solid rgba(217,178,106,.55);background:#14221d;overflow:hidden;display:grid;place-items:center;position:relative}
 .prof-avatar-btn img{width:100%;height:100%;object-fit:cover;display:block}
-.prof-avatar-placeholder{font:700 32px Amiri,serif;color:var(--gold)}
+.prof-avatar-placeholder{font:700 34px Amiri,serif;color:var(--gold)}
+.prof-cam-badge{position:absolute;bottom:2px;right:2px;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#191306;display:grid;place-items:center;font-size:14px;border:2px solid #0c1310;box-shadow:0 4px 10px rgba(0,0,0,.5)}
+.prof-photo-actions{display:flex;justify-content:center;gap:8px;margin-bottom:8px}
 .prof-name-display{text-align:center;font:700 24px "Noto Naskh Arabic",serif;color:var(--ink);margin:2px 0 14px}
 .prof-card{background:linear-gradient(145deg,rgba(168,134,72,.18),rgba(40,34,22,.45));border:1px solid rgba(217,178,106,.35);border-radius:16px;padding:14px;margin-bottom:12px}
 .prof-card-head{display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--gold);margin-bottom:10px;font-size:16px}
@@ -132,9 +138,9 @@ details[open] summary{margin-bottom:12px}
 select{font:inherit;color:var(--ink);background:#091917;border:1px solid var(--border);border-radius:13px;padding:8px 12px;max-width:100%}
 .hw{border-radius:5px;padding:0 1px;color:transparent;transition:color .25s}
 .hw.ok{color:var(--page-ink)}
-.hw.miss{color:#b91c1c}
+.hw.miss{color:#ef4444}
 #hzPage.peek .hw{color:var(--page-ink)}
-#hzPage.peek .hw.miss{color:#b91c1c}
+#hzPage.peek .hw.miss{color:#ef4444}
 #hzPage .no{cursor:default}
 .hz-hear{min-height:40px;margin:12px 0 4px;padding:8px 12px;border:1px dashed var(--border);border-radius:12px;color:var(--mute);font-size:15px;text-align:center;direction:rtl}
 .hz-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0;text-align:center}
@@ -158,18 +164,18 @@ select{font:inherit;color:var(--ink);background:#091917;border:1px solid var(--b
       <button type="button" class="auth-tab" id="tabLogin">چوونەژوورەوە</button>
     </div>
     <form class="auth-form" id="registerForm">
-      <input type="text" id="regName" placeholder="ناوی تۆ بنووسە..." maxlength="28" required>
+      <input type="text" id="regName" placeholder="ناوی خۆت بنووسە" maxlength="19" required>
       <div class="gender-row">
-        <button type="button" class="gender-btn active" id="genderMale">کوڕ (کاک)</button>
-        <button type="button" class="gender-btn" id="genderFemale">کچ (خاتوون)</button>
+        <button type="button" class="gender-btn active" id="genderMale">(بەرێز)</button>
+        <button type="button" class="gender-btn" id="genderFemale">(خاتوون)</button>
       </div>
-      <input type="password" id="regPass" inputmode="numeric" pattern="\d{6}" maxlength="6" placeholder="پاسۆردی ٦ ژمارەیی (نموونە: 123456)" required>
+      <input type="password" id="regPass" inputmode="numeric" pattern="\d{6}" maxlength="6" placeholder="وشەی نهێنی" required>
       <p class="auth-msg" id="regMsg"></p>
       <button type="submit" class="go">دروستکردنی ئەژمار و چوونەژوورەوە</button>
     </form>
     <form class="auth-form" id="loginForm" hidden>
-      <input type="text" id="loginName" placeholder="ناو یان ئەژمار بنووسە..." required>
-      <input type="password" id="loginPass" inputmode="numeric" maxlength="6" placeholder="پاسۆرد بنووسە..." required>
+      <input type="text" id="loginName" placeholder="ناوی خۆت بینوسە" required>
+      <input type="password" id="loginPass" inputmode="numeric" maxlength="6" placeholder="وشەی نهێنی" required>
       <p class="auth-msg" id="loginMsg"></p>
       <button type="submit" class="go">چوونەژوورەوە</button>
     </form>
@@ -178,9 +184,15 @@ select{font:inherit;color:var(--ink);background:#091917;border:1px solid var(--b
 
 <section id="home">
   <div class="top">
-    <h2 id="hi"></h2>
+    <div class="top-user">
+      <button type="button" class="mini-avatar" id="homeAvatarBtn" title="پرۆفایل">
+        <img id="homeAvatarImg" alt="Profile" hidden>
+        <span id="homeAvatarLetter"></span>
+      </button>
+      <h2 id="hi"></h2>
+    </div>
     <div class="top-actions">
-      <button class="chip boss" id="adminBtn" hidden>سەرۆک (ئەژمارەکان)</button>
+      <button class="chip boss" id="adminBtn" hidden>(ئەژمارەکان)</button>
       <button class="chip active" id="profileBtn">پرۆفایل</button>
       <button class="chip" id="logoutBtn">دەرچوون</button>
     </div>
@@ -188,22 +200,22 @@ select{font:inherit;color:var(--ink);background:#091917;border:1px solid var(--b
   <button class="cont" id="cont" hidden><span id="contText"></span><span>←</span></button>
   <div class="bookrow">
     <button class="bk big" id="book" aria-label="قورئان بکەرەوە">
-      <span class="tg">١١٤ سوورەت</span>
+      <span class="tg">گوێ بگرە</span>
       <span class="bt">القرآن الكريم</span>
-      <span class="bc">٦٠٤ لاپەڕە</span>
+      <span class="bc">بیخوينەوە</span>
       <i class="ln"></i><i class="ln"></i><i class="ln"></i>
     </button>
-    <button class="bk big hifz" id="hifzBook" aria-label="لەبەرکردن بە مایکرۆفۆن">
-      <span class="tg">مایکرۆفۆن</span>
+    <button class="bk big hifz" id="hifzBook" aria-label="بە دەنگ بیڵێ">
+      <span class="tg">هیچ شتيک یار نیە</span>
       <span class="bt">لەبەرکردن</span>
       <span class="mic">🎙</span>
-      <span class="bc">تۆ بیڵێوە، من دەینووسم</span>
+      <span class="bc">تۆ بیڵێوە من دەینووسم</span>
       <i class="ln"></i><i class="ln"></i>
     </button>
   </div>
-  <details open>
-    <summary>فەهرەستی سوورەتەکان (١١٤)</summary>
-    <input type="search" id="q" placeholder="بگەڕێ: ناوی سوورەت یان ژمارە (نموونە: کهف یان 18)" aria-label="گەڕان">
+  <details>
+    <summary>پێڕستی سوورەتەکان</summary>
+    <input type="search" id="q" placeholder="بگەڕێ: ناوی سوورەت یان ژمارەی بنوسە" aria-label="گەڕان">
     <div id="list"></div>
   </details>
   <details id="bmBox" hidden>
@@ -219,21 +231,18 @@ select{font:inherit;color:var(--ink);background:#091917;border:1px solid var(--b
     <button class="chip" id="tv">وەرگێڕان</button>
   </div>
   <div class="reader-tools">
-    <button class="chip playing" id="reciteBtn">ڕاگرتنی خوێندنەوە ⏸</button>
+    <button class="chip playing" id="reciteBtn">راگرتن ⏸</button>
     <button class="chip" id="voiceLangBtn">زمانی دەنگ: عەرەبی</button>
     <button class="chip" id="fontPlus">گەورەکردن +</button>
     <button class="chip" id="fontMinus">بچووککردن -</button>
   </div>
   <div class="paper-themes" aria-label="ڕەنگی کاغەزی قورئان">
     <span>ڕەنگی کاغەز:</span>
-    <button type="button" class="swatch active" data-paper="#f3ecdc" data-edge="#dfd4bc" style="background:#f3ecdc"></button>
-    <button type="button" class="swatch" data-paper="#e9f2ea" data-edge="#cfe0d1" style="background:#e9f2ea"></button>
-    <button type="button" class="swatch" data-paper="#e8eff6" data-edge="#cedbe9" style="background:#e8eff6"></button>
-    <button type="button" class="swatch" data-paper="#f5e9ec" data-edge="#e4cfd5" style="background:#f5e9ec"></button>
-    <button type="button" class="swatch" data-paper="#f2ede2" data-edge="#dcd3c0" style="background:#f2ede2"></button>
-    <button type="button" class="swatch" data-paper="#e9f3f2" data-edge="#cde0de" style="background:#e9f3f2"></button>
-    <button type="button" class="swatch" data-paper="#f4ece2" data-edge="#e2d5c4" style="background:#f4ece2"></button>
-    <button type="button" class="swatch" data-paper="#eceaf5" data-edge="#d4d0e6" style="background:#eceaf5"></button>
+    <button type="button" class="swatch active" title="ئارامبەخش بۆ چاو" data-paper="#E8F0E6" data-edge="#d2dfd0" style="background:#E8F0E6"></button>
+    <button type="button" class="swatch" title="سپی" data-paper="#FFFFFF" data-edge="#e5e5e5" style="background:#FFFFFF"></button>
+    <button type="button" class="swatch" title="شینی ئاسمانی" data-paper="#87CEEB" data-edge="#70b9d8" style="background:#87CEEB"></button>
+    <button type="button" class="swatch" title="کرێم" data-paper="#F5EBD6" data-edge="#e4d6b9" style="background:#F5EBD6"></button>
+    <button type="button" class="swatch" title="ڕەش" data-paper="#000000" data-edge="#181818" style="background:#000000"></button>
   </div>
   <div class="surah-progress-track" aria-hidden="true"><div class="surah-progress-bar" id="progressBar"></div></div>
   <div class="page" id="page"></div>
@@ -241,7 +250,7 @@ select{font:inherit;color:var(--ink);background:#091917;border:1px solid var(--b
   <div class="nav">
     <button id="nx">لاپەڕەی دواتر ←</button>
     <span id="pi"></span>
-    <button id="pv">→ لاپەڕەی پێشتر</button>
+    <button id="pv">→ لاپەڕەی دواوە</button>
   </div>
 </section>
 
@@ -249,11 +258,11 @@ select{font:inherit;color:var(--ink);background:#091917;border:1px solid var(--b
   <div class="top">
     <button class="chip" id="hzBack">گەڕانەوە</button>
     <h2 id="hzTitle">لەبەرکردن</h2>
-    <button class="chip" id="hzPeek">👁 تێڕوانین</button>
+    <button class="chip" id="hzPeek">بینینی وشەکان</button>
   </div>
   <div class="top" style="justify-content:center"><select id="hzSurah" aria-label="سوورەت"></select></div>
   <div class="page" id="hzPage"></div>
-  <div class="hz-hear" id="hzHear">دوگمەی مایکرۆفۆن بدە و دەست بکە بە خوێندن...</div>
+  <div class="hz-hear" id="hzHear">دوگمەی مایکرۆفۆن دابگرە دەست پێ بکە بۆ هەر هەڵەیەک رەنگی سور دەبێ</div>
   <div class="hz-bar">
     <div class="hz-stat"><strong id="hzOk">٠</strong><span>دروست ✓</span></div>
     <div class="hz-stat"><strong id="hzMiss">٠</strong><span>هەڵە ✗</span></div>
@@ -264,10 +273,10 @@ select{font:inherit;color:var(--ink);background:#091917;border:1px solid var(--b
     <button class="hz-mic" id="hzMic" aria-label="مایکرۆفۆن">🎙</button>
     <button class="chip" id="hzPv">→ لاپەڕەی پێشتر</button>
   </div>
-  <div class="hz-ctrl"><button class="chip" id="hzReset">دووبارە لە سەرەتای لاپەڕە</button></div>
+  <div class="hz-ctrl"><button class="chip" id="hzReset">دووبارە بکەوە گەر دەتەوێت</button></div>
 </section>
 
-<div class="glass-name-wrap"><div class="glass-name-icon">Angilos karwan sultan</div></div>
+<div class="glass-name-wrap"><div class="glass-name-icon">by ROVER</div></div>
 
 <div id="sh" class="sheet" role="dialog" aria-label="ئایەت">
   <div class="ar" id="sa"></div>
@@ -285,14 +294,22 @@ select{font:inherit;color:var(--ink);background:#091917;border:1px solid var(--b
     <button class="chip" id="closeProfBtn">داخستن</button>
     <button class="chip active" id="profContinueBtn">← درێژەدان</button>
   </div>
+ 
   <div class="prof-avatar-wrap">
-    <div class="prof-ring" id="profRing" style="--prog:5%"></div>
+    <div class="prof-ring" id="profRing"></div>
     <button type="button" class="prof-avatar-btn" id="avatarPickBtn" title="گۆڕینی وێنەی پرۆفایل">
-      <img id="profAvatarImg" hidden alt="">
-      <span class="prof-avatar-placeholder" id="profAvatarLetter">ن</span>
+      <img id="profAvatarImg" alt="Profile" hidden>
+      <span class="prof-avatar-placeholder" id="profAvatarLetter"></span>
     </button>
+    <span class="prof-cam-badge" aria-hidden="true">📷</span>
     <input type="file" id="avatarFileInput" accept="image/*" hidden>
   </div>
+
+  <div class="prof-photo-actions">
+    <button type="button" class="chip" id="changePhotoBtn">هەڵبژاردنی وێنە</button>
+    <button type="button" class="chip" id="removePhotoBtn" hidden>لابردنی وێنە</button>
+  </div>
+
   <div class="prof-name-display" id="profNameDisplay"></div>
   <div class="prof-card">
     <div class="prof-card-head"><span>خوێندنەوەی سوورەتەکان</span><span>سوورەتی ١ تا ١١٤</span></div>
@@ -307,7 +324,7 @@ select{font:inherit;color:var(--ink);background:#091917;border:1px solid var(--b
     </div>
   </div>
   <div class="prof-card">
-    <div class="prof-card-head"><span>لەبەرکردن بە دەنگ 🎙</span><span id="profHzPct">٠٪</span></div>
+    <div class="prof-card-head"><span>لەبەرکردن بە دەنگ</span><span id="profHzPct">٠٪</span></div>
     <div class="prof-metrics">
       <div class="prof-metric"><strong id="profHzSurahs">٠</strong><span>سوورەتی تەواو</span></div>
       <div class="prof-metric"><strong id="profHzTouched">٠</strong><span>سوورەتی دەستپێکراو</span></div>
@@ -322,10 +339,10 @@ select{font:inherit;color:var(--ink);background:#091917;border:1px solid var(--b
 </div>
 
 <div id="adminSheet" class="sheet" role="dialog" aria-label="ئەژمارەکان">
-  <h3>پانێڵی سەرۆک (ROVER) - هەموو ئەژمارەکان</h3>
-  <p class="note">لێرەدا ناو، ناونیشان، و پاسۆردی هەموو ئەندامە تۆمارکراوەکان دیارە.</p>
+  <h3>سەرۆک (ROVER) هەموو ئەژمارەکان</h3>
+  <p class="note">لێرەدا ناو و پاسۆردی هەموو ئەندامە تۆمارکراوەکان دیارە.</p>
   <table class="admin-table">
-    <thead><tr><th>#</th><th>ناو و ناونیشان</th><th>پاسۆرد</th><th>شوێنی خوێندنەوە</th></tr></thead>
+    <thead><tr><th>#</th><th>ناو</th><th>پاسۆرد</th><th>شوێنی خوێندنەوە</th></tr></thead>
     <tbody id="adminUsersBody"></tbody>
   </table>
   <div class="top" style="margin-bottom:0;justify-content:center"><button class="chip" id="closeAdminBtn">داخستن</button></div>
@@ -370,13 +387,24 @@ const TOTAL_PAGES=604;
 const API="https://api.alquran.cloud/v1/";
 const strip=w=>w.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g,"");
 
-const AUTO_PAPER_PALETTE=[["#f3ecdc","#dfd4bc"],["#e9f2ea","#cfe0d1"],["#e8eff6","#cedbe9"],["#f5e9ec","#e4cfd5"],["#f2ede2","#dcd3c0"],["#e9f3f2","#cde0de"],["#f4ece2","#e2d5c4"],["#eceaf5","#d4d0e6"]];
+const PAPER_PALETTE=[
+  ["#E8F0E6","#d2dfd0"],
+  ["#FFFFFF","#e5e5e5"],
+  ["#87CEEB","#70b9d8"],
+  ["#F5EBD6","#e4d6b9"],
+  ["#000000","#181818"]
+];
+const VALID_PAPERS=new Set(PAPER_PALETTE.map(p=>p[0].toUpperCase()));
 const TOTAL_SURAHS=114;
-const BOSS_USER={username:"ROVER",displayName:"ROVER",pass:"0000",isBoss:true};
+const BOSS_USER={username:"ROVER",displayName:"ROVER",pass:"999",isBoss:true};
 const $=id=>document.getElementById(id);
 const toArNum=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 const audioEl=$("quranAudio");
-let selectedGender="male",autoColorStep=0;
+let selectedGender="male";
+
+let savedBg=(localStorage.getItem("nur_paper_bg")||"#E8F0E6").toUpperCase();
+if(!VALID_PAPERS.has(savedBg))savedBg="#E8F0E6";
+let savedEdge=(PAPER_PALETTE.find(p=>p[0].toUpperCase()===savedBg)||PAPER_PALETTE[0])[1];
 
 let state={
   users:JSON.parse(localStorage.getItem("nur_users_v2")||"[]"),
@@ -386,20 +414,27 @@ let state={
   showTr:localStorage.getItem("nur_show_tr")==="1",
   voiceLang:localStorage.getItem("nur_voice_lang")||"ar",
   fontSize:Number(localStorage.getItem("nur_fz"))||26,
-  paperBg:localStorage.getItem("nur_paper_bg")||AUTO_PAPER_PALETTE[0][0],
-  paperEdge:localStorage.getItem("nur_paper_edge")||AUTO_PAPER_PALETTE[0][1],
+  paperBg:savedBg,
+  paperEdge:savedEdge,
   bookmarks:[],cache:{},activeAyah:null,isReciting:false,currentAyahIdx:0,progressTimer:null,lineProgress:0
 };
 
-function saveUsers(){localStorage.setItem("nur_users_v2",JSON.stringify(state.users));}
+function saveUsers(){
+  try{localStorage.setItem("nur_users_v2",JSON.stringify(state.users));}
+  catch(e){alert("بیرگەی وێبگەڕەکە پڕ بووە، تکایە وێنەیەکی بچووکتر هەڵبژێرە.");}
+}
 function saveCurrentUserProgress(){
   if(!state.currentUser)return;
   state.currentUser.surah=state.surah;state.currentUser.ayah=state.ayah;state.currentUser.bookmarks=state.bookmarks;
-  localStorage.setItem("nur_current_user_v2",JSON.stringify(state.currentUser));
-  if(!state.currentUser.isBoss){
-    const idx=state.users.findIndex(u=>u.pass===state.currentUser.pass);
-    if(idx>-1){state.users[idx]={...state.currentUser};saveUsers();}
-  }else localStorage.setItem("nur_boss_session",JSON.stringify(state.currentUser));
+  try{
+    localStorage.setItem("nur_current_user_v2",JSON.stringify(state.currentUser));
+    if(!state.currentUser.isBoss){
+      const idx=state.users.findIndex(u=>u.pass===state.currentUser.pass);
+      if(idx>-1){state.users[idx]={...state.currentUser};saveUsers();}
+    }else{
+      localStorage.setItem("nur_boss_session",JSON.stringify(state.currentUser));
+    }
+  }catch(e){}
 }
 function showSection(id){
   document.querySelectorAll("section").forEach(s=>s.classList.remove("on"));
@@ -433,7 +468,7 @@ $("registerForm").onsubmit=e=>{
   if(!/^\d{6}$/.test(pass)){$("regMsg").textContent="پاسۆردەکە دەبێت تەنها ٦ ژمارە بێت.";return;}
   if(pass===BOSS_USER.pass||state.users.some(u=>u.pass===pass)){$("regMsg").textContent="ئەم پاسۆردە پێشتر بەکارهاتووە، تکایە پاسۆردێکی تر هەڵبژێرە.";return;}
   if(rawName.toUpperCase()==="ROVER"){$("regMsg").textContent="ئەم ناوە تایبەتە بە سەرۆک.";return;}
-  const displayName=`${selectedGender==="female"?"خاتوون":"کاک"} ${rawName}`;
+  const displayName=`${selectedGender==="female"?"خاتوون":"بەرێز"} ${rawName}`;
   const newUser={rawName,displayName,gender:selectedGender,pass,avatar:"",surah:1,ayah:1,bookmarks:[]};
   state.users.push(newUser);saveUsers();$("registerForm").reset();loadUserSession(newUser);
 };
@@ -458,6 +493,7 @@ $("logoutBtn").onclick=()=>{
 function renderHome(){
   if(!state.currentUser)return;
   $("hi").textContent=`بەخێربێیت، ${state.currentUser.displayName}`;
+  renderAvatarUI();
   const last=SURAHS.find(s=>s[0]===state.surah)||SURAHS[0];
   $("cont").hidden=false;
   $("contText").textContent=`درێژەدان: سوورەتی ${last[1]} - ئایەتی ${toArNum(state.ayah||1)}`;
@@ -476,11 +512,6 @@ function renderSurahList(query){
     </button>`).join("");
 }
 $("q").addEventListener("input",e=>renderSurahList(e.target.value));
-
-function cycleAutoPaperColor(){
-  autoColorStep=(autoColorStep+1)%AUTO_PAPER_PALETTE.length;
-  applyPaperTheme(...AUTO_PAPER_PALETTE[autoColorStep]);
-}
 
 /* ===== لاپەڕەکانی مصحەف ===== */
 async function pageOfAyah(s,a){
@@ -505,7 +536,7 @@ async function getPageData(p){
 }
 async function openPage(p,autoStart=true,target=null){
   p=Math.min(Math.max(1,p),TOTAL_PAGES);
-  stopRecitation(true);cycleAutoPaperColor();
+  stopRecitation(true);
   state.page=p;closeAllSheets();showSection("reader");
   $("pi").textContent=`${toArNum(p)} / ${toArNum(TOTAL_PAGES)}`;
   $("pv").disabled=p<=1;$("nx").disabled=p>=TOTAL_PAGES;
@@ -617,7 +648,7 @@ function speakKurdishAyah(d,idx){
   const voice=pickKuVoice();
   if(!voice){
     state.voiceLang="ar";localStorage.setItem("nur_voice_lang","ar");updateVoiceLangBtn();
-    alert("ئەم مۆبایلە دەنگی کوردی (سۆرانی) نییە. دەنگ گەڕایەوە بۆ عەرەبی.");
+    alert("ببورە زمانی کوردی لەبەر کەمێک کێشەی خوێندنەوە زیاد نەکراوە بەم زووانە دەگەڕێتەوە");
     startRecitationFrom(idx);return;
   }
   const u=new SpeechSynthesisUtterance(d.ayahs[idx].tr);
@@ -633,8 +664,8 @@ audioEl.onended=()=>{
 $("reciteBtn").onclick=()=>{state.isReciting?stopRecitation(false):startRecitationFrom(state.currentAyahIdx);};
 function updateVoiceLangBtn(){
   const b=$("voiceLangBtn");
-  if(state.voiceLang==="ku"){b.textContent="زمانی دەنگ: کوردی 🔊";b.classList.add("active");}
-  else{b.textContent="زمانی دەنگ: عەرەبی 🔊";b.classList.remove("active");}
+  if(state.voiceLang==="ku"){b.textContent="زمانی دەنگ: کوردی";b.classList.add("active");}
+  else{b.textContent="زمانی دەنگ: عەرەبی";b.classList.remove("active");}
 }
 $("voiceLangBtn").onclick=()=>{
   state.voiceLang=state.voiceLang==="ar"?"ku":"ar";
@@ -646,11 +677,16 @@ $("voiceLangBtn").onclick=()=>{
 };
 
 function applyPaperTheme(bg,edge){
-  state.paperBg=bg;state.paperEdge=edge;
-  localStorage.setItem("nur_paper_bg",bg);localStorage.setItem("nur_paper_edge",edge);
-  document.documentElement.style.setProperty("--paper",bg);
+  const upper=bg.toUpperCase();
+  const isDark=upper==="#000000";
+  state.paperBg=upper;state.paperEdge=edge;
+  localStorage.setItem("nur_paper_bg",upper);localStorage.setItem("nur_paper_edge",edge);
+  document.documentElement.style.setProperty("--paper",upper);
   document.documentElement.style.setProperty("--paper-edge",edge);
-  document.querySelectorAll(".swatch").forEach(b=>b.classList.toggle("active",b.dataset.paper===bg));
+  document.documentElement.style.setProperty("--page-ink",isDark?"#f3efe2":"#111111");
+  document.documentElement.style.setProperty("--page-header",isDark?"#e5c37d":"#5a4210");
+  document.documentElement.style.setProperty("--page-box",isDark?"rgba(255,255,255,.08)":"rgba(255,255,255,.68)");
+  document.querySelectorAll(".swatch").forEach(b=>b.classList.toggle("active",b.dataset.paper.toUpperCase()===upper));
 }
 document.querySelectorAll(".swatch").forEach(b=>{b.onclick=()=>applyPaperTheme(b.dataset.paper,b.dataset.edge);});
 
@@ -689,21 +725,62 @@ function renderBookmarks(){
     </button>`).join("");
 }
 
+/* ===== دانان و بچووککردنەوەی وێنەی پرۆفایل ===== */
+function compressAvatarImage(file,callback){
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    const img=new Image();
+    img.onload=()=>{
+      const size=260;
+      const canvas=document.createElement("canvas");
+      canvas.width=size;canvas.height=size;
+      const ctx=canvas.getContext("2d");
+      const minSide=Math.min(img.width,img.height);
+      const sx=(img.width-minSide)/2;
+      const sy=(img.height-minSide)/2;
+      ctx.drawImage(img,sx,sy,minSide,minSide,0,0,size,size);
+      callback(canvas.toDataURL("image/jpeg",0.82));
+    };
+    img.src=ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
 $("avatarPickBtn").onclick=()=>$("avatarFileInput").click();
+$("changePhotoBtn").onclick=()=>$("avatarFileInput").click();
+$("removePhotoBtn").onclick=()=>{
+  if(!state.currentUser)return;
+  state.currentUser.avatar="";
+  saveCurrentUserProgress();
+  renderAvatarUI();
+};
 $("avatarFileInput").onchange=e=>{
   const f=e.target.files&&e.target.files[0];
   if(!f||!state.currentUser)return;
-  const r=new FileReader();
-  r.onload=()=>{state.currentUser.avatar=r.result;saveCurrentUserProgress();renderAvatarUI();};
-  r.readAsDataURL(f);
+  compressAvatarImage(f,dataUrl=>{
+    state.currentUser.avatar=dataUrl;
+    saveCurrentUserProgress();
+    renderAvatarUI();
+    $("avatarFileInput").value="";
+  });
 };
 function renderAvatarUI(){
   const u=state.currentUser;if(!u)return;
+  const firstChar=(u.rawName||u.displayName||"ن").trim().charAt(0);
   const img=$("profAvatarImg"),l=$("profAvatarLetter");
-  if(u.avatar){img.src=u.avatar;img.hidden=false;l.hidden=true;}
-  else{img.hidden=true;l.hidden=false;l.textContent=(u.rawName||u.displayName||"ن").trim().charAt(0);}
+  const hImg=$("homeAvatarImg"),hL=$("homeAvatarLetter");
+  const rmBtn=$("removePhotoBtn");
+  if(u.avatar){
+    img.src=u.avatar;img.hidden=false;l.hidden=true;
+    if(hImg){hImg.src=u.avatar;hImg.hidden=false;hL.hidden=true;}
+    if(rmBtn)rmBtn.hidden=false;
+  }else{
+    img.hidden=true;l.hidden=false;l.textContent=firstChar;
+    if(hImg){hImg.hidden=true;hL.hidden=false;hL.textContent=firstChar;}
+    if(rmBtn)rmBtn.hidden=true;
+  }
 }
-$("profileBtn").onclick=()=>{
+function openProfileSheet(){
   if(!state.currentUser)return;
   closeAllSheets();
   $("profNameDisplay").textContent=state.currentUser.displayName;
@@ -728,7 +805,9 @@ $("profileBtn").onclick=()=>{
   $("profContinueBtn").onclick=()=>{closeAllSheets();openSurah(state.surah,true,(state.ayah||1)-1);};
   renderProfHifz();
   $("profileSheet").classList.add("on");
-};
+}
+$("profileBtn").onclick=openProfileSheet;
+$("homeAvatarBtn").onclick=openProfileSheet;
 $("closeProfBtn").onclick=closeAllSheets;
 
 $("adminBtn").onclick=()=>{
