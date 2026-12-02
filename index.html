@@ -1849,7 +1849,7 @@ function applyCmsToUI(){
   const bg=$("customBooksGrid");bg.hidden=!belowBooks.length;bg.innerHTML=belowBooks.join("");
   const sg=$("customSectionsGrid");sg.hidden=!belowSecs.length;sg.innerHTML=belowSecs.join("");
   if($("homePrayerWidget"))attachResizeHandle($("homePrayerWidget"),(w,h)=>{cmsData.settings=cmsData.settings||{};cmsData.settings.prayerSize={w,h};},(x,y)=>{cmsData.settings=cmsData.settings||{};cmsData.settings.prayerPos={x,y};},st.prayerPos);
-  if($("earthWidget")){if(st.earthSize){$("earthWidget").style.width=st.earthSize.w+"px";$("earthWidget").style.height=st.earthSize.w+"px";}attachResizeHandle($("earthWidget"),(w,h)=>{const sz=Math.max(64,Math.min(220,w));$("earthWidget").style.width=sz+"px";$("earthWidget").style.height=sz+"px";cmsData.settings=cmsData.settings||{};cmsData.settings.earthSize={w:sz,h:sz};},(x,y)=>{cmsData.settings=cmsData.settings||{};cmsData.settings.earthPos={x,y};},st.earthPos);}
+  if($("earthWidget")){if(st.earthSize&&st.earthSize.w>=48){$("earthWidget").style.width=st.earthSize.w+"px";$("earthWidget").style.height=st.earthSize.w+"px";}attachResizeHandle($("earthWidget"),(w,h)=>{const sz=Math.max(64,Math.min(220,w));$("earthWidget").style.width=sz+"px";$("earthWidget").style.height=sz+"px";cmsData.settings=cmsData.settings||{};cmsData.settings.earthSize={w:sz,h:sz};},(x,y)=>{cmsData.settings=cmsData.settings||{};cmsData.settings.earthPos={x,y};},st.earthPos);}
     if($("book"))attachResizeHandle($("book"),(w,h)=>{cmsData.settings=cmsData.settings||{};cmsData.settings.quranSize={w,h};},(x,y)=>{cmsData.settings=cmsData.settings||{};cmsData.settings.quranPos={x,y};},st.quranPos);
   if($("hifzBook"))attachResizeHandle($("hifzBook"),(w,h)=>{cmsData.settings=cmsData.settings||{};cmsData.settings.hifzSize={w,h};},(x,y)=>{cmsData.settings=cmsData.settings||{};cmsData.settings.hifzPos={x,y};},st.hifzPos);
   document.querySelectorAll(".custom-shelf-book").forEach((el,idx)=>{
@@ -2965,23 +2965,60 @@ function createUltraEarthEngine(canvas,isSolar=false){
   if(!canvas||typeof THREE==="undefined")return null;
   try{
     const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:"high-performance"});
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio||2,3));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
     renderer.setSize(canvas.width,canvas.height,false);
 
     const scene=new THREE.Scene();
     const camera=new THREE.PerspectiveCamera(38,1,0.1,600);
     camera.position.z=2.85;
 
-    const loader=new THREE.TextureLoader();
-    loader.crossOrigin="anonymous";
-    const dayTex=loader.load("https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-blue-marble.jpg");
-    const nightTex=loader.load("https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-night.jpg");
+    function makeFallbackEarthTex(isNight){
+      const c=document.createElement("canvas");
+      c.width=1024;c.height=512;
+      const x=c.getContext("2d");
+      x.fillStyle=isNight?"#040914":"#0e4c82";
+      x.fillRect(0,0,1024,512);
+      if(!isNight){
+        const g=x.createLinearGradient(0,0,0,512);
+        g.addColorStop(0,"#e2e8f0");g.addColorStop(0.08,"#155e95");
+        g.addColorStop(0.5,"#1b74b8");g.addColorStop(0.92,"#155e95");
+        g.addColorStop(1,"#e2e8f0");
+        x.fillStyle=g;x.fillRect(0,0,1024,512);
+      }
+      x.fillStyle=isNight?"#0b1526":"#2e8555";
+      EARTH_LAND.forEach(poly=>{
+        x.beginPath();
+        poly.forEach(([lo,la],idx)=>{
+          const px=(lo+180)/360*1024,py=(90-la)/180*512;
+          if(idx===0)x.moveTo(px,py);else x.lineTo(px,py);
+        });
+        x.closePath();x.fill();
+      });
+      if(isNight){
+        x.fillStyle="#fde047";
+        WORLD_ADHAN_CITIES.forEach(ct=>{
+          const px=(ct.lon+180)/360*1024,py=(90-ct.lat)/180*512;
+          x.beginPath();x.arc(px,py,3,0,Math.PI*2);x.fill();
+        });
+      }
+      const tex=new THREE.CanvasTexture(c);
+      tex.needsUpdate=true;
+      return tex;
+    }
+
+    const dayTex=makeFallbackEarthTex(false);
+    const nightTex=makeFallbackEarthTex(true);
 
     const uniforms={
       dayTex:{value:dayTex},
       nightTex:{value:nightTex},
       sunDir:{value:new THREE.Vector3(1,0,0.4).normalize()}
     };
+
+    const loader=new THREE.TextureLoader();
+    loader.setCrossOrigin("anonymous");
+    loader.load("https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-blue-marble.jpg",t=>{uniforms.dayTex.value=t;});
+    loader.load("https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-night.jpg",t=>{uniforms.nightTex.value=t;});
 
     const earthMat=new THREE.ShaderMaterial({
       uniforms,
