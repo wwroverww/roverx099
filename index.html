@@ -1,3 +1,13 @@
+لەم وەشانە نوێکراوەیەدا ئەم کێشانە چارەسەر کران:
+ * گۆڕینی ڕەنگەکان بە شێوەی خۆکار (Automatic) بۆ هەموو بەکارهێنەران:
+   * لە کاتی پاشەکەوتکردنی ڕەنگەکان لەلایەن ROVERـەوە، گۆڕانکارییەکان دەچنە ناو خشتەی quran_cms لە Supabase و لە هەمان کاتدا لە ڕێگەی Supabase Realtime (Postgres Changes + Broadcast) و نوێکردنەوەی خۆکار لە کاتی کردنەوەی پەڕەدا، ڕەنگەکان لای هەموو بەکارهێنەرەکان بەبێ Refreshـکردن دەگۆڕێن.
+ * گۆڕینی ناو لە بەشی پرۆفایل:
+   * دوگمەی ✏️ گۆڕینی ناو لەناو پرۆفایل زیاد کراوە؛ بەکارهێنەر دەتوانێت ناوەکەی بگۆڕێت و ڕاستەوخۆ لە localStorage و Supabase (quran_users) خەزن دەبێت.
+ * خەزنبوونی داتاکان:
+   * داتاکانی پرۆفایل (ناو، وێنە، سوورەت و ئایەت، نیشانەکان، لەبەرکردن) و ڕێکخستنەکانی ROVER بە تەواوی لە localStorage و Supabase پاشەکەوت دەبن.
+> تێبینی گرنگ بۆ Supabase: دڵنیابە لە Supabase خشتەی quran_cms بەم ستوونانە دروست کرابێت (id text primary key, data jsonb, updated_at timestamptz) و لە بەشی Authentication > Policies (RLS) ڕێگە بە SELECT و INSERT و UPDATE درابێت بۆ هەردوو خشتەی quran_users و quran_cms.
+> 
+ئەمە کۆدە تەواوەکەیە:
 <!DOCTYPE html>
 <html lang="ckb" dir="rtl">
 <head>
@@ -116,8 +126,12 @@ details[open] summary{margin-bottom:12px}
 .prof-avatar-btn img{width:100%;height:100%;object-fit:cover;display:block}
 .prof-avatar-placeholder{font:700 34px Amiri,serif;color:var(--gold)}
 .prof-cam-badge{position:absolute;bottom:2px;right:2px;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#191306;display:grid;place-items:center;font-size:14px;border:2px solid #0c1310;box-shadow:0 4px 10px rgba(0,0,0,.5)}
-.prof-photo-actions{display:flex;justify-content:center;gap:8px;margin-bottom:8px}
-.prof-name-display{text-align:center;font:700 24px "Noto Naskh Arabic",serif;color:var(--ink);margin:2px 0 2px}
+.prof-photo-actions{display:flex;justify-content:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.prof-name-display{text-align:center;font:700 24px "Noto Naskh Arabic",serif;color:var(--ink);margin:2px 0 4px}
+.prof-name-actions{display:flex;justify-content:center;margin-bottom:6px}
+.prof-name-edit{display:flex;gap:8px;align-items:center;justify-content:center;margin:6px auto 8px;max-width:340px;flex-wrap:wrap}
+.prof-name-edit[hidden]{display:none}
+.prof-name-edit input{flex:1;min-width:160px;padding:8px 12px;font-size:15px}
 .prof-email-display{text-align:center;font-size:13px;color:var(--mute);margin:0 0 14px;direction:ltr}
 .prof-card{background:linear-gradient(145deg,rgba(168,134,72,.18),rgba(40,34,22,.45));border:1px solid rgba(217,178,106,.35);border-radius:16px;padding:14px;margin-bottom:12px}
 .prof-card-head{display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--gold);margin-bottom:10px;font-size:16px}
@@ -173,7 +187,7 @@ select{font:inherit;color:var(--ink);background:#091917;border:1px solid var(--b
 .custom-card .ic{font-size:28px}
 .custom-card strong{font-size:16px;color:var(--gold)}
 .custom-card small{font-size:12px;color:var(--mute)}
-.cms-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#071412;padding:5px;border-radius:12px;border:1px solid var(--border);margin-bottom:14px}
+.cms-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;background:#071412;padding:5px;border-radius:12px;border:1px solid var(--border);margin-bottom:14px}
 .cms-tab{background:transparent;border:0;border-radius:9px;padding:8px 4px;font-size:13px;font-weight:700;color:var(--mute)}
 .cms-tab.active{background:var(--gold);color:#191306}
 .cms-pane{display:flex;flex-direction:column;gap:10px}
@@ -216,7 +230,6 @@ body.visual-edit .resize-handle{display:grid}
 .ai-msg.bot{align-self:flex-end;background:rgba(20,53,48,.92);border:1px solid var(--border);color:#eef6f3}
 .ai-input-row{display:flex;gap:8px;align-items:center}
 .ai-input-row input{flex:1;text-align:right;font-size:16px;padding:12px 16px}
-.cms-tabs{grid-template-columns:repeat(5,1fr) !important}
 </style>
 </head>
 <body>
@@ -353,7 +366,6 @@ body.visual-edit .resize-handle{display:grid}
   <div class="hz-ctrl"><button class="chip" id="hzReset">دووبارە بکەوە گەر دەتەوێت</button></div>
 </section>
 
-
 <section id="customView">
   <div class="top">
     <button class="chip" id="cvBack">گەڕانەوە</button>
@@ -362,7 +374,6 @@ body.visual-edit .resize-handle{display:grid}
   </div>
   <div id="cvBody"></div>
 </section>
-
 
 <section id="roverAi">
   <div class="top" style="margin-bottom:10px">
@@ -401,7 +412,7 @@ body.visual-edit .resize-handle{display:grid}
     <button class="chip" id="closeProfBtn">داخستن</button>
     <button class="chip active" id="profContinueBtn">← درێژەدان</button>
   </div>
- 
+
   <div class="prof-avatar-wrap">
     <div class="prof-ring" id="profRing"></div>
     <button type="button" class="prof-avatar-btn" id="avatarPickBtn" title="گۆڕینی وێنەی پرۆفایل">
@@ -418,6 +429,16 @@ body.visual-edit .resize-handle{display:grid}
   </div>
 
   <div class="prof-name-display" id="profNameDisplay"></div>
+  <div class="prof-name-actions">
+    <button type="button" class="chip" id="editNameBtn">✏️ گۆڕینی ناو</button>
+  </div>
+  <div class="prof-name-edit" id="editNameBox" hidden>
+    <input type="text" id="editNameInput" maxlength="25" placeholder="ناوی نوێ بنووسە">
+    <button type="button" class="chip playing" id="saveNameBtn">پاشەکەوت ✓</button>
+    <button type="button" class="chip" id="cancelNameBtn">پاشگەزبوونەوە</button>
+  </div>
+  <p class="auth-msg" id="editNameMsg" style="text-align:center;margin:2px 0 6px"></p>
+
   <div class="prof-email-display" id="profEmailDisplay"></div>
   <div class="prof-card">
     <div class="prof-card-head"><span>خوێندنەوەی سوورەتەکان</span><span>سوورەتی ١ تا ١١٤</span></div>
@@ -484,7 +505,7 @@ body.visual-edit .resize-handle{display:grid}
     <input type="text" id="cmsBismText" placeholder="بِسْمِ ٱللَّهِ">
     <label style="font-size:13px;color:var(--mute)">ناوی خوارەوەی شاشە (Footer):</label>
     <input type="text" id="cmsFooterText" placeholder="by ROVER">
-    <label style="font-size:13px;color:var(--gold);margin-top:4px">گۆڕینی ڕەنگەکانی وێبسایت:</label>
+    <label style="font-size:13px;color:var(--gold);margin-top:4px">گۆڕینی ڕەنگەکانی وێبسایت (بۆ هەمووان دەگۆڕێت):</label>
     <div class="theme-presets">
       <button type="button" class="theme-pill" style="background:#06100f;color:#d9b26a" onclick="applyPresetTheme('#06100f','#0e2a27','#d9b26a','#eee8d6','#0b1f1c','#23423d')">سەوزی قورئان</button>
       <button type="button" class="theme-pill" style="background:#0a192f;color:#64ffda" onclick="applyPresetTheme('#0a192f','#112240','#64ffda','#e6f1ff','#112240','#233554')">شینی شەو</button>
@@ -515,7 +536,7 @@ body.visual-edit .resize-handle{display:grid}
       <input type="checkbox" id="cmsShowHifz" checked> پیشاندانی کتێبی (لەبەرکردن 🎙)
     </label>
     <div class="cms-row-2">
-      <button type="button" class="go" id="cmsSaveSettingsBtn">پاشەکەوت ✓</button>
+      <button type="button" class="go" id="cmsSaveSettingsBtn">پاشەکەوت بۆ هەمووان ✓</button>
       <button type="button" class="chip" id="cmsResetColorsBtn">ڕەنگی سەرەتایی ↺</button>
     </div>
   </div>
@@ -593,7 +614,7 @@ body.visual-edit .resize-handle{display:grid}
 <audio id="quranAudio" preload="none"></audio>
 
 <script>
-/* ===== ڕێکخستنی SUPABASE (لێرە زانیاری پڕۆژەکەت دابنێ) ===== */
+/* ===== ڕێکخستنی SUPABASE ===== */
 const SUPABASE_URL = "https://uaycvsfrzfgcwetalcxi.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_DTudbuCpd95hMXBw9IMpFQ_nh6NAgGo";
 
@@ -649,7 +670,7 @@ const PAPER_PALETTE=[
 ];
 const VALID_PAPERS=new Set(PAPER_PALETTE.map(p=>p[0].toUpperCase()));
 const TOTAL_SURAHS=114;
-const BOSS_USER={username:"ROVER",displayName:"ROVER",email:"rover@admin",pass:"999",isBoss:true};
+const BOSS_USER={username:"ROVER",rawName:"ROVER",displayName:"ROVER",email:"rover@admin",pass:"999",isBoss:true};
 const $=id=>document.getElementById(id);
 const toArNum=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 const audioEl=$("quranAudio");
@@ -697,7 +718,7 @@ function saveUsers(){
 }
 
 async function syncUserToSupabase(u){
-  if(!sb||!u||u.isBoss)return;
+  if(!sb||!u||u.isBoss)return true;
   try{
     const payload={
       raw_name:u.rawName,
@@ -713,12 +734,15 @@ async function syncUserToSupabase(u){
       hifz_last:u.hifzLast||null,
       updated_at:new Date().toISOString()
     };
+    let res;
     if(u.id){
-      await sb.from("quran_users").update(payload).eq("id",u.id);
+      res=await sb.from("quran_users").update(payload).eq("id",u.id);
     }else if(u.email){
-      await sb.from("quran_users").update(payload).eq("email",u.email);
+      res=await sb.from("quran_users").update(payload).eq("email",u.email);
     }
-  }catch(e){console.warn("Supabase sync error:",e);}
+    if(res&&res.error){console.warn("Supabase sync error:",res.error.message);return false;}
+    return true;
+  }catch(e){console.warn("Supabase sync error:",e);return false;}
 }
 
 async function fetchAllUsersFromSupabase(){
@@ -741,7 +765,7 @@ function saveCurrentUserProgress(immediate=false){
   try{
     localStorage.setItem("nur_current_user_v2",JSON.stringify(state.currentUser));
     if(!state.currentUser.isBoss){
-      const idx=state.users.findIndex(u=>(u.email&&u.email===state.currentUser.email)||u.pass===state.currentUser.pass);
+      const idx=state.users.findIndex(u=>(u.id&&u.id===state.currentUser.id)||(u.email&&u.email===state.currentUser.email)||u.pass===state.currentUser.pass);
       if(idx>-1){state.users[idx]={...state.currentUser};saveUsers();}
     }else{
       localStorage.setItem("nur_boss_session",JSON.stringify(state.currentUser));
@@ -750,9 +774,10 @@ function saveCurrentUserProgress(immediate=false){
 
   if(sb&&!state.currentUser.isBoss){
     clearTimeout(syncTimer);
-    if(immediate)syncUserToSupabase(state.currentUser);
-    else syncTimer=setTimeout(()=>syncUserToSupabase(state.currentUser),700);
+    if(immediate)return syncUserToSupabase(state.currentUser);
+    syncTimer=setTimeout(()=>syncUserToSupabase(state.currentUser),600);
   }
+  return Promise.resolve(true);
 }
 
 function showSection(id){
@@ -768,6 +793,8 @@ let bossBackupSession = JSON.parse(localStorage.getItem("nur_boss_viewing") || "
 async function init(){
   applyPaperTheme(state.paperBg,state.paperEdge);
   updateVoiceLangBtn();renderSurahList("");
+  await loadCmsFromSupabase();
+  setupRealtimeCms();
   if(state.currentUser){
     if(sb&&!state.currentUser.isBoss&&state.currentUser.email){
       try{
@@ -791,10 +818,6 @@ function loadUserSession(user){
   renderHome();renderBookmarks();showSection("home");
   if(user.isBoss)fetchAllUsersFromSupabase();
 }
-
-
-
-
 
 function openUserAsBoss(idx){
   const target=state.users[idx];
@@ -1230,9 +1253,51 @@ function renderAvatarUI(){
   }
 }
 
+/* ===== گۆڕینی ناو لە بەشی پرۆفایل ===== */
+$("editNameBtn").onclick=()=>{
+  if(!state.currentUser)return;
+  $("editNameMsg").textContent="";
+  $("editNameInput").value=state.currentUser.rawName||state.currentUser.displayName||"";
+  $("editNameBox").hidden=false;
+  $("editNameInput").focus();
+};
+$("cancelNameBtn").onclick=()=>{
+  $("editNameBox").hidden=true;
+  $("editNameMsg").textContent="";
+};
+$("saveNameBtn").onclick=async()=>{
+  if(!state.currentUser)return;
+  const newName=$("editNameInput").value.trim();
+  const msg=$("editNameMsg");
+  msg.style.color="#fca5a5";
+  if(!newName){msg.textContent="تکایە ناوێکی نوێ بنووسە.";return;}
+  if(!state.currentUser.isBoss&&newName.toUpperCase()==="ROVER"){
+    msg.textContent="ئەم ناوە تایبەتە بە سەرۆک.";return;
+  }
+  const btn=$("saveNameBtn");
+  btn.disabled=true;btn.textContent="چاوەڕوان بە...";
+
+  state.currentUser.rawName=newName;
+  state.currentUser.displayName=state.currentUser.isBoss
+    ? newName
+    : `${state.currentUser.gender==="female"?"خاتوون":"بەرێز"} ${newName}`;
+
+  const ok=await saveCurrentUserProgress(true);
+  btn.disabled=false;btn.textContent="پاشەکەوت ✓";
+
+  $("profNameDisplay").textContent=state.currentUser.displayName;
+  renderHome();
+  $("editNameBox").hidden=true;
+  msg.style.color="#86efac";
+  msg.textContent=ok?"ناوەکەت بە سەرکەوتوویی گۆڕدرا و خەزن کرا ✓":"لەسەر ئەم ئامێرە خەزن کرا ✓";
+  setTimeout(()=>{if($("editNameMsg")) $("editNameMsg").textContent="";},2500);
+};
+
 async function openProfileSheet(){
   if(!state.currentUser)return;
   closeAllSheets();
+  $("editNameBox").hidden=true;
+  $("editNameMsg").textContent="";
   $("profNameDisplay").textContent=state.currentUser.displayName;
   $("profEmailDisplay").textContent=state.currentUser.email||"";
   renderAvatarUI();
@@ -1517,7 +1582,7 @@ $("hzReset").onclick=()=>{
   hzStats();hzSay("لە سەرەتاوە دەست پێبکەرەوە...");
 };
 
-
+/* ===== ڕێکخستنی CMS و ڕەنگە خۆکارەکان ===== */
 const DEFAULT_COLORS={bg:"#06100f",bg2:"#0e2a27",gold:"#d9b26a",ink:"#eee8d6",card:"#0b1f1c",border:"#23423d"};
 const DEFAULT_CMS={
   settings:{appTitle:"قورئانی پیرۆز",bismText:"بِسْمِ ٱللَّهِ",footerText:"by ROVER ",showHifz:true,aiKey:"AQ.Ab8RN6JE2HnhlGblYiM__SMhOfelGqqPrk2F7EbbzhiICMoacg",colors:{...DEFAULT_COLORS}},
@@ -1526,6 +1591,13 @@ const DEFAULT_CMS={
   notifications:[]
 };
 let pendingBookImg="",pendingSecImg="";
+let cmsChannel=null;
+
+function hexToRgba(hex,alpha){
+  const m=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex||"");
+  if(!m)return `rgba(217,178,106,${alpha})`;
+  return `rgba(${parseInt(m[1],16)},${parseInt(m[2],16)},${parseInt(m[3],16)},${alpha})`;
+}
 
 function uploadOrCompressCmsImg(file,cb){
   const reader=new FileReader();
@@ -1570,16 +1642,49 @@ $("cmsSecImgFile").onchange=e=>{
 };
 let cmsData=JSON.parse(localStorage.getItem("nur_cms_cache")||"null")||JSON.parse(JSON.stringify(DEFAULT_CMS));
 
+function mergeIncomingCms(incoming){
+  if(!incoming)return;
+  cmsData={
+    ...DEFAULT_CMS,
+    ...incoming,
+    settings:{
+      ...DEFAULT_CMS.settings,
+      ...(incoming.settings||{}),
+      colors:{...DEFAULT_COLORS,...((incoming.settings&&incoming.settings.colors)||{})}
+    }
+  };
+  localStorage.setItem("nur_cms_cache",JSON.stringify(cmsData));
+  applyCmsToUI();
+}
+
 async function loadCmsFromSupabase(){
-  if(!sb)return;
+  if(!sb){applyCmsToUI();return;}
   try{
     const {data,error}=await sb.from("quran_cms").select("*").eq("id","main").maybeSingle();
     if(!error&&data&&data.data){
-      cmsData={...DEFAULT_CMS,...data.data};
-      localStorage.setItem("nur_cms_cache",JSON.stringify(cmsData));
+      mergeIncomingCms(data.data);
+      return;
     }
   }catch(e){console.warn("CMS load fallback:",e);}
   applyCmsToUI();
+}
+
+function setupRealtimeCms(){
+  if(!sb||cmsChannel)return;
+  try{
+    cmsChannel=sb.channel("rover_cms_live")
+      .on("postgres_changes",{event:"*",schema:"public",table:"quran_cms",filter:"id=eq.main"},payload=>{
+        if(payload&&payload.new&&payload.new.data)mergeIncomingCms(payload.new.data);
+      })
+      .on("broadcast",{event:"cms_update"},payload=>{
+        if(payload&&payload.payload)mergeIncomingCms(payload.payload);
+      })
+      .subscribe();
+  }catch(e){console.warn("Realtime setup error:",e);}
+
+  document.addEventListener("visibilitychange",()=>{
+    if(document.visibilityState==="visible")loadCmsFromSupabase();
+  });
 }
 
 async function saveCmsToSupabase(){
@@ -1587,8 +1692,11 @@ async function saveCmsToSupabase(){
   applyCmsToUI();
   if(!sb)return true;
   try{
+    if(cmsChannel){
+      cmsChannel.send({type:"broadcast",event:"cms_update",payload:cmsData}).catch(()=>{});
+    }
     const {error}=await sb.from("quran_cms").upsert({id:"main",data:cmsData,updated_at:new Date().toISOString()});
-    if(error){alert("تێبینی: بۆ پاشەکەوتکردن لە Supabase، خشتەی quran_cms دروست بکە: "+error.message);return false;}
+    if(error){alert("تێبینی: بۆ پاشەکەوتکردن لە Supabase، خشتەی quran_cms و سیاسەتی RLS دابنێ: "+error.message);return false;}
     return true;
   }catch(e){return false;}
 }
@@ -1600,7 +1708,6 @@ function applyCmsToUI(){
   const footEl=document.querySelector(".glass-name-icon");if(footEl)footEl.textContent=st.footerText||"by ROVER";
   if($("hifzBook"))$("hifzBook").hidden=st.showHifz===false;
 
-  // Apply custom colors
   const c={...DEFAULT_COLORS,...(st.colors||{})};
   applyLiveColors(c);
   if(st.quranSize&&$("book")){$("book").style.width=st.quranSize.w+"px";$("book").style.height=st.quranSize.h+"px";}
@@ -1614,7 +1721,6 @@ function applyCmsToUI(){
     else{$("hifzBook").classList.remove("has-cover");$("hifzBook").style.backgroundImage="";}
   }
 
-  // Remove any previously injected shelf books
   document.querySelectorAll(".custom-shelf-book").forEach(el=>el.remove());
 
   const topItems=[],belowBooks=[],belowSecs=[];
@@ -1652,7 +1758,6 @@ function applyCmsToUI(){
     attachResizeHandle(el,(w,h)=>{const sbks=(cmsData.books||[]).filter(b=>b.pos==="shelf");if(sbks[idx]){sbks[idx].w=w;sbks[idx].h=h;}});
   });
 
-  // Notifications badge & latest banner
   const notifs=cmsData.notifications||[];
   const seenCount=Number(localStorage.getItem("nur_notif_seen")||"0");
   const unread=Math.max(0,notifs.length-seenCount);
@@ -1862,6 +1967,7 @@ $("closeBossStudioBtn").onclick=closeAllSheets;
 
 $("cmsSaveSettingsBtn").onclick=async()=>{
   cmsData.settings={
+    ...(cmsData.settings||{}),
     appTitle:$("cmsAppTitle").value.trim()||"قورئانی پیرۆز",
     bismText:$("cmsBismText").value.trim()||"بِسْمِ ٱللَّهِ",
     footerText:$("cmsFooterText").value.trim()||"by ROVER",
@@ -1875,7 +1981,7 @@ $("cmsSaveSettingsBtn").onclick=async()=>{
       card:$("clrCard").value,border:$("clrBorder").value
     }
   };
-  if(await saveCmsToSupabase())alert("ڕێکخستن و ڕەنگەکان پاشەکەوت کران ✓");
+  if(await saveCmsToSupabase())alert("ڕێکخستن و ڕەنگەکان بۆ هەمووان پاشەکەوت کران ✓");
 };
 
 $("cmsResetColorsBtn").onclick=async()=>{
@@ -1946,12 +2052,11 @@ $("cmsSendNotifBtn").onclick=async()=>{
   if(await saveCmsToSupabase())alert("نۆتیفیکەیشن نێردرا بۆ هەمووان 🔔");
 };
 
-loadCmsFromSupabase();
-
 function applyLiveColors(c){
   const root=document.documentElement.style;
   root.setProperty("--bg",c.bg);root.setProperty("--bg2",c.bg2);
-  root.setProperty("--gold",c.gold);root.setProperty("--ink",c.ink);
+  root.setProperty("--gold",c.gold);root.setProperty("--gold-dim",hexToRgba(c.gold,0.25));
+  root.setProperty("--ink",c.ink);
   root.setProperty("--card",c.card);root.setProperty("--border",c.border);
   document.body.style.background=`radial-gradient(110% 65% at 50% 0%,${c.bg2},${c.bg} 72%) ${c.bg}`;
 }
@@ -2049,7 +2154,6 @@ $("cancelVisualEditBtn").onclick=()=>{
   applyCmsToUI();
 };
 
-
 $("cmsQuranCoverFile").onchange=e=>{
   const f=e.target.files&&e.target.files[0];if(!f)return;
   uploadOrCompressCmsImg(f,async url=>{
@@ -2104,7 +2208,6 @@ window.aiCompleteField=async(targetId,titleId,btn)=>{
     btn.disabled=false;btn.textContent=orig;
   }
 };
-
 
 function getAiStoreKey(){
   const u=state.currentUser;
@@ -2166,7 +2269,7 @@ $("aiNewChatBtn").onclick=()=>{
   loadAiHistory();
 };
 
-function localSmartReply(q,mode="short"){
+function localSmartReply(q){
   const s=q.toLowerCase().trim();
   if(/^(slaw|sllaw|سڵاو|سلاو|سلام|السلام|hi|hello|hey)/.test(s)){
     if(/choni|چۆن|باش|bash/.test(s))return "سڵاو! زۆر سوپاس، من باشم و ٢٤ کاتژمێر ئامادەم یارمەتیت بدەم. چ پرسیارێکت هەیە؟";
@@ -2179,7 +2282,7 @@ function localSmartReply(q,mode="short"){
   return "";
 }
 
-async function fetchFastAiAnswer(question,mode){
+async function fetchFastAiAnswer(question){
   const styleRule="Give a clear, smart, well-structured, and direct answer. Explain clearly without unnecessary filler.";
   const sysPrompt=`You are ROVER AI, an intelligent, accurate, warm assistant available 24/7. Always reply in the exact same language the user wrote in (Kurdish Sorani, Latin Kurdish, Arabic, English, etc.). ${styleRule} STRICT RULE: Never mention any website secrets, source code, database, API keys, passwords, or internal setup.`;
 
@@ -2279,13 +2382,13 @@ async function sendRoverAiMessage(){
   box.scrollTop=box.scrollHeight;
 
   try{
-    const ans=await fetchFastAiAnswer(msg,"direct");
+    const ans=await fetchFastAiAnswer(msg);
     botDiv.textContent=ans;
     aiChatHistory.push({role:"bot",text:ans});
     saveAiHistory();
     await saveAiChatLog(msg,ans);
   }catch(e){
-    botDiv.textContent="ببورە، لەم ساتەدا هێڵی ئینتەرنێت یان سێرڤەر وەڵامی نەدایەوە. تکایە دووبارە  پرسیار بکە.";
+    botDiv.textContent="ببورە، لەم ساتەدا هێڵی ئینتەرنێت یان سێرڤەر وەڵامی نەدایەوە. تکایە دووبارە پرسیار بکە.";
   }finally{
     $("aiSendBtn").disabled=false;
     box.scrollTop=box.scrollHeight;
@@ -2323,3 +2426,4 @@ init();
 </script>
 </body>
 </html>
+
