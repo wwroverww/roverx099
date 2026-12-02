@@ -6,6 +6,7 @@
 <title>قورئانی پیرۆز</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <style>
 :root{--bg:#06100f;--bg2:#0e2a27;--card:#0b1f1c;--ink:#eee8d6;--mute:#93a8a2;--gold:#d9b26a;--gold-dim:rgba(217,178,106,.25);--paper:#E8F0E6;--paper-edge:#d2dfd0;--page-ink:#111;--page-header:#5a4210;--page-box:rgba(255,255,255,.68);--green-line:#16a34a;--border:#23423d;color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -144,8 +145,9 @@ details[open] summary{margin-bottom:12px}
 .admin-avatar-empty{width:34px;height:34px;border-radius:50%;background:#14221d;border:1px solid var(--border);display:grid;place-items:center;font-size:14px;color:var(--gold)}
 .pass-badge{background:rgba(217,178,106,.18);border:1px solid var(--gold);color:var(--gold);border-radius:8px;padding:2px 8px;font-family:monospace;font-size:13px}
 .gmail-badge{font-family:monospace;font-size:12px;color:#cbd5e1;direction:ltr;display:inline-block}
-.bookrow{display:flex;gap:14px;justify-content:center;align-items:center;margin:18px 0 24px}
-.bookrow .bk.big{margin:0;width:min(42vw,200px);height:min(58vw,275px);padding:46px 12px 16px 28px}
+.bookrow{display:flex;gap:16px;justify-content:flex-start;align-items:center;margin:12px 0 20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:8px 12px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.bookrow::-webkit-scrollbar{display:none}
+.bookrow .bk.big{flex:0 0 auto;scroll-snap-align:center;margin:0;width:min(44vw,200px);height:min(60vw,275px);padding:46px 12px 16px 28px}
 .bookrow .bk.big .bt{font-size:25px}
 .bk.big.hifz{background:linear-gradient(145deg,#5a2233,#240c14);transform:perspective(900px) rotateY(8deg)}
 .bk.big.hifz:hover{transform:perspective(900px) rotateY(2deg) translateY(-3px)}
@@ -188,7 +190,38 @@ select{font:inherit;color:var(--ink);background:#091917;border:1px solid var(--b
 .cms-item{display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(8,18,15,.7);border:1px solid var(--border);border-radius:12px;padding:8px 12px;font-size:14px}
 .cms-item-actions{display:flex;gap:6px}
 .chip.danger{border-color:#ef4444;color:#fca5a5}
-.prayer-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
+.prayer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 8px;margin:4px 0}
+.home-prayer-card{background:transparent;border:0;padding:4px 0;margin:4px 0 8px;max-width:290px;margin-right:auto;margin-left:0;text-align:left;color:var(--prayer-clr,var(--ink))}
+.home-prayer-head{display:flex;justify-content:flex-end;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;font-size:11px;direction:rtl}
+.home-prayer-cd{color:var(--prayer-clr,var(--gold));font-weight:700}
+.home-prayer-loc{color:var(--prayer-clr,var(--mute));font-size:11px;opacity:.9}
+.home-prayer-card .prayer-box{background:transparent;border:0;padding:2px 4px;text-align:center}
+.home-prayer-card .prayer-box.next-up strong,.home-prayer-card .prayer-box.next-up span{color:var(--gold);text-decoration:underline}
+.home-prayer-card .prayer-box strong{display:block;color:var(--prayer-clr,var(--gold));font-size:10px;opacity:.85;margin-bottom:0}
+.home-prayer-card .prayer-box span{font-size:12px;font-weight:700;color:var(--prayer-clr,var(--ink))}
+.prayer-box{background:rgba(8,18,15,.72);border:1px solid var(--border);border-radius:12px;padding:8px 4px;text-align:center}
+.prayer-box.next-up{border-color:var(--gold);background:rgba(217,178,106,.14)}
+.prayer-box strong{display:block;color:var(--gold);font-size:12px;margin-bottom:2px}
+.prayer-box span{font-size:15px;font-weight:700}
+.adhkar-modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.adhkar-err-bar{margin-top:10px;padding:8px 12px;border-radius:12px;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.4);color:#fca5a5;font-size:14px;text-align:center}
+.adhkar-hear{min-height:36px;margin:8px 0;padding:8px 10px;border:1px dashed var(--border);border-radius:12px;color:var(--mute);font-size:14px;text-align:center}
+.earth-top-wrap{display:flex;justify-content:flex-start;align-items:center;gap:10px;margin:4px 0 8px}
+.earth-widget{position:relative;width:96px;height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;user-select:none;touch-action:manipulation;flex:none}
+.earth-widget canvas{width:100%;height:100%;display:block;border-radius:50%;filter:drop-shadow(0 0 14px rgba(56,189,248,.28))}
+.earth-info-pill{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--ink)}
+.earth-info-pill strong{color:var(--gold);font-size:13px}
+.earth-info-pill small{color:var(--mute);font-size:11px}
+.earth-wave-bars{display:flex;align-items:flex-end;gap:2px;height:14px;margin-top:2px}
+.earth-wave-bars span{width:3px;height:4px;border-radius:2px;background:var(--gold);transition:height .1s ease}
+.earth-modal{position:fixed;inset:0;z-index:60;background:radial-gradient(circle at center,#07131e,#020509 80%);display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;gap:14px}
+.earth-modal.on{display:flex;animation:fadeIn .25s ease}
+.earth-modal canvas{width:min(82vw,340px);height:min(82vw,340px);border-radius:50%;filter:drop-shadow(0 0 32px rgba(56,189,248,.35))}
+.earth-modal-info{text-align:center;max-width:340px}
+.earth-modal-info h3{margin:0 0 4px;color:var(--gold);font:700 20px Amiri,serif}
+.earth-modal-info p{margin:0;color:var(--mute);font-size:13px}
+.earth-modal-wave{display:flex;align-items:flex-end;justify-content:center;gap:4px;height:28px;margin-top:8px}
+.earth-modal-wave span{width:4px;height:5px;border-radius:3px;background:var(--gold);transition:height .08s ease}
 .prayer-box{background:rgba(11,31,28,.85);border:1px solid var(--border);border-radius:14px;padding:12px;text-align:center}
 .prayer-box strong{display:block;color:var(--gold);font-size:16px}
 .prayer-box span{font-size:18px;font-weight:700}
@@ -273,7 +306,11 @@ body.visual-edit .resize-handle{display:grid}
     <button class="chip active" id="profileBtn">پرۆفایل</button>
   </div>
   <div class="notif-banner" id="notifBanner" hidden><span id="notifBannerText"></span><button type="button" class="chip" id="notifBannerClose">باشە</button></div>
-  <button class="cont" id="cont" hidden><span id="contText"></span><span>←</span></button>
+  <div class="earth-top-wrap">
+    <div class="earth-widget" id="earthWidget" title="زەوی">
+      <canvas id="earthCanvas" width="240" height="240"></canvas>
+    </div>
+  </div>
   <button type="button" class="drop-zone" data-pos="top">📍 لێرە دابنێ (سەرووی کتێبەکان)</button>
   <div class="custom-grid" id="customTopGrid" hidden></div>
   <button type="button" class="drop-zone" data-pos="shelf">📍 لێرە دابنێ (لە ناو ڕیزی کتێبەکان)</button>
@@ -295,6 +332,7 @@ body.visual-edit .resize-handle{display:grid}
   <button type="button" class="drop-zone" data-pos="below">📍 لێرە دابنێ (خوارەوەی کتێبەکان)</button>
   <div class="custom-grid" id="customBooksGrid" hidden></div>
   <div class="custom-grid" id="customSectionsGrid" hidden></div>
+  <button class="cont" id="cont" hidden><span id="contText"></span><span>←</span></button>
   <details>
     <summary>پێڕستی سوورەتەکان</summary>
     <input type="search" id="q" placeholder="بگەڕێ: ناوی سوورەت یان ژمارەی بنوسە" aria-label="گەڕان">
@@ -514,6 +552,7 @@ body.visual-edit .resize-handle{display:grid}
       <label class="color-item"><span>ڕەنگی نووسین</span><input type="color" id="clrInk" value="#eee8d6"></label>
       <label class="color-item"><span>ڕەنگی کارت</span><input type="color" id="clrCard" value="#0b1f1c"></label>
       <label class="color-item"><span>ڕەنگی چوارچێوە</span><input type="color" id="clrBorder" value="#23423d"></label>
+      <label class="color-item"><span>ڕەنگی کاتی بانگ</span><input type="color" id="clrPrayer" value="#eee8d6"></label>
     </div>
     <label style="font-size:13px;color:var(--gold);margin-top:4px">وێنەی سەر کتێبە سەرەکییەکان:</label>
     <div class="cms-row-2">
@@ -524,6 +563,14 @@ body.visual-edit .resize-handle{display:grid}
       <button type="button" class="chip danger" id="clearQuranCoverBtn">لابردنی وێنەی قورئان</button>
       <button type="button" class="chip danger" id="clearHifzCoverBtn">لابردنی وێنەی لەبەرکردن</button>
     </div>
+    <label style="font-size:13px;color:var(--mute)">تەقویم / شێوازی کاتی بانگ (هەولێر):</label>
+    <select id="cmsPrayerMethod" style="width:100%;font:inherit;color:var(--ink);background:#091917;border:1px solid var(--border);border-radius:12px;padding:9px 10px;font-size:14px">
+      <option value="13">تەقویمی دیانەت / کوردستان (13)</option>
+      <option value="3">رابطة العالم الإسلامي (3)</option>
+      <option value="5">الهيئة المصرية / عێراق (5)</option>
+      <option value="4">أم القرى (4)</option>
+      <option value="1">کەراچی (1)</option>
+    </select>
     <label style="font-size:13px;color:var(--mute)">کلیلی Gemini AI (ئارەزوومەندانە - بۆ بەهێزترکردنی AI):</label>
     <input type="text" id="cmsAiKey" placeholder="AIza... (بە بەتاڵیش کار دەکات)">
     <label style="display:flex;align-items:center;gap:8px;font-size:14px">
@@ -605,6 +652,17 @@ body.visual-edit .resize-handle{display:grid}
   </div>
 </div>
 
+<div class="earth-modal" id="earthModal">
+  <canvas id="earthModalCanvas" width="420" height="420"></canvas>
+  <div class="earth-modal-info">
+    <h3 id="earthModalTitle">🌍 زەوی (شەو و ڕۆژ)</h3>
+    <p id="earthModalSub">ئێستا کاتی بانگە لەم وڵاتانە</p>
+    <div class="earth-modal-wave" id="earthModalWave"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  </div>
+  <div style="display:flex;gap:10px">
+    <button type="button" class="chip" id="earthModalCloseBtn">داخستن ✕</button>
+  </div>
+</div>
 <audio id="quranAudio" preload="none"></audio>
 
 <script>
@@ -776,6 +834,8 @@ function saveCurrentUserProgress(immediate=false){
 function showSection(id){
   document.querySelectorAll("section").forEach(s=>s.classList.remove("on"));
   $(id).classList.add("on");
+  const gw=document.querySelector(".glass-name-wrap");
+  if(gw)gw.style.display=(id==="welcome")?"flex":"none";
   window.scrollTo({top:0,behavior:"smooth"});
   if(id!=="reader")stopRecitation(true);
   if(id!=="hifz")hzStopMic();
@@ -1555,20 +1615,12 @@ function hzListen(){
     hzSay("نەتوانرا مایکرۆفۆن کار بکات: "+(err.message||"تکایە دووبارە هەوڵبدە."));
   }
 }
-async function hzStartMic(){
+function hzStartMic(){
   if(!window.isSecureContext&&!["localhost","127.0.0.1"].includes(location.hostname)){
     hzSay("بۆ کارکردنی مایکرۆفۆن پێویستە لینکەکە HTTPS بێت.");return;
   }
   if(!SR){hzSay("ئەم وێبگەڕە پشتگیری ناسینەوەی دەنگ ناکات. Chrome یان Safari بەکاربهێنە.");return;}
   if(!hz.words.length)return;
-  if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){
-    try{
-      const stream=await navigator.mediaDevices.getUserMedia({audio:true});
-      stream.getTracks().forEach(t=>t.stop());
-    }catch(err){
-      hzSay("تکایە ڕێگەی بەکارهێنانی مایکرۆفۆن بدە لە وێبگەڕەکەت.");return;
-    }
-  }
   stopRecitation(true);
   hz.on=true;hz.t0=Date.now();
   $("hzMic").classList.add("rec");$("hzMic").textContent="■";
@@ -1601,7 +1653,7 @@ $("hzReset").onclick=()=>{
 };
 
 
-const DEFAULT_COLORS={bg:"#06100f",bg2:"#0e2a27",gold:"#d9b26a",ink:"#eee8d6",card:"#0b1f1c",border:"#23423d"};
+const DEFAULT_COLORS={bg:"#06100f",bg2:"#0e2a27",gold:"#d9b26a",ink:"#eee8d6",card:"#0b1f1c",border:"#23423d",prayerClr:"#eee8d6"};
 const DEFAULT_CMS={
   settings:{appTitle:"قورئانی پیرۆز",bismText:"بِسْمِ ٱللَّهِ",footerText:"by ROVER ",showHifz:true,aiKey:"AQ.Ab8RN6JE2HnhlGblYiM__SMhOfelGqqPrk2F7EbbzhiICMoacg",colors:{...DEFAULT_COLORS}},
   books:[],
@@ -1796,11 +1848,16 @@ function applyCmsToUI(){
   const tg=$("customTopGrid");tg.hidden=!topItems.length;tg.innerHTML=topItems.join("");
   const bg=$("customBooksGrid");bg.hidden=!belowBooks.length;bg.innerHTML=belowBooks.join("");
   const sg=$("customSectionsGrid");sg.hidden=!belowSecs.length;sg.innerHTML=belowSecs.join("");
-  if($("book"))attachResizeHandle($("book"),(w,h)=>{cmsData.settings=cmsData.settings||{};cmsData.settings.quranSize={w,h};});
-  if($("hifzBook"))attachResizeHandle($("hifzBook"),(w,h)=>{cmsData.settings=cmsData.settings||{};cmsData.settings.hifzSize={w,h};});
+  if($("homePrayerWidget"))attachResizeHandle($("homePrayerWidget"),(w,h)=>{cmsData.settings=cmsData.settings||{};cmsData.settings.prayerSize={w,h};},(x,y)=>{cmsData.settings=cmsData.settings||{};cmsData.settings.prayerPos={x,y};},st.prayerPos);
+  if($("earthWidget")){if(st.earthSize){$("earthWidget").style.width=st.earthSize.w+"px";$("earthWidget").style.height=st.earthSize.w+"px";}attachResizeHandle($("earthWidget"),(w,h)=>{const sz=Math.max(64,Math.min(220,w));$("earthWidget").style.width=sz+"px";$("earthWidget").style.height=sz+"px";cmsData.settings=cmsData.settings||{};cmsData.settings.earthSize={w:sz,h:sz};},(x,y)=>{cmsData.settings=cmsData.settings||{};cmsData.settings.earthPos={x,y};},st.earthPos);}
+    if($("book"))attachResizeHandle($("book"),(w,h)=>{cmsData.settings=cmsData.settings||{};cmsData.settings.quranSize={w,h};},(x,y)=>{cmsData.settings=cmsData.settings||{};cmsData.settings.quranPos={x,y};},st.quranPos);
+  if($("hifzBook"))attachResizeHandle($("hifzBook"),(w,h)=>{cmsData.settings=cmsData.settings||{};cmsData.settings.hifzSize={w,h};},(x,y)=>{cmsData.settings=cmsData.settings||{};cmsData.settings.hifzPos={x,y};},st.hifzPos);
   document.querySelectorAll(".custom-shelf-book").forEach((el,idx)=>{
-    attachResizeHandle(el,(w,h)=>{const sbks=(cmsData.books||[]).filter(b=>b.pos==="shelf");if(sbks[idx]){sbks[idx].w=w;sbks[idx].h=h;}});
+    const sbks=(cmsData.books||[]).filter(b=>b.pos==="shelf");
+    attachResizeHandle(el,(w,h)=>{if(sbks[idx]){sbks[idx].w=w;sbks[idx].h=h;}},(x,y)=>{if(sbks[idx]){sbks[idx].posXY={x,y};}},sbks[idx]&&sbks[idx].posXY);
   });
+  startBookCarousel();
+  
 
   // Notifications badge & latest banner
   const notifs=cmsData.notifications||[];
@@ -1844,6 +1901,74 @@ function openCustomBook(idx){
   showSection("customView");
 }
 
+let latestPrayerTimings=null,prayerCdTimer=null,lastPrayerDateStr="";
+function parseTimeMinutes(hhmm){
+  const m=String(hhmm||"").match(/(\d{1,2}):(\d{2})/);
+  if(!m)return 0;
+  return Number(m[1])*60+Number(m[2]);
+}
+function getPrayerCountdownInfo(t){
+  if(!t)return{label:"",nextKey:""};
+  const now=new Date();
+  const nowSec=now.getHours()*3600+now.getMinutes()*60+now.getSeconds();
+  const list=[
+    {key:"Fajr",name:"بەیانی",min:parseTimeMinutes(t.Fajr)},
+    {key:"Sunrise",name:"خۆرهەڵاتن",min:parseTimeMinutes(t.Sunrise)},
+    {key:"Dhuhr",name:"نیوەڕۆ",min:parseTimeMinutes(t.Dhuhr)},
+    {key:"Asr",name:"عەسر",min:parseTimeMinutes(t.Asr)},
+    {key:"Maghrib",name:"ئێوارە",min:parseTimeMinutes(t.Maghrib)},
+    {key:"Isha",name:"شەو",min:parseTimeMinutes(t.Isha)}
+  ];
+  let next=list.find(x=>x.min*60>nowSec);
+  let diffSec=0;
+  if(next){diffSec=next.min*60-nowSec;}
+  else{next=list[0];diffSec=(24*3600-nowSec)+next.min*60;}
+  const hrs=Math.floor(diffSec/3600);
+  const mins=Math.floor((diffSec%3600)/60);
+  const parts=[];
+  if(hrs>0)parts.push(`${toArNum(hrs)} کاتژمێر`);
+  parts.push(`${toArNum(Math.max(1,mins))} خولەک`);
+  return{label:`${parts.join(" و ")} ماوە بۆ بانگی ${next.name}`,nextKey:next.key};
+}
+function renderHomePrayerWidget(){
+  if(!latestPrayerTimings)return;
+  const info=getPrayerCountdownInfo(latestPrayerTimings);
+  if($("homePrayerCd"))$("homePrayerCd").textContent=info.label;
+  const t=latestPrayerTimings;
+  const names=[
+    ["Fajr","بەیانی",t.Fajr],
+    ["Sunrise","خۆرهەڵاتن",t.Sunrise],
+    ["Dhuhr","نیوەڕۆ",t.Dhuhr],
+    ["Asr","عەسر",t.Asr],
+    ["Maghrib","ئێوارە",t.Maghrib],
+    ["Isha","شەو",t.Isha]
+  ];
+  if($("homePrayerGrid")){
+    $("homePrayerGrid").innerHTML=names.map(([k,n,v])=>`<div class="prayer-box ${k===info.nextKey?"next-up":""}"><strong>${n}</strong><span>${String(v||"").slice(0,5)}</span></div>`).join("");
+  }
+}
+async function loadHomeAutoPrayer(){
+  try{
+    const d=new Date();
+    lastPrayerDateStr=d.toDateString();
+    const dd=String(d.getDate()).padStart(2,"0"),mm=String(d.getMonth()+1).padStart(2,"0"),yyyy=d.getFullYear();
+    const mth=(cmsData.settings&&cmsData.settings.prayerMethod)||"13";
+    const url=`https://api.aladhan.com/v1/timings/${dd}-${mm}-${yyyy}?latitude=36.1912&longitude=44.0094&method=${encodeURIComponent(mth)}&school=0`;
+    const res=await (await fetch(url)).json();
+    if(res&&res.data&&res.data.timings){
+      latestPrayerTimings=res.data.timings;
+      renderHomePrayerWidget();
+      clearInterval(prayerCdTimer);
+      prayerCdTimer=setInterval(()=>{
+        if(new Date().toDateString()!==lastPrayerDateStr){loadHomeAutoPrayer();}
+        else{renderHomePrayerWidget();}
+      },20000);
+    }
+  }catch(e){
+    if($("homePrayerCd"))$("homePrayerCd").textContent="کاتی بانگ بەردەست نەبوو";
+  }
+}
+
 async function loadWorldPrayer(query){
   const box=$("prayerResultBox");if(!box)return;
   box.innerHTML=`<div class="loading" style="color:var(--ink)">چاوەڕوان بە، کاتی نوێژەکان دێن...</div>`;
@@ -1858,9 +1983,10 @@ async function loadWorldPrayer(query){
     }
     const res=await (await fetch(url)).json();
     const t=res.data.timings;
+    const info=getPrayerCountdownInfo(t);
     const tz=res.data.meta&&res.data.meta.timezone?res.data.meta.timezone:"";
-    const names=[["بەیانی (الفجر)",t.Fajr],["خۆرهەڵاتن",t.Sunrise],["نیوەڕۆ (الظهر)",t.Dhuhr],["عەسر (العصر)",t.Asr],["ئێوارە (المغرب)",t.Maghrib],["عیشا (العشاء)",t.Isha]];
-    box.innerHTML=`<p class="note">${tz||query}</p><div class="prayer-grid">${names.map(([n,v])=>`<div class="prayer-box"><strong>${n}</strong><span>${v}</span></div>`).join("")}</div>`;
+    const names=[["Fajr","بەیانی",t.Fajr],["Sunrise","خۆرهەڵاتن",t.Sunrise],["Dhuhr","نیوەڕۆ",t.Dhuhr],["Asr","عەسر",t.Asr],["Maghrib","ئێوارە",t.Maghrib],["Isha","شەو",t.Isha]];
+    box.innerHTML=`<p class="note" style="color:var(--gold);font-weight:700">${info.label}</p><p class="note">${tz||query}</p><div class="prayer-grid">${names.map(([k,n,v])=>`<div class="prayer-box ${k===info.nextKey?"next-up":""}"><strong>${n}</strong><span>${String(v||"").slice(0,5)}</span></div>`).join("")}</div>`;
   }catch(e){
     if(query==="AUTO_GEO"){loadWorldPrayer("Erbil, Iraq");return;}
     box.innerHTML=`<div class="prof-card">نەتوانرا کاتی نوێژ بۆ ئەم شوێنە بهێنرێت. ناوی شارەکە بە ئینگلیزی بنووسە (بۆ نموونە: London, UK یان Erbil).</div>`;
@@ -1868,49 +1994,160 @@ async function loadWorldPrayer(query){
 }
 
 let dhikrAudioCtx=null;
-function playWaterDropSound(isDone=false){
+function playBellSound(isDone=false){
   try{
     const AC=window.AudioContext||window.webkitAudioContext;
     if(!AC)return;
     if(!dhikrAudioCtx)dhikrAudioCtx=new AC();
     if(dhikrAudioCtx.state==="suspended")dhikrAudioCtx.resume();
     const now=dhikrAudioCtx.currentTime;
-    const osc=dhikrAudioCtx.createOscillator();
-    const gain=dhikrAudioCtx.createGain();
-    osc.type="sine";
+    const playTone=(freq,vol,dur,delay=0)=>{
+      const osc=dhikrAudioCtx.createOscillator();
+      const gain=dhikrAudioCtx.createGain();
+      osc.type="sine";
+      osc.frequency.setValueAtTime(freq,now+delay);
+      gain.gain.setValueAtTime(0.0001,now+delay);
+      gain.gain.linearRampToValueAtTime(vol,now+delay+0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001,now+delay+dur);
+      osc.connect(gain);gain.connect(dhikrAudioCtx.destination);
+      osc.start(now+delay);osc.stop(now+delay+dur+0.02);
+    };
     if(isDone){
-      osc.frequency.setValueAtTime(660,now);
-      osc.frequency.exponentialRampToValueAtTime(1320,now+0.11);
-      gain.gain.setValueAtTime(0.14,now);
-      gain.gain.exponentialRampToValueAtTime(0.001,now+0.16);
-      osc.connect(gain);gain.connect(dhikrAudioCtx.destination);
-      osc.start(now);osc.stop(now+0.17);
+      playTone(784,0.035,0.45,0);
+      playTone(1046.5,0.03,0.55,0.12);
     }else{
-      osc.frequency.setValueAtTime(480,now);
-      osc.frequency.exponentialRampToValueAtTime(980,now+0.065);
-      gain.gain.setValueAtTime(0.11,now);
-      gain.gain.exponentialRampToValueAtTime(0.001,now+0.085);
-      osc.connect(gain);gain.connect(dhikrAudioCtx.destination);
-      osc.start(now);osc.stop(now+0.09);
+      playTone(880,0.028,0.32,0);
+      playTone(1760,0.01,0.22,0);
     }
   }catch(e){}
 }
-let dhikrList=[],dhikrIdx=0,dhikrCount=0;
+
+let dhikrList=[],dhikrIdx=0,dhikrCount=0,dhikrMode="mic",dhikrErrors=0;
+let dhikrRec=null,dhikrMicOn=false,dhikrLastHear="",dhikrLastStatus="";
 function parseDhikrItems(raw){
   return (raw||"").split(/\n+/).map(x=>x.trim()).filter(Boolean).map(line=>{
     const parts=line.split("|");
     return{text:parts[0].trim(),target:Math.max(1,Number(parts[1])||33)};
   });
 }
+function stopDhikrAll(){
+  dhikrMicOn=false;
+  if(dhikrRec){dhikrRec.onend=null;try{dhikrRec.stop();}catch(e){}dhikrRec=null;}
+}
+function isDhikrMatch(targetText,spokenText){
+  const tw=targetText.split(/\s+/).map(hzNorm).filter(Boolean);
+  const sw=spokenText.split(/\s+/).map(hzNorm).filter(Boolean);
+  if(!sw.length)return false;
+  const matched=tw.filter(t=>sw.some(s=>hzMatch(s,t))).length;
+  if(matched>=Math.max(1,Math.ceil(tw.length*0.5)))return true;
+  const tj=tw.join(""),sj=sw.join("");
+  if(!tj||!sj)return false;
+  if(sj.includes(tj)||tj.includes(sj))return true;
+  return 1-lev(tj,sj)/Math.max(tj.length,sj.length)>=0.62;
+}
+function startDhikrMic(){
+  if(!window.isSecureContext&&!["localhost","127.0.0.1"].includes(location.hostname)){
+    dhikrLastHear="بۆ کارکردنی مایکرۆفۆن پێویستە لینکەکە HTTPS بێت.";dhikrLastStatus="err";renderStepDhikr();return;
+  }
+  if(!SR){
+    dhikrLastHear="ئەم وێبگەڕە پشتگیری مایکرۆفۆن ناکات. Chrome یان Safari بەکاربهێنە.";dhikrLastStatus="err";renderStepDhikr();return;
+  }
+  dhikrMicOn=true;dhikrLastHear="گوێم لێیە... زکرەکە بخوێنە 🎙";dhikrLastStatus="";
+  renderStepDhikr();
+  let lang="ar-SA";
+  let fatal=false;
+  const launch=()=>{
+    if(!dhikrMicOn)return;
+    const r=new SR();
+    dhikrRec=r;r.lang=lang;r.continuous=false;r.interimResults=true;r.maxAlternatives=1;
+    let handled=false;
+    r.onresult=e=>{
+      let full="";
+      let isFinal=false;
+      for(let i=0;i<e.results.length;i++){
+        full+=" "+e.results[i][0].transcript;
+        if(e.results[i].isFinal)isFinal=true;
+      }
+      full=full.trim();
+      if(!full)return;
+      const hearEl=$("dhikrHearBox");
+      if(hearEl&&!isFinal){hearEl.textContent=full;return;}
+      if(!isFinal||handled)return;
+      handled=true;
+      const cur=dhikrList[dhikrIdx];if(!cur)return;
+      if(isDhikrMatch(cur.text,full)){
+        dhikrCount++;
+        dhikrLastHear="✓ ڕاستە: "+full;
+        dhikrLastStatus="ok";
+        const fin=dhikrCount>=cur.target;
+        playBellSound(fin);
+        if(fin){dhikrIdx++;dhikrCount=0;dhikrErrors=0;}
+      }else{
+        dhikrErrors++;
+        dhikrLastHear="✗ هەڵەیە ("+full+")";
+        dhikrLastStatus="err";
+        if(dhikrErrors>=10){
+          stopDhikrAll();
+          renderStepDhikr();
+          return;
+        }
+      }
+      renderStepDhikr();
+    };
+    r.onerror=e=>{
+      if(e.error==="language-not-supported"&&lang==="ar-SA"){lang="ar";return;}
+      if(e.error==="not-allowed"||e.error==="service-not-allowed"){
+        fatal=true;dhikrLastHear="مایکرۆفۆن ڕێگەپێنەدراوە. لە ڕێکخستنەکان ڕێگەی پێ بدە.";dhikrLastStatus="err";
+        stopDhikrAll();renderStepDhikr();
+      }else if(e.error==="audio-capture"){
+        fatal=true;dhikrLastHear="مایکرۆفۆن نەدۆزرایەوە.";dhikrLastStatus="err";
+        stopDhikrAll();renderStepDhikr();
+      }else if(e.error==="network"){
+        fatal=true;dhikrLastHear="ئینتەرنێت پێویستە بۆ مایکرۆفۆن.";dhikrLastStatus="err";
+        stopDhikrAll();renderStepDhikr();
+      }
+    };
+    r.onend=()=>{
+      if(dhikrMicOn&&!fatal&&dhikrRec===r)setTimeout(launch,250);
+    };
+    try{r.start();}
+    catch(err){
+      dhikrLastHear="نەتوانرا مایکرۆفۆن کار بکات: "+(err.message||"");dhikrLastStatus="err";
+      stopDhikrAll();renderStepDhikr();
+    }
+  };
+  launch();
+}
 function renderStepDhikr(){
   const box=$("cvBody");if(!box)return;
   if(!dhikrList.length){box.innerHTML=`<div class="prof-card">هیچ زکرێک نییە.</div>`;return;}
   if(dhikrIdx>=dhikrList.length){
-    box.innerHTML=`<div class="dhikr-card" style="padding:26px 16px"><p style="color:var(--gold);font-size:24px">ماشائەڵڵا! هەموو زکرەکان تەواو بوون ✓</p><button type="button" class="go" onclick="dhikrIdx=0;dhikrCount=0;renderStepDhikr()">دووبارە دەستپێکردنەوە ↺</button></div>`;
+    stopDhikrAll();
+    box.innerHTML=`<div class="dhikr-card" style="padding:26px 16px"><p style="color:var(--gold);font-size:24px">ماشائەڵڵا! هەموو زکرەکان تەواو بوون ✓</p><button type="button" class="go" onclick="dhikrIdx=0;dhikrCount=0;dhikrErrors=0;dhikrLastHear='';dhikrLastStatus='';renderStepDhikr()">دووبارە دەستپێکردنەوە ↺</button></div>`;
     return;
   }
   const cur=dhikrList[dhikrIdx];
   const pct=Math.min(100,Math.round((dhikrCount/cur.target)*100));
+  let extraHtml="";
+  if(dhikrErrors>=10){
+    extraHtml=`
+      <div class="adhkar-err-bar">
+        <p style="margin:0 0 8px">١٠ هەڵەت کرد! دەتەوێت دووبارە بکەیتەوە؟</p>
+        <div style="display:flex;gap:8px;justify-content:center">
+          <button type="button" class="chip active" id="dhikrRetryBtn">دووبارە بکەوە ↻</button>
+          <button type="button" class="chip danger" id="dhikrExitBtn">دەرچوون ←</button>
+        </div>
+      </div>`;
+  }else{
+    const hearText=dhikrLastHear||(dhikrMicOn?"گوێم لێیە... زکرەکە بخوێنە 🎙":"مایکرۆفۆن دابگرە یان پەنجە بنێ بە دوگمەکەدا");
+    const hearClr=dhikrLastStatus==="ok"?"color:#86efac;border-color:#16a34a":dhikrLastStatus==="err"?"color:#fca5a5;border-color:#ef4444":"";
+    extraHtml=`
+      <div class="adhkar-hear" id="dhikrHearBox" style="${hearClr}">${hearText}</div>
+      <div style="display:flex;justify-content:center;gap:10px;margin:8px 0">
+        <button type="button" class="hz-mic ${dhikrMicOn?"rec":""}" id="dhikrMicBtn" style="width:58px;height:58px;font-size:24px">${dhikrMicOn?"■":"🎙"}</button>
+      </div>
+      <div class="adhkar-err-bar">هەڵەکان: ${toArNum(dhikrErrors)} / ١٠</div>`;
+  }
   box.innerHTML=`
     <div class="dhikr-card" style="padding:20px 16px">
       <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-bottom:10px">
@@ -1919,10 +2156,11 @@ function renderStepDhikr(){
       </div>
       <div class="surah-progress-track"><div class="surah-progress-bar" style="width:${pct}%"></div></div>
       <p style="font-size:24px;margin:18px 0">${cur.text}</p>
-      <button type="button" class="go" id="tapDhikrBtn" style="font-size:20px;padding:16px;border-radius:18px;margin-bottom:12px">
-        پەنجەی لێبدە (${toArNum(dhikrCount)} / ${toArNum(cur.target)})
+      <button type="button" class="go" id="tapDhikrBtn" style="font-size:19px;padding:14px;border-radius:18px;margin-bottom:10px">
+        ژماردن (${toArNum(dhikrCount)} / ${toArNum(cur.target)})
       </button>
-      <div style="display:flex;justify-content:space-between;gap:8px">
+      ${extraHtml}
+      <div style="display:flex;justify-content:space-between;gap:8px;margin-top:12px">
         <button type="button" class="chip" id="prevDhikrBtn" ${dhikrIdx===0?"disabled":""}>→ پێشتر</button>
         <button type="button" class="chip" id="nextDhikrBtn">دواتر ←</button>
       </div>
@@ -1930,16 +2168,20 @@ function renderStepDhikr(){
   $("tapDhikrBtn").onclick=()=>{
     dhikrCount++;
     const finished=dhikrCount>=cur.target;
-    playWaterDropSound(finished);
-    if(finished){dhikrIdx++;dhikrCount=0;}
+    playBellSound(finished);
+    if(finished){dhikrIdx++;dhikrCount=0;dhikrErrors=0;}
     renderStepDhikr();
   };
-  $("prevDhikrBtn").onclick=()=>{if(dhikrIdx>0){dhikrIdx--;dhikrCount=0;renderStepDhikr();}};
-  $("nextDhikrBtn").onclick=()=>{dhikrIdx++;dhikrCount=0;renderStepDhikr();};
+  if($("dhikrMicBtn"))$("dhikrMicBtn").onclick=()=>{dhikrMicOn?(stopDhikrAll(),renderStepDhikr()):startDhikrMic();};
+  if($("dhikrRetryBtn"))$("dhikrRetryBtn").onclick=()=>{dhikrErrors=0;dhikrCount=0;renderStepDhikr();};
+  if($("dhikrExitBtn"))$("dhikrExitBtn").onclick=()=>{stopDhikrAll();showSection("home");};
+  $("prevDhikrBtn").onclick=()=>{if(dhikrIdx>0){stopDhikrAll();dhikrIdx--;dhikrCount=0;dhikrErrors=0;renderStepDhikr();}};
+  $("nextDhikrBtn").onclick=()=>{stopDhikrAll();dhikrIdx++;dhikrCount=0;dhikrErrors=0;renderStepDhikr();};
 }
 
 async function openCustomSection(idx){
   const s=(cmsData.sections||[])[idx];if(!s)return;
+  stopDhikrAll();
   $("cvTitle").textContent=`${s.icon||""} ${s.title}`;
   if(s.type==="prayer"){
     $("cvBody").innerHTML=`
@@ -1956,7 +2198,7 @@ async function openCustomSection(idx){
     return;
   }
   if(s.type==="adhkar"){
-    dhikrList=parseDhikrItems(s.content);dhikrIdx=0;dhikrCount=0;
+    dhikrList=parseDhikrItems(s.content);dhikrIdx=0;dhikrCount=0;dhikrErrors=0;dhikrMode="mic";
     showSection("customView");
     renderStepDhikr();
     return;
@@ -1965,7 +2207,7 @@ async function openCustomSection(idx){
   $("cvBody").innerHTML=`<div class="prof-card" style="white-space:pre-wrap;line-height:2;font-size:18px">${sImg}${s.content||""}</div>`;
   showSection("customView");
 }
-$("cvBack").onclick=()=>showSection("home");
+$("cvBack").onclick=()=>{stopDhikrAll();showSection("home");};
 
 /* ===== Boss Studio (ROVER CMS) ===== */
 document.querySelectorAll(".cms-tab").forEach(btn=>{
@@ -1985,9 +2227,10 @@ function renderBossStudioLists(){
   $("cmsFooterText").value=st.footerText||"";
   $("cmsShowHifz").checked=st.showHifz!==false;
   if($("cmsAiKey"))$("cmsAiKey").value=st.aiKey||"";
+  if($("cmsPrayerMethod"))$("cmsPrayerMethod").value=String(st.prayerMethod||"13");
   $("clrBg").value=c.bg;$("clrBg2").value=c.bg2;
   $("clrGold").value=c.gold;$("clrInk").value=c.ink;
-  $("clrCard").value=c.card;$("clrBorder").value=c.border;
+  $("clrCard").value=c.card;$("clrBorder").value=c.border;if($("clrPrayer"))$("clrPrayer").value=c.prayerClr||c.ink||"#eee8d6";
 
   $("cmsBooksList").innerHTML=(cmsData.books||[]).map((b,i)=>`
     <div class="cms-item"><span>📚 ${b.title}</span><button type="button" class="chip danger" onclick="deleteCmsBook(${i})">سڕینەوە</button></div>`).join("");
@@ -2017,12 +2260,13 @@ $("cmsSaveSettingsBtn").onclick=async()=>{
     footerText:$("cmsFooterText").value.trim()||"by ROVER",
     showHifz:$("cmsShowHifz").checked,
     aiKey:$("cmsAiKey")?$("cmsAiKey").value.trim():"",
+    prayerMethod:$("cmsPrayerMethod")?$("cmsPrayerMethod").value:"13",
     quranCover:(cmsData.settings&&cmsData.settings.quranCover)||"",
     hifzCover:(cmsData.settings&&cmsData.settings.hifzCover)||"",
     colors:{
       bg:$("clrBg").value,bg2:$("clrBg2").value,
       gold:$("clrGold").value,ink:$("clrInk").value,
-      card:$("clrCard").value,border:$("clrBorder").value
+      card:$("clrCard").value,border:$("clrBorder").value,prayerClr:$("clrPrayer")?$("clrPrayer").value:"#eee8d6"
     }
   };
   if(await saveCmsToSupabase())alert("ڕێکخستن و ڕەنگەکان پاشەکەوت کران ✓");
@@ -2104,6 +2348,7 @@ function applyLiveColors(c){
   root.setProperty("--bg",c.bg);root.setProperty("--bg2",c.bg2);
   root.setProperty("--gold",c.gold);root.setProperty("--ink",c.ink);
   root.setProperty("--card",c.card);root.setProperty("--border",c.border);
+  root.setProperty("--prayer-clr",c.prayerClr||c.ink||"#eee8d6");
   document.body.style.background=`radial-gradient(110% 65% at 50% 0%,${c.bg2},${c.bg} 72%) ${c.bg}`;
 }
 
@@ -2113,13 +2358,13 @@ window.applyPresetTheme=(bg,bg2,gold,ink,card,border)=>{
   applyLiveColors({bg,bg2,gold,ink,card,border});
 };
 
-["clrBg","clrBg2","clrGold","clrInk","clrCard","clrBorder"].forEach(id=>{
+["clrBg","clrBg2","clrGold","clrInk","clrCard","clrBorder","clrPrayer"].forEach(id=>{
   const el=$(id);
   if(el)el.addEventListener("input",()=>{
     applyLiveColors({
       bg:$("clrBg").value,bg2:$("clrBg2").value,
       gold:$("clrGold").value,ink:$("clrInk").value,
-      card:$("clrCard").value,border:$("clrBorder").value
+      card:$("clrCard").value,border:$("clrBorder").value,prayerClr:$("clrPrayer")?$("clrPrayer").value:"#eee8d6"
     });
   });
 });
@@ -2147,8 +2392,11 @@ document.querySelectorAll(".drop-zone").forEach(dz=>{
   };
 });
 
-function attachResizeHandle(el,onResize){
+function attachResizeHandle(el,onResize,onMove,savedPos){
   el.classList.add("resizable-item");
+  if(savedPos&&(savedPos.x||savedPos.y)){
+    el.style.transform=`translate(${savedPos.x||0}px,${savedPos.y||0}px)`;
+  }
   let handle=el.querySelector(".resize-handle");
   if(!handle){
     handle=document.createElement("span");
@@ -2156,7 +2404,7 @@ function attachResizeHandle(el,onResize){
     handle.textContent="⤢";
     el.appendChild(handle);
   }
-  const startDrag=ev=>{
+  const startResize=ev=>{
     if(!document.body.classList.contains("visual-edit"))return;
     ev.preventDefault();ev.stopPropagation();
     const pt=ev.touches?ev.touches[0]:ev;
@@ -2167,7 +2415,7 @@ function attachResizeHandle(el,onResize){
       const newW=Math.max(90,Math.min(340,startW+(startX-mp.clientX)));
       const newH=Math.max(90,Math.min(420,startH+(mp.clientY-startY)));
       el.style.width=newW+"px";el.style.height=newH+"px";
-      onResize(Math.round(newW),Math.round(newH));
+      if(onResize)onResize(Math.round(newW),Math.round(newH));
     };
     const end=()=>{
       window.removeEventListener("mousemove",move);window.removeEventListener("mouseup",end);
@@ -2176,8 +2424,59 @@ function attachResizeHandle(el,onResize){
     window.addEventListener("mousemove",move);window.addEventListener("mouseup",end);
     window.addEventListener("touchmove",move,{passive:false});window.addEventListener("touchend",end);
   };
-  handle.onmousedown=startDrag;
-  handle.ontouchstart=startDrag;
+  handle.onmousedown=startResize;
+  handle.ontouchstart=startResize;
+
+  if(onMove){
+    let curX=(savedPos&&savedPos.x)||0,curY=(savedPos&&savedPos.y)||0;
+    const startMove=ev=>{
+      if(!document.body.classList.contains("visual-edit")||ev.target===handle)return;
+      ev.preventDefault();ev.stopPropagation();
+      const pt=ev.touches?ev.touches[0]:ev;
+      const sx=pt.clientX-curX,sy=pt.clientY-curY;
+      const move=mEv=>{
+        const mp=mEv.touches?mEv.touches[0]:mEv;
+        curX=Math.round(mp.clientX-sx);curY=Math.round(mp.clientY-sy);
+        el.style.transform=`translate(${curX}px,${curY}px)`;
+        onMove(curX,curY);
+      };
+      const end=()=>{
+        window.removeEventListener("mousemove",move);window.removeEventListener("mouseup",end);
+        window.removeEventListener("touchmove",move);window.removeEventListener("touchend",end);
+      };
+      window.addEventListener("mousemove",move);window.addEventListener("mouseup",end);
+      window.addEventListener("touchmove",move,{passive:false});window.addEventListener("touchend",end);
+    };
+    el.onmousedown=startMove;
+    el.ontouchstart=startMove;
+  }
+}
+
+let bookCarouselTimer=null;
+function startBookCarousel(){
+  const row=document.querySelector(".bookrow");
+  if(!row)return;
+  const resetTimer=()=>{
+    clearTimeout(bookCarouselTimer);
+    bookCarouselTimer=setTimeout(()=>{
+      if(document.body.classList.contains("visual-edit"))return;
+      const items=Array.from(row.querySelectorAll(".bk.big")).filter(b=>!b.hidden);
+      if(items.length>1){
+        const maxScroll=row.scrollWidth-row.clientWidth;
+        if(maxScroll>10){
+          const cur=Math.abs(row.scrollLeft);
+          const step=items[0].offsetWidth+16;
+          if(cur+step>=maxScroll-10){row.scrollTo({left:0,behavior:"smooth"});}
+          else{row.scrollBy({left:-step,behavior:"smooth"});}
+        }
+      }
+      resetTimer();
+    },5000);
+  };
+  ["touchstart","pointerdown","mousedown","scroll"].forEach(ev=>{
+    row.addEventListener(ev,resetTimer,{passive:true});
+  });
+  resetTimer();
 }
 
 $("visualEditBtn").onclick=()=>{
@@ -2469,6 +2768,399 @@ async function renderAiLogs(){
 }
 
 $("refreshAiLogsBtn").onclick=renderAiLogs;
+
+/* ===== زەوی ڕاستی (شەو و ڕۆژ وەک iPhone + بانگی جیهان + شەپۆلی دەنگ) ===== */
+const WORLD_ADHAN_CITIES=[
+  {name:"هەولێر",lat:36.19,lon:44.01},{name:"مەککە",lat:21.42,lon:39.83},
+  {name:"مەدینە",lat:24.47,lon:39.61},{name:"بەغدا",lat:33.31,lon:44.36},
+  {name:"ئیستەنبوڵ",lat:41.01,lon:28.98},{name:"قاهیرە",lat:30.04,lon:31.24},
+  {name:"ڕیاز",lat:24.71,lon:46.67},{name:"دوبەی",lat:25.20,lon:55.27},
+  {name:"تاران",lat:35.69,lon:51.39},{name:"لەندەن",lat:51.51,lon:-0.13},
+  {name:"پاریس",lat:48.86,lon:2.35},{name:"بەرلین",lat:52.52,lon:13.40},
+  {name:"ڕەبات",lat:34.02,lon:-6.84},{name:"داکا",lat:23.81,lon:90.41},
+  {name:"کەراچی",lat:24.86,lon:67.00},{name:"کوالالامپور",lat:3.14,lon:101.69},
+  {name:"جاکارتا",lat:-6.21,lon:106.85},{name:"تۆکیۆ",lat:35.68,lon:139.69},
+  {name:"نیویۆرک",lat:40.71,lon:-74.01},{name:"تۆرۆنتۆ",lat:43.65,lon:-79.38}
+];
+
+// Simplified realistic continent outlines [lon, lat]
+const EARTH_LAND=[
+  // Africa
+  [[-17,15],[-13,28],[-6,36],[10,37],[12,33],[25,32],[32,31],[34,27],[43,12],[51,12],[49,5],[41,-2],[40,-11],[35,-20],[28,-33],[18,-35],[15,-25],[12,-15],[9,-4],[9,4],[2,6],[-8,4],[-17,15]],
+  // Eurasia
+  [[-9,37],[-9,43],[-2,43],[3,43],[8,44],[13,45],[16,40],[23,38],[27,41],[30,41],[36,36],[35,31],[40,28],[48,30],[56,26],[60,22],[67,24],[73,19],[77,8],[81,15],[88,22],[92,20],[98,15],[103,2],[105,10],[109,12],[108,21],[121,25],[122,31],[120,38],[129,35],[131,42],[140,42],[142,53],[160,60],[170,66],[135,70],[105,74],[70,72],[45,68],[30,70],[18,69],[5,61],[-5,58],[-9,52],[-5,49],[-9,37]],
+  // Americas
+  [[-168,65],[-155,71],[-135,69],[-125,60],[-124,45],[-117,32],[-105,20],[-92,15],[-83,9],[-78,9],[-75,11],[-62,10],[-50,1],[-35,-6],[-38,-15],[-41,-22],[-52,-33],[-65,-43],[-69,-54],[-75,-46],[-71,-30],[-70,-18],[-81,-5],[-79,9],[-88,21],[-97,26],[-90,29],[-81,25],[-75,35],[-70,42],[-60,46],[-65,58],[-80,62],[-95,68],[-135,70],[-168,65]],
+  // Australia
+  [[114,-22],[122,-17],[131,-12],[136,-15],[142,-11],[146,-18],[153,-27],[150,-37],[141,-38],[135,-34],[125,-34],[115,-34],[114,-22]],
+  // Greenland
+  [[-52,60],[-42,60],[-22,70],[-18,81],[-45,83],[-68,77],[-52,60]]
+];
+
+function getSolarInfo(date){
+  const start=new Date(Date.UTC(date.getUTCFullYear(),0,1));
+  const dayOfYear=Math.floor((date-start)/86400000)+1;
+  const utcHours=date.getUTCHours()+date.getUTCMinutes()/60+date.getUTCSeconds()/3600;
+  const gamma=(2*Math.PI/365)*(dayOfYear-1+(utcHours-12)/24);
+  const decl=0.006918-0.399912*Math.cos(gamma)+0.070257*Math.sin(gamma)-0.006758*Math.cos(2*gamma)+0.000907*Math.sin(2*gamma);
+  const eot=229.18*(0.000075+0.001868*Math.cos(gamma)-0.032077*Math.sin(gamma)-0.014615*Math.cos(2*gamma)-0.040849*Math.sin(2*gamma));
+  const subLon=-15*(utcHours-12+eot/60);
+  return{decl,eot,utcHours,subLon};
+}
+
+function getCityActiveAdhan(city,solar){
+  const latR=city.lat*Math.PI/180;
+  const noon=12-city.lon/15-solar.eot/60;
+  const hourAngle=ang=>{
+    const cosH=(Math.cos(ang*Math.PI/180)-Math.sin(latR)*Math.sin(solar.decl))/(Math.cos(latR)*Math.cos(solar.decl));
+    if(Math.abs(cosH)>1)return 0;
+    return Math.acos(cosH)*180/Math.PI/15;
+  };
+  const fajr=(noon-hourAngle(108)+24)%24;
+  const dhuhr=(noon+24)%24;
+  const asrShift=Math.atan(1+Math.tan(Math.abs(latR-solar.decl)))*180/Math.PI;
+  const asr=(noon+hourAngle(90-asrShift)+24)%24;
+  const maghrib=(noon+hourAngle(90.833)+24)%24;
+  const isha=(noon+hourAngle(107)+24)%24;
+  const prayers=[["بەیانی",fajr],["نیوەڕۆ",dhuhr],["عەسر",asr],["ئێوارە",maghrib],["شەو",isha]];
+  let best=null,bestDiff=999;
+  for(const [pName,pHr] of prayers){
+    let diff=Math.abs(solar.utcHours-pHr)*60;
+    if(diff>720)diff=1440-diff;
+    if(diff<bestDiff){bestDiff=diff;best={city:city.name,prayer:pName,diff,lat:city.lat,lon:city.lon};}
+  }
+  return best;
+}
+
+function findGlobalAdhanNow(){
+  const solar=getSolarInfo(new Date());
+  const all=WORLD_ADHAN_CITIES.map(c=>getCityActiveAdhan(c,solar)).filter(Boolean);
+  all.sort((a,b)=>a.diff-b.diff);
+  return{active:all.filter(x=>x.diff<=16),closest:all[0],solar};
+}
+
+let earthRot=0,earthPulse=0;
+
+function drawRealisticEarth(canvas,rotDeg,solar,activeCities){
+  if(!canvas)return;
+  const ctx=canvas.getContext("2d");
+  const W=canvas.width,H=canvas.height,cx=Math.floor(W/2),cy=Math.floor(H/2),R=Math.floor(W*0.44),D=R*2;
+  const sx=cx-R,sy=cy-R;
+  ctx.clearRect(0,0,W,H);
+
+  // Outer atmosphere glow
+  const atm=ctx.createRadialGradient(cx,cy,R*0.9,cx,cy,R*1.12);
+  atm.addColorStop(0,"rgba(56,189,248,0.42)");
+  atm.addColorStop(1,"rgba(56,189,248,0)");
+  ctx.fillStyle=atm;
+  ctx.beginPath();ctx.arc(cx,cy,R*1.12,0,Math.PI*2);ctx.fill();
+
+  // Clip sphere
+  ctx.save();
+  ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.clip();
+
+  // Ocean gradient
+  const oc=ctx.createRadialGradient(cx-R*0.3,cy-R*0.3,R*0.1,cx,cy,R);
+  oc.addColorStop(0,"#2589bd");
+  oc.addColorStop(0.65,"#114b7a");
+  oc.addColorStop(1,"#061a30");
+  ctx.fillStyle=oc;
+  ctx.fillRect(sx,sy,D,D);
+
+  const proj=(lon,lat)=>{
+    const dLon=(lon-rotDeg)*Math.PI/180;
+    const latR=lat*Math.PI/180;
+    const z=Math.cos(latR)*Math.cos(dLon);
+    const x=cx+R*Math.cos(latR)*Math.sin(dLon);
+    const y=cy-R*Math.sin(latR);
+    return{x,y,z};
+  };
+
+  // Draw continents (daylight green/earth tone)
+  ctx.fillStyle="#3a946a";
+  ctx.strokeStyle="rgba(167,243,208,0.28)";
+  ctx.lineWidth=1;
+  EARTH_LAND.forEach(poly=>{
+    ctx.beginPath();
+    let started=false;
+    poly.forEach(([lo,la])=>{
+      const p=proj(lo,la);
+      if(p.z>=-0.15){
+        if(!started){ctx.moveTo(p.x,p.y);started=true;}
+        else ctx.lineTo(p.x,p.y);
+      }
+    });
+    if(started){ctx.closePath();ctx.fill();ctx.stroke();}
+  });
+
+  // Real-time Day/Night terminator (darkens night side cleanly with integer stride)
+  const imgData=ctx.getImageData(sx,sy,D,D);
+  const d=imgData.data,iw=imgData.width,ih=imgData.height;
+  const sunX=Math.cos(solar.decl)*Math.sin((solar.subLon-rotDeg)*Math.PI/180);
+  const sunY=Math.sin(solar.decl);
+  const sunZ=Math.cos(solar.decl)*Math.cos((solar.subLon-rotDeg)*Math.PI/180);
+
+  for(let py=0;py<ih;py++){
+    const ny=(R-py)/R;
+    for(let px=0;px<iw;px++){
+      const nx=(px-R)/R;
+      const r2=nx*nx+ny*ny;
+      if(r2>1)continue;
+      const nz=Math.sqrt(1-r2);
+      const dot=nx*sunX+ny*sunY+nz*sunZ;
+      const i=(py*iw+px)*4;
+      if(dot<0.08){
+        const nightFactor=Math.min(1,Math.max(0,(0.08-dot)/0.28));
+        const darken=1-nightFactor*0.88;
+        d[i]=Math.round(d[i]*darken);
+        d[i+1]=Math.round(d[i+1]*darken);
+        d[i+2]=Math.round(d[i+2]*darken);
+      }
+    }
+  }
+  ctx.putImageData(imgData,sx,sy);
+
+  // Night-side city lights for major cities
+  WORLD_ADHAN_CITIES.forEach(c=>{
+    const p=proj(c.lon,c.lat);
+    if(p.z<=0)return;
+    const dLonSun=(c.lon-solar.subLon)*Math.PI/180;
+    const latR=c.lat*Math.PI/180;
+    const sunDot=Math.sin(latR)*Math.sin(solar.decl)+Math.cos(latR)*Math.cos(solar.decl)*Math.cos(dLonSun);
+    if(sunDot<0.02){
+      ctx.fillStyle="rgba(253,224,71,0.9)";
+      ctx.beginPath();ctx.arc(p.x,p.y,W>300?2.6:1.8,0,Math.PI*2);ctx.fill();
+    }
+  });
+
+  // Pulsing Adhan sound waves on active Adhan cities!
+  activeCities.forEach(c=>{
+    const p=proj(c.lon,c.lat);
+    if(p.z<=0.05)return;
+    const maxRad=W>300?26:16;
+    for(let k=0;k<2;k++){
+      const ph=(earthPulse+k*0.5)%1;
+      const rad=3+ph*maxRad;
+      ctx.strokeStyle=`rgba(217,178,106,${(1-ph)*0.95})`;
+      ctx.lineWidth=W>300?2.2:1.5;
+      ctx.beginPath();ctx.arc(p.x,p.y,rad,0,Math.PI*2);ctx.stroke();
+    }
+    ctx.fillStyle="#4ade80";
+    ctx.beginPath();ctx.arc(p.x,p.y,W>300?4:2.8,0,Math.PI*2);ctx.fill();
+  });
+
+  ctx.restore();
+}
+
+function updateEarthWaveBars(){
+  const bars=[...document.querySelectorAll("#earthModalWave span")];
+  if(!bars.length)return;
+  bars.forEach((b,i)=>{
+    const h=5+Math.abs(Math.sin(earthPulse*10+i*0.8))*14;
+    b.style.height=Math.round(h)+"px";
+  });
+}
+
+function createUltraEarthEngine(canvas){
+  if(!canvas||typeof THREE==="undefined")return null;
+  try{
+    const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:"high-performance"});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||2,3));
+    renderer.setSize(canvas.width,canvas.height,false);
+
+    const scene=new THREE.Scene();
+    const camera=new THREE.PerspectiveCamera(36,1,0.1,100);
+    camera.position.z=2.85;
+
+    const loader=new THREE.TextureLoader();
+    loader.crossOrigin="anonymous";
+    const dayTex=loader.load("https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-blue-marble.jpg");
+    const nightTex=loader.load("https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-night.jpg");
+
+    const uniforms={
+      dayTex:{value:dayTex},
+      nightTex:{value:nightTex},
+      sunDir:{value:new THREE.Vector3(1,0,0.4).normalize()}
+    };
+
+    const earthMat=new THREE.ShaderMaterial({
+      uniforms,
+      vertexShader:`
+        varying vec2 vUv;
+        varying vec3 vNormalWorld;
+        varying vec3 vViewDir;
+        void main(){
+          vUv=uv;
+          vec4 worldPos=modelMatrix*vec4(position,1.0);
+          vNormalWorld=normalize(mat3(modelMatrix)*normal);
+          vViewDir=normalize(cameraPosition-worldPos.xyz);
+          gl_Position=projectionMatrix*viewMatrix*worldPos;
+        }
+      `,
+      fragmentShader:`
+        uniform sampler2D dayTex;
+        uniform sampler2D nightTex;
+        uniform vec3 sunDir;
+        varying vec2 vUv;
+        varying vec3 vNormalWorld;
+        varying vec3 vViewDir;
+        void main(){
+          vec3 dayCol=texture2D(dayTex,vUv).rgb;
+          vec3 nightCol=texture2D(nightTex,vUv).rgb;
+          float ndotl=dot(normalize(vNormalWorld),normalize(sunDir));
+          float dayMix=smoothstep(-0.14,0.18,ndotl);
+          float twilight=exp(-pow(ndotl*6.5,2.0))*0.28;
+          vec3 nightDark=nightCol*1.65+vec3(0.01,0.015,0.03);
+          vec3 dayLit=dayCol*(0.28+0.92*max(ndotl,0.0));
+          vec3 col=mix(nightDark,dayLit,dayMix);
+          col+=vec3(1.0,0.45,0.12)*twilight;
+          float fresnel=pow(1.0-max(dot(normalize(vNormalWorld),normalize(vViewDir)),0.0),3.2);
+          col+=vec3(0.22,0.68,1.0)*fresnel*(0.35+0.45*dayMix);
+          gl_FragColor=vec4(col,1.0);
+        }
+      `
+    });
+
+    const earthMesh=new THREE.Mesh(new THREE.SphereGeometry(1,64,64),earthMat);
+    scene.add(earthMesh);
+
+    const pulseRingGeo=new THREE.RingGeometry(0.03,0.055,32);
+    const pulseRingMat=new THREE.MeshBasicMaterial({color:0xd9b26a,side:THREE.DoubleSide,transparent:true,opacity:0.9});
+    const pulseRing=new THREE.Mesh(pulseRingGeo,pulseRingMat);
+    earthMesh.add(pulseRing);
+
+    const dotMesh=new THREE.Mesh(new THREE.SphereGeometry(0.025,16,16),new THREE.MeshBasicMaterial({color:0x4ade80}));
+    earthMesh.add(dotMesh);
+
+    return{
+      ready:()=>dayTex.image&&nightTex.image,
+      render:(rotDeg,solar,activeCity,rotX=0,zoom=2.85)=>{
+        earthMesh.rotation.y=rotDeg*Math.PI/180;
+        earthMesh.rotation.x=rotX;
+        camera.position.z=zoom;
+        const sLon=solar.subLon*Math.PI/180;
+        const sLat=solar.decl;
+        uniforms.sunDir.value.set(
+          Math.cos(sLat)*Math.sin(sLon),
+          Math.sin(sLat),
+          Math.cos(sLat)*Math.cos(sLon)
+        ).normalize();
+        if(activeCity){
+          const phi=(90-activeCity.lat)*Math.PI/180;
+          const theta=(activeCity.lon+90)*Math.PI/180;
+          const r=1.015;
+          const px=-r*Math.sin(phi)*Math.cos(theta);
+          const py=r*Math.cos(phi);
+          const pz=r*Math.sin(phi)*Math.sin(theta);
+          dotMesh.position.set(px,py,pz);
+          pulseRing.position.set(px,py,pz);
+          pulseRing.lookAt(px*2,py*2,pz*2);
+          const sc=1+earthPulse*3.2;
+          pulseRing.scale.set(sc,sc,1);
+          pulseRingMat.opacity=1-earthPulse;
+        }
+        renderer.render(scene,camera);
+      }
+    };
+  }catch(e){return null;}
+}
+
+let modalRotY=0,modalRotX=0.25,modalZoom=2.85;
+function startEarthLoop(){
+  let lastInfoCheck=0;
+  let cachedGlobal=findGlobalAdhanNow();
+  const glSmall=createUltraEarthEngine($("earthCanvas"));
+  const glModal=createUltraEarthEngine($("earthModalCanvas"));
+  const tick=()=>{
+    earthRot=(earthRot+0.25)%360;
+    earthPulse=(earthPulse+0.018)%1;
+    const now=Date.now();
+    if(now-lastInfoCheck>15000){
+      lastInfoCheck=now;
+      cachedGlobal=findGlobalAdhanNow();
+      const act=cachedGlobal.active.length?cachedGlobal.active:[cachedGlobal.closest];
+      const top=act[0];
+      if(top){
+        const txt=cachedGlobal.active.length?`ئێستا بانگی ${top.prayer}ە لە ${top.city} 🕌`:`نزیکترین بانگ: ${top.prayer} لە ${top.city}`;
+        if($("earthModalTitle"))$("earthModalTitle").textContent=txt;
+        if($("earthModalSub"))$("earthModalSub").textContent=cachedGlobal.active.map(x=>`${x.city} (${x.prayer})`).join(" · ");
+      }
+    }
+    const drawList=cachedGlobal.active.length?cachedGlobal.active:[cachedGlobal.closest];
+    if($("home").classList.contains("on")){
+      if(glSmall)glSmall.render(earthRot,cachedGlobal.solar,drawList[0],0,2.85);
+      else drawRealisticEarth($("earthCanvas"),earthRot,cachedGlobal.solar,drawList);
+    }
+    if($("earthModal").classList.contains("on")){
+      if(glModal)glModal.render(modalRotY,cachedGlobal.solar,drawList[0],modalRotX,modalZoom);
+      else drawRealisticEarth($("earthModalCanvas"),modalRotY,cachedGlobal.solar,drawList);
+    }
+    updateEarthWaveBars();
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+
+  // Double-tap on small Earth opens full interactive modal
+  let lastTapTime=0;
+  const ew=$("earthWidget");
+  if(ew){
+    ew.addEventListener("click",()=>{
+      if(document.body.classList.contains("visual-edit"))return;
+      const now=Date.now();
+      if(now-lastTapTime<380){
+        lastTapTime=0;
+        modalRotY=earthRot;modalRotX=0.2;modalZoom=2.85;
+        $("earthModal").classList.add("on");
+      }else{
+        lastTapTime=now;
+      }
+    });
+  }
+
+  // Interactive 3D finger drag (all directions) & pinch-zoom on modal Earth
+  const mc=$("earthModalCanvas");
+  if(mc){
+    mc.style.touchAction="none";
+    let dragging=false,lastX=0,lastY=0,pinchDist=0;
+    mc.addEventListener("touchstart",e=>{
+      if(e.touches.length===1){
+        dragging=true;lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;pinchDist=0;
+      }else if(e.touches.length===2){
+        dragging=false;
+        pinchDist=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+      }
+    },{passive:true});
+    mc.addEventListener("touchmove",e=>{
+      e.preventDefault();
+      if(e.touches.length===1&&dragging){
+        const dx=e.touches[0].clientX-lastX,dy=e.touches[0].clientY-lastY;
+        modalRotY+=dx*0.55;
+        modalRotX=Math.max(-1.45,Math.min(1.45,modalRotX+dy*0.008));
+        lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;
+      }else if(e.touches.length===2&&pinchDist>0){
+        const nd=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+        modalZoom=Math.max(1.55,Math.min(4.6,modalZoom-(nd-pinchDist)*0.01));
+        pinchDist=nd;
+      }
+    },{passive:false});
+    mc.addEventListener("touchend",()=>{dragging=false;pinchDist=0;});
+    mc.addEventListener("mousedown",e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;});
+    window.addEventListener("mousemove",e=>{
+      if(!dragging)return;
+      modalRotY+=(e.clientX-lastX)*0.55;
+      modalRotX=Math.max(-1.45,Math.min(1.45,modalRotX+(e.clientY-lastY)*0.008));
+      lastX=e.clientX;lastY=e.clientY;
+    });
+    window.addEventListener("mouseup",()=>{dragging=false;});
+    mc.addEventListener("wheel",e=>{
+      e.preventDefault();
+      modalZoom=Math.max(1.55,Math.min(4.6,modalZoom+e.deltaY*0.002));
+    },{passive:false});
+    mc.ondblclick=()=>$("earthModal").classList.remove("on");
+  }
+  if($("earthModalCloseBtn"))$("earthModalCloseBtn").onclick=()=>$("earthModal").classList.remove("on");
+}
+startEarthLoop();
 
 init();
 </script>
