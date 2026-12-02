@@ -2961,64 +2961,82 @@ function updateEarthWaveBars(){
   });
 }
 
+let sharedDayTex=null,sharedNightTex=null,sharedEarthTexInit=false;
+function getSharedEarthTextures(){
+  if(sharedEarthTexInit)return{dayTex:sharedDayTex,nightTex:sharedNightTex};
+  sharedEarthTexInit=true;
+  const makeFallback=(isNight)=>{
+    const c=document.createElement("canvas");
+    c.width=512;c.height=256;
+    const x=c.getContext("2d");
+    x.fillStyle=isNight?"#040914":"#0e4c82";
+    x.fillRect(0,0,512,256);
+    if(!isNight){
+      const g=x.createLinearGradient(0,0,0,256);
+      g.addColorStop(0,"#e2e8f0");g.addColorStop(0.1,"#155e95");
+      g.addColorStop(0.5,"#1b74b8");g.addColorStop(0.9,"#155e95");
+      g.addColorStop(1,"#e2e8f0");
+      x.fillStyle=g;x.fillRect(0,0,512,256);
+    }
+    x.fillStyle=isNight?"#0b1526":"#2e8555";
+    EARTH_LAND.forEach(poly=>{
+      x.beginPath();
+      poly.forEach(([lo,la],idx)=>{
+        const px=(lo+180)/360*512,py=(90-la)/180*256;
+        if(idx===0)x.moveTo(px,py);else x.lineTo(px,py);
+      });
+      x.closePath();x.fill();
+    });
+    if(isNight){
+      x.fillStyle="#fde047";
+      WORLD_ADHAN_CITIES.forEach(ct=>{
+        const px=(ct.lon+180)/360*512,py=(90-ct.lat)/180*256;
+        x.beginPath();x.arc(px,py,2,0,Math.PI*2);x.fill();
+      });
+    }
+    const tex=new THREE.CanvasTexture(c);
+    tex.needsUpdate=true;
+    return tex;
+  };
+  sharedDayTex=makeFallback(false);
+  sharedNightTex=makeFallback(true);
+
+  const loadDownscaled=(url,targetTex)=>{
+    const img=new Image();
+    img.crossOrigin="anonymous";
+    img.onload=()=>{
+      try{
+        const c=document.createElement("canvas");
+        c.width=1024;c.height=512;
+        c.getContext("2d").drawImage(img,0,0,1024,512);
+        targetTex.image=c;
+        targetTex.needsUpdate=true;
+      }catch(e){}
+    };
+    img.src=url;
+  };
+  loadDownscaled("https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-blue-marble.jpg",sharedDayTex);
+  loadDownscaled("https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-night.jpg",sharedNightTex);
+  return{dayTex:sharedDayTex,nightTex:sharedNightTex};
+}
+
 function createUltraEarthEngine(canvas,isSolar=false){
   if(!canvas||typeof THREE==="undefined")return null;
   try{
-    const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:"high-performance"});
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+    const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:"default"});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
     renderer.setSize(canvas.width,canvas.height,false);
 
     const scene=new THREE.Scene();
-    const camera=new THREE.PerspectiveCamera(38,1,0.1,600);
+    const camera=new THREE.PerspectiveCamera(38,1,0.1,400);
     camera.position.z=2.85;
 
-    function makeFallbackEarthTex(isNight){
-      const c=document.createElement("canvas");
-      c.width=1024;c.height=512;
-      const x=c.getContext("2d");
-      x.fillStyle=isNight?"#040914":"#0e4c82";
-      x.fillRect(0,0,1024,512);
-      if(!isNight){
-        const g=x.createLinearGradient(0,0,0,512);
-        g.addColorStop(0,"#e2e8f0");g.addColorStop(0.08,"#155e95");
-        g.addColorStop(0.5,"#1b74b8");g.addColorStop(0.92,"#155e95");
-        g.addColorStop(1,"#e2e8f0");
-        x.fillStyle=g;x.fillRect(0,0,1024,512);
-      }
-      x.fillStyle=isNight?"#0b1526":"#2e8555";
-      EARTH_LAND.forEach(poly=>{
-        x.beginPath();
-        poly.forEach(([lo,la],idx)=>{
-          const px=(lo+180)/360*1024,py=(90-la)/180*512;
-          if(idx===0)x.moveTo(px,py);else x.lineTo(px,py);
-        });
-        x.closePath();x.fill();
-      });
-      if(isNight){
-        x.fillStyle="#fde047";
-        WORLD_ADHAN_CITIES.forEach(ct=>{
-          const px=(ct.lon+180)/360*1024,py=(90-ct.lat)/180*512;
-          x.beginPath();x.arc(px,py,3,0,Math.PI*2);x.fill();
-        });
-      }
-      const tex=new THREE.CanvasTexture(c);
-      tex.needsUpdate=true;
-      return tex;
-    }
-
-    const dayTex=makeFallbackEarthTex(false);
-    const nightTex=makeFallbackEarthTex(true);
-
+    const {dayTex,nightTex}=getSharedEarthTextures();
     const uniforms={
       dayTex:{value:dayTex},
       nightTex:{value:nightTex},
       sunDir:{value:new THREE.Vector3(1,0,0.4).normalize()}
     };
-
-    const loader=new THREE.TextureLoader();
-    loader.setCrossOrigin("anonymous");
-    loader.load("https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-blue-marble.jpg",t=>{uniforms.dayTex.value=t;});
-    loader.load("https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-night.jpg",t=>{uniforms.nightTex.value=t;});
 
     const earthMat=new THREE.ShaderMaterial({
       uniforms,
@@ -3058,15 +3076,15 @@ function createUltraEarthEngine(canvas,isSolar=false){
       `
     });
 
-    const earthMesh=new THREE.Mesh(new THREE.SphereGeometry(1,64,64),earthMat);
+    const earthMesh=new THREE.Mesh(new THREE.SphereGeometry(1,36,36),earthMat);
     scene.add(earthMesh);
 
-    const pulseRingGeo=new THREE.RingGeometry(0.03,0.055,32);
+    const pulseRingGeo=new THREE.RingGeometry(0.03,0.055,24);
     const pulseRingMat=new THREE.MeshBasicMaterial({color:0xd9b26a,side:THREE.DoubleSide,transparent:true,opacity:0.9});
     const pulseRing=new THREE.Mesh(pulseRingGeo,pulseRingMat);
     earthMesh.add(pulseRing);
 
-    const dotMesh=new THREE.Mesh(new THREE.SphereGeometry(0.025,16,16),new THREE.MeshBasicMaterial({color:0x4ade80}));
+    const dotMesh=new THREE.Mesh(new THREE.SphereGeometry(0.025,12,12),new THREE.MeshBasicMaterial({color:0x4ade80}));
     earthMesh.add(dotMesh);
 
     let spaceGroup=null,moonPivot=null,planetMeshes=[];
@@ -3074,66 +3092,54 @@ function createUltraEarthEngine(canvas,isSolar=false){
       spaceGroup=new THREE.Group();
       scene.add(spaceGroup);
 
-      // Deep-space 3D Starfield
       const starGeo=new THREE.BufferGeometry();
       const starPos=[];
-      for(let i=0;i<1600;i++){
-        const sr=45+Math.random()*160;
+      for(let i=0;i<450;i++){
+        const sr=45+Math.random()*130;
         const th=Math.random()*Math.PI*2;
         const ph=Math.acos(2*Math.random()-1);
         starPos.push(sr*Math.sin(ph)*Math.cos(th),sr*Math.sin(ph)*Math.sin(th),sr*Math.cos(ph));
       }
       starGeo.setAttribute("position",new THREE.Float32BufferAttribute(starPos,3));
-      spaceGroup.add(new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xffffff,size:0.25,transparent:true,opacity:0.85})));
+      spaceGroup.add(new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xffffff,size:0.35,transparent:true,opacity:0.85})));
 
-      // Moon orbiting Earth
       moonPivot=new THREE.Group();
       earthMesh.add(moonPivot);
       const moonMesh=new THREE.Mesh(
-        new THREE.SphereGeometry(0.24,32,32),
-        new THREE.MeshStandardMaterial({color:0xd1d5db,roughness:0.9,metalness:0.05})
+        new THREE.SphereGeometry(0.24,20,20),
+        new THREE.MeshStandardMaterial({color:0xd1d5db,roughness:0.9})
       );
       moonMesh.position.set(2.35,0.18,0);
       moonPivot.add(moonMesh);
       const moonOrbit=new THREE.Mesh(
-        new THREE.RingGeometry(2.34,2.36,64),
+        new THREE.RingGeometry(2.34,2.36,48),
         new THREE.MeshBasicMaterial({color:0x94a3b8,side:THREE.DoubleSide,transparent:true,opacity:0.25})
       );
       moonOrbit.rotation.x=Math.PI/2;
       moonPivot.add(moonOrbit);
 
-      // Sun & Solar System (positioned so Earth is at origin when zoomed in, and Sun + planets surround in 3D when zooming out!)
       const sunGroup=new THREE.Group();
       sunGroup.position.set(-14,0,-10);
       spaceGroup.add(sunGroup);
 
-      const sunCore=new THREE.Mesh(
-        new THREE.SphereGeometry(2.4,48,48),
-        new THREE.MeshBasicMaterial({color:0xfbbf24})
-      );
-      sunGroup.add(sunCore);
-      const sunGlow=new THREE.Mesh(
-        new THREE.SphereGeometry(3.1,32,32),
-        new THREE.MeshBasicMaterial({color:0xf97316,transparent:true,opacity:0.28})
-      );
-      sunGroup.add(sunGlow);
-      const sunLight=new THREE.PointLight(0xfff5d6,2.8,200);
-      sunGroup.add(sunLight);
+      sunGroup.add(new THREE.Mesh(new THREE.SphereGeometry(2.4,28,28),new THREE.MeshBasicMaterial({color:0xfbbf24})));
+      sunGroup.add(new THREE.Mesh(new THREE.SphereGeometry(3.1,24,24),new THREE.MeshBasicMaterial({color:0xf97316,transparent:true,opacity:0.28})));
+      sunGroup.add(new THREE.PointLight(0xfff5d6,2.8,200));
       scene.add(new THREE.AmbientLight(0x405068,0.65));
 
       const planetDefs=[
-        {name:"عطارد",dist:4.5,rad:0.22,clr:0xa8a29e,spd:1.6},
-        {name:"زەهرە",dist:6.8,rad:0.38,clr:0xfde68a,spd:1.15},
-        {name:"مەریخ",dist:11.5,rad:0.30,clr:0xef4444,spd:0.75},
-        {name:"مشتەری",dist:16.5,rad:1.05,clr:0xd97706,spd:0.42},
-        {name:"زوحەل",dist:21.5,rad:0.88,clr:0xfcd34d,spd:0.30,ring:true},
-        {name:"ئۆرانۆس",dist:26.0,rad:0.55,clr:0x67e8f9,spd:0.20},
-        {name:"نێپتۆن",dist:30.0,rad:0.52,clr:0x3b82f6,spd:0.15}
+        {dist:4.5,rad:0.22,clr:0xa8a29e,spd:1.6},
+        {dist:6.8,rad:0.38,clr:0xfde68a,spd:1.15},
+        {dist:11.5,rad:0.30,clr:0xef4444,spd:0.75},
+        {dist:16.5,rad:1.05,clr:0xd97706,spd:0.42},
+        {dist:21.5,rad:0.88,clr:0xfcd34d,spd:0.30,ring:true},
+        {dist:26.0,rad:0.55,clr:0x67e8f9,spd:0.20},
+        {dist:30.0,rad:0.52,clr:0x3b82f6,spd:0.15}
       ];
 
       planetDefs.forEach((pd,idx)=>{
         const orb=new THREE.Mesh(
-          new THREE.RingGeometry(pd.dist-0.03,pd.dist+0.03,96),
+          new THREE.RingGeometry(pd.dist-0.03,pd.dist+0.03,64),
           new THREE.MeshBasicMaterial({color:0x64748b,side:THREE.DoubleSide,transparent:true,opacity:0.28})
         );
         orb.rotation.x=Math.PI/2;
@@ -3143,16 +3149,13 @@ function createUltraEarthEngine(canvas,isSolar=false){
         pivot.rotation.y=idx*1.1;
         sunGroup.add(pivot);
 
-        const pm=new THREE.Mesh(
-          new THREE.SphereGeometry(pd.rad,32,32),
-          new THREE.MeshStandardMaterial({color:pd.clr,roughness:0.7})
-        );
+        const pm=new THREE.Mesh(new THREE.SphereGeometry(pd.rad,20,20),new THREE.MeshStandardMaterial({color:pd.clr,roughness:0.7}));
         pm.position.set(pd.dist,0,0);
         pivot.add(pm);
 
         if(pd.ring){
           const sr=new THREE.Mesh(
-            new THREE.RingGeometry(pd.rad*1.35,pd.rad*2.2,48),
+            new THREE.RingGeometry(pd.rad*1.35,pd.rad*2.2,32),
             new THREE.MeshBasicMaterial({color:0xfde68a,side:THREE.DoubleSide,transparent:true,opacity:0.65})
           );
           sr.rotation.x=Math.PI/2.4;
@@ -3161,20 +3164,18 @@ function createUltraEarthEngine(canvas,isSolar=false){
         planetMeshes.push({pivot,spd:pd.spd});
       });
 
-      // Asteroid Belt between Mars and Jupiter
       const astGeo=new THREE.BufferGeometry();
       const astPos=[];
-      for(let i=0;i<600;i++){
+      for(let i=0;i<220;i++){
         const a=Math.random()*Math.PI*2;
         const rr=13.4+Math.random()*1.4;
         astPos.push(Math.cos(a)*rr,(Math.random()-0.5)*0.6,Math.sin(a)*rr);
       }
       astGeo.setAttribute("position",new THREE.Float32BufferAttribute(astPos,3));
-      sunGroup.add(new THREE.Points(astGeo,new THREE.PointsMaterial({color:0x9ca3af,size:0.12})));
+      sunGroup.add(new THREE.Points(astGeo,new THREE.PointsMaterial({color:0x9ca3af,size:0.16})));
     }
 
     return{
-      ready:()=>dayTex.image&&nightTex.image,
       render:(rotDeg,solar,activeCity,rotX=0,zoom=2.85)=>{
         earthMesh.rotation.y=rotDeg*Math.PI/180;
         earthMesh.rotation.x=rotX;
@@ -3220,8 +3221,8 @@ let modalRotY=0,modalRotX=0.25,modalZoom=2.85;
 function startEarthLoop(){
   let lastInfoCheck=0;
   let cachedGlobal=findGlobalAdhanNow();
-  const glSmall=createUltraEarthEngine($("earthCanvas"));
-  const glModal=createUltraEarthEngine($("earthModalCanvas"),true);
+  const glSmall=createUltraEarthEngine($("earthCanvas"),false);
+  let glModal=null;
   const tick=()=>{
     earthRot=(earthRot+0.25)%360;
     earthPulse=(earthPulse+0.018)%1;
@@ -3238,20 +3239,20 @@ function startEarthLoop(){
       }
     }
     const drawList=cachedGlobal.active.length?cachedGlobal.active:[cachedGlobal.closest];
-    if($("home").classList.contains("on")){
+    const modalOpen=$("earthModal").classList.contains("on");
+    if(modalOpen){
+      if(!glModal)glModal=createUltraEarthEngine($("earthModalCanvas"),true);
+      if(glModal)glModal.render(modalRotY,cachedGlobal.solar,drawList[0],modalRotX,modalZoom);
+      else drawRealisticEarth($("earthModalCanvas"),modalRotY,cachedGlobal.solar,drawList);
+      updateEarthWaveBars();
+    }else if($("home").classList.contains("on")){
       if(glSmall)glSmall.render(earthRot,cachedGlobal.solar,drawList[0],0,2.85);
       else drawRealisticEarth($("earthCanvas"),earthRot,cachedGlobal.solar,drawList);
     }
-    if($("earthModal").classList.contains("on")){
-      if(glModal)glModal.render(modalRotY,cachedGlobal.solar,drawList[0],modalRotX,modalZoom);
-      else drawRealisticEarth($("earthModalCanvas"),modalRotY,cachedGlobal.solar,drawList);
-    }
-    updateEarthWaveBars();
     requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
 
-  // Double-tap on small Earth opens full interactive modal
   let lastTapTime=0;
   const ew=$("earthWidget");
   if(ew){
@@ -3268,7 +3269,6 @@ function startEarthLoop(){
     });
   }
 
-  // Interactive 3D finger drag (all directions) & pinch-zoom on modal Earth
   const mc=$("earthModalCanvas");
   if(mc){
     mc.style.touchAction="none";
