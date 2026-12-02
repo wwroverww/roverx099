@@ -23,10 +23,6 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
 .bism{font:400 clamp(40px,11vw,66px)/1.6 Amiri,serif;color:var(--gold);text-shadow:0 8px 30px rgba(217,178,106,.25);animation:glow 1.6s ease-out both}
 @keyframes glow{from{opacity:0;letter-spacing:.14em;filter:blur(5px)}to{opacity:1;filter:none}}
 .auth-card{width:100%;max-width:420px;background:rgba(11,31,28,.88);border:1px solid var(--border);border-radius:20px;padding:18px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
-.quick-auth-row{display:flex;align-items:center;justify-content:center;gap:14px;margin:2px 0}
-.icon-auth-btn{width:54px;height:54px;border-radius:16px;border:1px solid var(--border);background:#ffffff;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.3);transition:transform .15s,border-color .2s;padding:0}
-.icon-auth-btn.faceid{background:#091917;border-color:var(--gold);color:var(--gold)}
-.icon-auth-btn:active{transform:scale(.95)}
 .auth-divider{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px;margin:0 0 14px}
 .auth-divider::before,.auth-divider::after{content:"";flex:1;height:1px;background:var(--border)}
 .chip.return-boss{border-color:#ef4444;background:rgba(239,68,68,.22);color:#fecaca;font-weight:700}
@@ -166,17 +162,61 @@ select{font:inherit;color:var(--ink);background:#091917;border:1px solid var(--b
 .hz-mic.rec{background:#dc2626;animation:pulse 1.2s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(220,38,38,.55)}100%{box-shadow:0 0 0 20px rgba(220,38,38,0)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.face-sheet{text-align:center}
-.face-sheet.flash-on{background:#fffdf5 !important;color:#111 !important;border-top-color:#f59e0b}
-.face-sheet.flash-on h3,.face-sheet.flash-on .note{color:#111 !important}
-.face-scanner-ring{position:relative;width:168px;height:168px;margin:10px auto 14px;border-radius:50%;padding:5px;background:conic-gradient(from 0deg,var(--gold),#22c55e,var(--gold));box-shadow:0 0 28px rgba(217,178,106,.35);display:grid;place-items:center}
-.face-scanner-inner{width:100%;height:100%;border-radius:50%;background:#091917;overflow:hidden;display:grid;place-items:center;position:relative}
-.face-scanner-inner video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:block}
-.face-scanner-icon{color:var(--gold);animation:facePulse 2s ease-in-out infinite}
-@keyframes facePulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.07);opacity:1}}
-.face-actions{display:flex;flex-direction:column;gap:10px;max-width:340px;margin:0 auto}
-.face-cam-controls{display:flex;justify-content:center;gap:10px;margin:8px 0 4px;flex-wrap:wrap}
-.chip.flash-active{background:#fde047;color:#111;border-color:#eab308;font-weight:700}
+.notif-btn{position:relative}
+.notif-badge{position:absolute;top:-5px;left:-5px;min-width:18px;height:18px;border-radius:999px;background:#ef4444;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 4px}
+.notif-badge[hidden]{display:none}
+.notif-banner{background:linear-gradient(135deg,rgba(217,178,106,.2),rgba(14,42,39,.9));border:1px solid var(--gold);border-radius:14px;padding:10px 14px;margin:10px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px}
+.notif-banner[hidden]{display:none}
+.custom-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:14px 0}
+.custom-card{background:rgba(11,31,28,.85);border:1px solid var(--border);border-radius:16px;padding:14px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .15s,border-color .2s}
+.custom-card:hover{border-color:var(--gold);transform:translateY(-2px)}
+.custom-card .ic{font-size:28px}
+.custom-card strong{font-size:16px;color:var(--gold)}
+.custom-card small{font-size:12px;color:var(--mute)}
+.cms-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#071412;padding:5px;border-radius:12px;border:1px solid var(--border);margin-bottom:14px}
+.cms-tab{background:transparent;border:0;border-radius:9px;padding:8px 4px;font-size:13px;font-weight:700;color:var(--mute)}
+.cms-tab.active{background:var(--gold);color:#191306}
+.cms-pane{display:flex;flex-direction:column;gap:10px}
+.cms-pane[hidden]{display:none}
+.cms-pane textarea,.cms-pane input[type=text]{width:100%;font:inherit;color:var(--ink);background:#091917;border:1px solid var(--border);border-radius:12px;padding:10px 12px;text-align:right;font-size:15px}
+.cms-pane textarea{min-height:90px;resize:vertical}
+.cms-item{display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(8,18,15,.7);border:1px solid var(--border);border-radius:12px;padding:8px 12px;font-size:14px}
+.cms-item-actions{display:flex;gap:6px}
+.chip.danger{border-color:#ef4444;color:#fca5a5}
+.prayer-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
+.prayer-box{background:rgba(11,31,28,.85);border:1px solid var(--border);border-radius:14px;padding:12px;text-align:center}
+.prayer-box strong{display:block;color:var(--gold);font-size:16px}
+.prayer-box span{font-size:18px;font-weight:700}
+.dhikr-card{background:rgba(11,31,28,.85);border:1px solid var(--border);border-radius:16px;padding:14px;margin-bottom:10px;text-align:center}
+.dhikr-card p{margin:0 0 10px;font:400 20px/1.9 Amiri,serif;color:var(--ink)}
+.color-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:4px 0}
+.color-item{display:flex;align-items:center;justify-content:space-between;background:#091917;border:1px solid var(--border);border-radius:10px;padding:6px 10px;font-size:13px}
+.color-item input[type=color]{width:34px;height:28px;border:0;background:none;cursor:pointer;padding:0}
+.cms-row-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cms-pane select,.cms-pane input[type=number]{width:100%;font:inherit;color:var(--ink);background:#091917;border:1px solid var(--border);border-radius:12px;padding:9px 10px;font-size:14px;text-align:right}
+.custom-card img.card-img{border-radius:10px;object-fit:cover;display:block;max-width:100%}
+.theme-presets{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0}
+.theme-pill{border:1px solid var(--border);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;cursor:pointer}
+.drop-zone{display:none;width:100%;margin:10px 0;padding:12px;border:2px dashed var(--gold);border-radius:14px;background:rgba(217,178,106,.12);color:var(--gold);text-align:center;font-weight:700;font-size:14px;cursor:pointer}
+body.picking-pos .drop-zone{display:block;animation:fadeIn .25s ease}
+.edit-bar{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:40;background:#0b1f1c;border:2px solid var(--gold);border-radius:999px;padding:6px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.7);font-size:13px}
+.edit-bar[hidden]{display:none}
+body.visual-edit .resizable-item{position:relative;outline:2px dashed var(--gold);outline-offset:4px}
+.resize-handle{display:none;position:absolute;bottom:-10px;left:-10px;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#191306;font-weight:700;font-size:15px;place-items:center;cursor:nwse-resize;z-index:20;box-shadow:0 4px 12px rgba(0,0,0,.6);touch-action:none}
+body.visual-edit .resize-handle{display:grid}
+.bk.big.has-cover{background-size:cover !important;background-position:center !important}
+.bk.big.has-cover::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.68));z-index:0}
+.bk.big.has-cover>*{position:relative;z-index:1}
+.ai-btn{background:linear-gradient(135deg,#6366f1,#a855f7);color:#fff;border:0;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer;align-self:flex-start}
+.ai-btn:disabled{opacity:.6;cursor:wait}
+#roverAi.on{display:flex;flex-direction:column;height:calc(100vh - 64px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));padding-bottom:10px}
+.ai-chat-box{flex:1;display:flex;flex-direction:column;gap:12px;overflow-y:auto;padding:14px;background:rgba(7,20,18,.85);border:1px solid var(--border);border-radius:18px;margin-bottom:12px}
+.ai-msg{max-width:88%;padding:12px 16px;border-radius:16px;font-size:16px;line-height:1.8;white-space:pre-wrap;word-break:break-word}
+.ai-msg.user{align-self:flex-start;background:rgba(217,178,106,.22);border:1px solid var(--gold);color:var(--ink)}
+.ai-msg.bot{align-self:flex-end;background:rgba(20,53,48,.92);border:1px solid var(--border);color:#eef6f3}
+.ai-input-row{display:flex;gap:8px;align-items:center}
+.ai-input-row input{flex:1;text-align:right;font-size:16px;padding:12px 16px}
+.cms-tabs{grid-template-columns:repeat(5,1fr) !important}
 </style>
 </head>
 <body>
@@ -196,26 +236,19 @@ select{font:inherit;color:var(--ink);background:#091917;border:1px solid var(--b
       </div>
       <input type="password" id="regPass" inputmode="numeric" pattern="\d{6}" maxlength="6" placeholder="وشەی نهێنی (٦ ژمارە)" required>
       <p class="auth-msg" id="regMsg"></p>
-      <div class="quick-auth-row">
-        <button type="button" class="icon-auth-btn" id="googleLoginBtn" title="Google" aria-label="Google"><svg width="26" height="26" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.6 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.7-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.7-.4-3.9z"/></svg></button>
-      </div>
       <button type="submit" class="go" id="regSubmitBtn">دروستکردنی ئەژمار و چوونەژوورەوە</button>
     </form>
     <form class="auth-form" id="loginForm" hidden>
-      <input type="text" id="loginEmail" placeholder="ناو یان Gmail بنووسە" required>
+      <input type="text" id="loginEmail" placeholder="ناوی خۆت بنووسە" required>
       <input type="password" id="loginPass" inputmode="numeric" maxlength="6" placeholder="وشەی نهێنی" required>
       <p class="auth-msg" id="loginMsg"></p>
-      <div class="quick-auth-row">
-        <button type="button" class="icon-auth-btn faceid" id="faceIdLoginBtn2" title="Face ID" aria-label="Face ID"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 9v1.5M15 9v1.5M12 9v3.5h-1M9 15.5c.8.8 1.8 1.2 3 1.2s2.2-.4 3-1.2"/></svg></button>
-        <button type="button" class="icon-auth-btn" id="googleLoginBtn2" title="Google" aria-label="Google"><svg width="26" height="26" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.6 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.7-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.7-.4-3.9z"/></svg></button>
-      </div>
       <button type="submit" class="go" id="loginSubmitBtn">چوونەژوورەوە</button>
     </form>
   </div>
 </section>
 
 <section id="home">
-  <div class="top">
+  <div class="top" style="margin-bottom:8px">
     <div class="top-user">
       <button type="button" class="mini-avatar" id="homeAvatarBtn" title="پرۆفایل">
         <img id="homeAvatarImg" alt="Profile" hidden>
@@ -223,14 +256,22 @@ select{font:inherit;color:var(--ink);background:#091917;border:1px solid var(--b
       </button>
       <h2 id="hi"></h2>
     </div>
-    <div class="top-actions">
-      <button class="chip return-boss" id="returnBossBtn" hidden>گەڕانەوە بۆ ROVER ↩</button>
-      <button class="chip boss" id="adminBtn" hidden>(ئەژمارەکان)</button>
-      <button class="chip active" id="profileBtn">پرۆفایل</button>
-      <button class="chip" id="logoutBtn">دەرچوون</button>
-    </div>
+    <button class="chip" id="logoutBtn">دەرچوون</button>
   </div>
+  <div class="top-actions" style="margin-bottom:12px">
+    <button class="chip return-boss" id="returnBossBtn" hidden>گەڕانەوە بۆ ROVER ↩</button>
+    <button class="chip boss" id="bossStudioBtn" hidden>(بەڕێوەبردن ⚙️)</button>
+    <button class="chip boss" id="adminBtn" hidden>(ئەژمارەکان)</button>
+    <button class="chip boss" id="visualEditBtn" hidden>(قیاس و شوێن ⤢)</button>
+    <button class="chip notif-btn" id="notifBellBtn" title="ئاگادارکردنەوەکان">🔔<span class="notif-badge" id="notifBadge" hidden>0</span></button>
+    <button class="chip playing" id="roverAiBtn">ROVER AI ✨</button>
+    <button class="chip active" id="profileBtn">پرۆفایل</button>
+  </div>
+  <div class="notif-banner" id="notifBanner" hidden><span id="notifBannerText"></span><button type="button" class="chip" id="notifBannerClose">باشە</button></div>
   <button class="cont" id="cont" hidden><span id="contText"></span><span>←</span></button>
+  <button type="button" class="drop-zone" data-pos="top">📍 لێرە دابنێ (سەرووی کتێبەکان)</button>
+  <div class="custom-grid" id="customTopGrid" hidden></div>
+  <button type="button" class="drop-zone" data-pos="shelf">📍 لێرە دابنێ (لە ناو ڕیزی کتێبەکان)</button>
   <div class="bookrow">
     <button class="bk big" id="book" aria-label="قورئان بکەرەوە">
       <span class="tg">گوێ بگرە</span>
@@ -246,6 +287,9 @@ select{font:inherit;color:var(--ink);background:#091917;border:1px solid var(--b
       <i class="ln"></i><i class="ln"></i>
     </button>
   </div>
+  <button type="button" class="drop-zone" data-pos="below">📍 لێرە دابنێ (خوارەوەی کتێبەکان)</button>
+  <div class="custom-grid" id="customBooksGrid" hidden></div>
+  <div class="custom-grid" id="customSectionsGrid" hidden></div>
   <details>
     <summary>پێڕستی سوورەتەکان</summary>
     <input type="search" id="q" placeholder="بگەڕێ: ناوی سوورەت یان ژمارەی بنوسە" aria-label="گەڕان">
@@ -309,6 +353,36 @@ select{font:inherit;color:var(--ink);background:#091917;border:1px solid var(--b
   <div class="hz-ctrl"><button class="chip" id="hzReset">دووبارە بکەوە گەر دەتەوێت</button></div>
 </section>
 
+
+<section id="customView">
+  <div class="top">
+    <button class="chip" id="cvBack">گەڕانەوە</button>
+    <h2 id="cvTitle"></h2>
+    <span style="width:60px"></span>
+  </div>
+  <div id="cvBody"></div>
+</section>
+
+
+<section id="roverAi">
+  <div class="top" style="margin-bottom:10px">
+    <button type="button" class="chip" id="aiBackBtn">گەڕانەوە ←</button>
+    <h2>ROVER AI ✨</h2>
+    <button type="button" class="chip active" id="aiNewChatBtn">چاتی نوێ ↻</button>
+  </div>
+  <div class="ai-chat-box" id="aiChatBox"></div>
+  <div class="ai-input-row">
+    <input type="text" id="aiUserInput" placeholder="هەر پرسیارێکت هەیە بە هەر زمانێک بنووسە...">
+    <button type="button" class="go" id="aiSendBtn" style="width:auto;padding:12px 20px">ناردن</button>
+  </div>
+</section>
+
+<div class="edit-bar" id="visualEditBar" hidden>
+  <span id="visualEditLabel">چوارچێوەی چاککردنی قیاس ڕابکێشە ⤢</span>
+  <button type="button" class="chip playing" id="saveVisualEditBtn">پاشەکەوت ✓</button>
+  <button type="button" class="chip" id="cancelVisualEditBtn">داخستن</button>
+</div>
+
 <div class="glass-name-wrap"><div class="glass-name-icon">by ROVER</div></div>
 
 <div id="sh" class="sheet" role="dialog" aria-label="ئایەت">
@@ -341,7 +415,6 @@ select{font:inherit;color:var(--ink);background:#091917;border:1px solid var(--b
   <div class="prof-photo-actions">
     <button type="button" class="chip" id="changePhotoBtn">هەڵبژاردنی وێنە</button>
     <button type="button" class="chip" id="removePhotoBtn" hidden>لابردنی وێنە</button>
-    <button type="button" class="chip active" id="enableFaceIdBtn">چالاککردنی Face ID</button>
   </div>
 
   <div class="prof-name-display" id="profNameDisplay"></div>
@@ -388,25 +461,132 @@ select{font:inherit;color:var(--ink);background:#091917;border:1px solid var(--b
   </div>
 </div>
 
-<div id="faceIdSetupSheet" class="sheet face-sheet" role="dialog" aria-label="ناساندنی ڕوخسار">
-  <h3>ناساندنی ڕوخسار (Face ID)</h3>
-  <p class="note" id="faceSetupNote">بۆ چوونەژوورەوەی خێرا، Face IDـی مۆبایلەکەت ببەستەرەوە یان بە کامێرا ڕوخسارت بناسێنە.</p>
-  <div class="face-scanner-ring">
-    <div class="face-scanner-inner">
-      <div class="face-scanner-icon" id="faceIconPreview">
-        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 9v1.5M15 9v1.5M12 9v3.5h-1M9 15.5c.8.8 1.8 1.2 3 1.2s2.2-.4 3-1.2"/></svg>
-      </div>
-      <video id="faceCamVideo" autoplay playsinline muted hidden></video>
+<div id="notifSheet" class="sheet" role="dialog" aria-label="ئاگادارکردنەوەکان">
+  <h3>ئاگادارکردنەوەکان 🔔</h3>
+  <div id="notifList" style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px"></div>
+  <div class="top" style="margin-bottom:0;justify-content:center"><button class="chip" id="closeNotifBtn">داخستن</button></div>
+</div>
+
+<div id="bossStudioSheet" class="sheet" role="dialog" aria-label="بەڕێوەبردنی ROVER">
+  <h3>پانێڵی بەڕێوەبردنی ROVER ⚙️</h3>
+  <div class="cms-tabs">
+    <button type="button" class="cms-tab active" data-pane="cmsSettings">ڕێکخستن</button>
+    <button type="button" class="cms-tab" data-pane="cmsBooks">کتێبەکان</button>
+    <button type="button" class="cms-tab" data-pane="cmsSections">بەشەکان</button>
+    <button type="button" class="cms-tab" data-pane="cmsNotifs">نۆتیفیکەیشن</button>
+    <button type="button" class="cms-tab" data-pane="cmsAiLogs">چاتەکان 💬</button>
+  </div>
+
+  <div class="cms-pane" id="cmsSettings">
+    <label style="font-size:13px;color:var(--mute)">ناونیشانی سەرەکی:</label>
+    <input type="text" id="cmsAppTitle" placeholder="قورئانی پیرۆز">
+    <label style="font-size:13px;color:var(--mute)">نووسینی بسم الله لە شاشەی چوونەژوورەوە:</label>
+    <input type="text" id="cmsBismText" placeholder="بِسْمِ ٱللَّهِ">
+    <label style="font-size:13px;color:var(--mute)">ناوی خوارەوەی شاشە (Footer):</label>
+    <input type="text" id="cmsFooterText" placeholder="by ROVER">
+    <label style="font-size:13px;color:var(--gold);margin-top:4px">گۆڕینی ڕەنگەکانی وێبسایت:</label>
+    <div class="theme-presets">
+      <button type="button" class="theme-pill" style="background:#06100f;color:#d9b26a" onclick="applyPresetTheme('#06100f','#0e2a27','#d9b26a','#eee8d6','#0b1f1c','#23423d')">سەوزی قورئان</button>
+      <button type="button" class="theme-pill" style="background:#0a192f;color:#64ffda" onclick="applyPresetTheme('#0a192f','#112240','#64ffda','#e6f1ff','#112240','#233554')">شینی شەو</button>
+      <button type="button" class="theme-pill" style="background:#2b0a14;color:#f5c26b" onclick="applyPresetTheme('#2b0a14','#4a1224','#f5c26b','#fce7f3','#3a0f1c','#6b2137')">مێخەکی</button>
+      <button type="button" class="theme-pill" style="background:#18181b;color:#fbbf24" onclick="applyPresetTheme('#18181b','#27272a','#fbbf24','#f4f4f5','#27272a','#3f3f46')">ڕەش و زێڕین</button>
+      <button type="button" class="theme-pill" style="background:#1e1b4b;color:#c084fc" onclick="applyPresetTheme('#1e1b4b','#312e81','#c084fc','#ede9fe','#2e1065','#4c1d95')">مۆر</button>
+    </div>
+    <div class="color-grid">
+      <label class="color-item"><span>پاشبنەما ١</span><input type="color" id="clrBg" value="#06100f"></label>
+      <label class="color-item"><span>پاشبنەما ٢</span><input type="color" id="clrBg2" value="#0e2a27"></label>
+      <label class="color-item"><span>زێڕین / دوگمە</span><input type="color" id="clrGold" value="#d9b26a"></label>
+      <label class="color-item"><span>ڕەنگی نووسین</span><input type="color" id="clrInk" value="#eee8d6"></label>
+      <label class="color-item"><span>ڕەنگی کارت</span><input type="color" id="clrCard" value="#0b1f1c"></label>
+      <label class="color-item"><span>ڕەنگی چوارچێوە</span><input type="color" id="clrBorder" value="#23423d"></label>
+    </div>
+    <label style="font-size:13px;color:var(--gold);margin-top:4px">وێنەی سەر کتێبە سەرەکییەکان:</label>
+    <div class="cms-row-2">
+      <label class="chip" style="text-align:center;cursor:pointer">📷 وێنەی قورئان<input type="file" id="cmsQuranCoverFile" accept="image/*" hidden></label>
+      <label class="chip" style="text-align:center;cursor:pointer">📷 وێنەی لەبەرکردن<input type="file" id="cmsHifzCoverFile" accept="image/*" hidden></label>
+    </div>
+    <div class="cms-row-2">
+      <button type="button" class="chip danger" id="clearQuranCoverBtn">لابردنی وێنەی قورئان</button>
+      <button type="button" class="chip danger" id="clearHifzCoverBtn">لابردنی وێنەی لەبەرکردن</button>
+    </div>
+    <label style="font-size:13px;color:var(--mute)">کلیلی Gemini AI (ئارەزوومەندانە - بۆ بەهێزترکردنی AI):</label>
+    <input type="text" id="cmsAiKey" placeholder="AIza... (بە بەتاڵیش کار دەکات)">
+    <label style="display:flex;align-items:center;gap:8px;font-size:14px">
+      <input type="checkbox" id="cmsShowHifz" checked> پیشاندانی کتێبی (لەبەرکردن 🎙)
+    </label>
+    <div class="cms-row-2">
+      <button type="button" class="go" id="cmsSaveSettingsBtn">پاشەکەوت ✓</button>
+      <button type="button" class="chip" id="cmsResetColorsBtn">ڕەنگی سەرەتایی ↺</button>
     </div>
   </div>
-  <div class="face-cam-controls" id="faceCamControls" hidden>
-    <button type="button" class="chip" id="faceFlashBtn">فلاش / ڕووناکی ☀️</button>
-    <button type="button" class="chip playing" id="faceCaptureBtn">وێنەگرتن و چوونەژوورەوە ✓</button>
+
+  <div class="cms-pane" id="cmsBooks" hidden>
+    <input type="text" id="cmsBookTitle" placeholder="ناوی کتێب (بۆ نموونە: چیرۆکی پێغەمبەران)">
+    <input type="text" id="cmsBookSub" placeholder="وەسف یان ناوی نووسەر">
+    <div class="cms-row-2">
+      <select id="cmsBookPos">
+        <option value="below">شوێن: خوارەوەی کتێبەکان</option>
+        <option value="top">شوێن: سەرووی کتێبەکان</option>
+        <option value="shelf">شوێن: تەنیشت قورئان</option>
+      </select>
+      <label class="color-item"><span>ڕەنگی بەرگ</span><input type="color" id="cmsBookColor" value="#16443e"></label>
+    </div>
+    <div class="cms-row-2">
+      <input type="number" id="cmsBookW" placeholder="پانی (px) نموونە: 150" value="150">
+      <input type="number" id="cmsBookH" placeholder="بەرزی (px) نموونە: 200" value="200">
+    </div>
+    <label class="chip" style="text-align:center;cursor:pointer">📷 هەڵبژاردنی وێنە بۆ کتێب<input type="file" id="cmsBookImgFile" accept="image/*" hidden></label>
+    <span id="cmsBookImgStatus" style="font-size:12px;color:var(--gold);text-align:center"></span>
+    <button type="button" class="ai-btn" onclick="aiCompleteField('cmsBookContent','cmsBookTitle',this)">✨ تەواوکردنی دەق بە AI</button>
+    <textarea id="cmsBookContent" placeholder="سەرەتایەک بنووسە و دوگمەی AI دابگرە یان دەقەکە بنووسە..."></textarea>
+    <button type="button" class="chip active" id="pickBookPosBtn">📍 دیاریکردنی شوێن بە دەست لەسەر شاشە</button>
+    <button type="button" class="go" id="cmsAddBookBtn">زیادکردنی کتێب +</button>
+    <div id="cmsBooksList" style="display:flex;flex-direction:column;gap:6px;margin-top:6px"></div>
   </div>
-  <div class="face-actions" id="faceMainActions">
-    <button type="button" class="go" id="bindPhoneFaceIdBtn">بەستنەوە بە Face IDـی مۆبایل 🔒</button>
-    <button type="button" class="chip active" id="openFaceCamBtn" style="padding:11px 16px">ناساندن بە کامێرا + فلاش 📷</button>
-    <button type="button" class="chip" id="skipFaceSetupBtn">دواتر دەیکەم</button>
+
+  <div class="cms-pane" id="cmsSections" hidden>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="chip active" id="quickAddPrayerBtn">+ زیادکردنی کاتی نوێژ 🕌</button>
+      <button type="button" class="chip active" id="quickAddAdhkarBtn">+ زیادکردنی زکرەکان 📿</button>
+    </div>
+    <div class="cms-row-2">
+      <input type="text" id="cmsSecIcon" placeholder="ئایکۆن (📖)" value="📖">
+      <select id="cmsSecPos">
+        <option value="below">شوێن: خوارەوەی کتێبەکان</option>
+        <option value="top">شوێن: سەرووی کتێبەکان</option>
+      </select>
+    </div>
+    <input type="text" id="cmsSecTitle" placeholder="ناوی بەشەکە">
+    <div class="cms-row-2">
+      <input type="number" id="cmsSecImgW" placeholder="پانی وێنە (px)" value="120">
+      <input type="number" id="cmsSecImgH" placeholder="بەرزی وێنە (px)" value="120">
+    </div>
+    <label class="chip" style="text-align:center;cursor:pointer">📷 هەڵبژاردنی وێنە بۆ بەش<input type="file" id="cmsSecImgFile" accept="image/*" hidden></label>
+    <span id="cmsSecImgStatus" style="font-size:12px;color:var(--gold);text-align:center"></span>
+    <button type="button" class="ai-btn" onclick="aiCompleteField('cmsSecContent','cmsSecTitle',this)">✨ تەواوکردنی دەق بە AI</button>
+    <textarea id="cmsSecContent" placeholder="سەرەتایەک بنووسە و دوگمەی AI دابگرە یان دەقەکە بنووسە..."></textarea>
+    <button type="button" class="chip active" id="pickSecPosBtn">📍 دیاریکردنی شوێن بە دەست لەسەر شاشە</button>
+    <button type="button" class="go" id="cmsAddSecBtn">زیادکردنی بەش +</button>
+    <div id="cmsSectionsList" style="display:flex;flex-direction:column;gap:6px;margin-top:6px"></div>
+  </div>
+
+  <div class="cms-pane" id="cmsNotifs" hidden>
+    <input type="text" id="cmsNotifTitle" placeholder="سەردێڕی ئاگادارکردنەوە">
+    <button type="button" class="ai-btn" onclick="aiCompleteField('cmsNotifMsg','cmsNotifTitle',this)">✨ نووسین و تەواوکردن بە AI</button>
+    <textarea id="cmsNotifMsg" placeholder="سەرەتای پەیامەکەت بنووسە و AI بۆت تەواو دەکات..."></textarea>
+    <button type="button" class="go" id="cmsSendNotifBtn">ناردنی نۆتیفیکەیشن بۆ هەمووان 🔔</button>
+    <div id="cmsNotifsList" style="display:flex;flex-direction:column;gap:6px;margin-top:6px"></div>
+  </div>
+
+  <div class="cms-pane" id="cmsAiLogs" hidden>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <span style="font-size:13px;color:var(--gold)">تۆماری هەموو چاتەکانی ROVER AI</span>
+      <button type="button" class="chip active" id="refreshAiLogsBtn">نوێکردنەوە ↻</button>
+    </div>
+    <div id="aiLogsList" style="display:flex;flex-direction:column;gap:8px;max-height:46vh;overflow-y:auto"></div>
+  </div>
+  <div class="top" style="margin-top:14px;margin-bottom:0;justify-content:center">
+    <button class="chip" id="closeBossStudioBtn">داخستن</button>
   </div>
 </div>
 
@@ -585,64 +765,9 @@ function showSection(id){
 
 let bossBackupSession = JSON.parse(localStorage.getItem("nur_boss_viewing") || "null");
 
-async function handleGoogleUser(authUser){
-  if(!sb||!authUser||!authUser.email)return {status:"error"};
-  const mode=localStorage.getItem("nur_google_mode")||"register";
-  localStorage.removeItem("nur_google_mode");
-  const email=authUser.email.toLowerCase();
-  const meta=authUser.user_metadata||{};
-  const gName=meta.full_name||meta.name||email.split("@")[0];
-  const gAvatar=meta.avatar_url||meta.picture||"";
-  try{
-    const {data:existing}=await sb.from("quran_users").select("*").eq("email",email).maybeSingle();
-    if(existing){
-      if(!existing.avatar_url&&gAvatar){
-        await sb.from("quran_users").update({avatar_url:gAvatar}).eq("id",existing.id);
-        existing.avatar_url=gAvatar;
-      }
-      return {status:"existing",user:mapRowToUser(existing)};
-    }
-    if(mode==="login"){
-      await sb.auth.signOut();
-      return {status:"not_registered"};
-    }
-    const {data:inserted,error}=await sb.from("quran_users").insert([{
-      raw_name:gName,
-      display_name:gName,
-      email,
-      gender:"male",
-      pass:"Google",
-      avatar_url:gAvatar,
-      surah:1,
-      ayah:1,
-      bookmarks:[],
-      hifz:{},
-      hifz_last:null
-    }]).select().single();
-    if(!error&&inserted)return {status:"new",user:mapRowToUser(inserted)};
-  }catch(e){console.warn("Google user sync error:",e);}
-  return {status:"error"};
-}
-
 async function init(){
   applyPaperTheme(state.paperBg,state.paperEdge);
   updateVoiceLangBtn();renderSurahList("");
-  if(sb){
-    try{
-      const {data:{session}}=await sb.auth.getSession();
-      if(session&&session.user&&!bossBackupSession){
-        const res=await handleGoogleUser(session.user);
-        if(res.status==="existing"){loadUserSession(res.user);return;}
-        if(res.status==="new"){openFaceIdOnboarding(res.user);return;}
-        if(res.status==="not_registered"){
-          showSection("welcome");
-          $("tabLogin").click();
-          $("loginMsg").textContent="ئەم Gmail ـە هێشتا ئەژماری دروست نەکردووە! سەرەتا ئەژمار دروست بکە.";
-          return;
-        }
-      }
-    }catch(e){}
-  }
   if(state.currentUser){
     if(sb&&!state.currentUser.isBoss&&state.currentUser.email){
       try{
@@ -660,223 +785,14 @@ function loadUserSession(user){
   state.currentUser=user;state.surah=user.surah||1;state.ayah=user.ayah||1;state.bookmarks=user.bookmarks||[];
   try{localStorage.setItem("nur_current_user_v2",JSON.stringify(user));}catch(e){}
   $("adminBtn").hidden=!user.isBoss;
+  $("bossStudioBtn").hidden=!user.isBoss;
+  $("visualEditBtn").hidden=!user.isBoss;
   $("returnBossBtn").hidden=!bossBackupSession;
   renderHome();renderBookmarks();showSection("home");
   if(user.isBoss)fetchAllUsersFromSupabase();
 }
 
-function showAuthError(msg){
-  $("regMsg").textContent=msg;
-  $("loginMsg").textContent=msg;
-}
 
-const startGoogleOAuth=async(mode)=>{
-  if(!sb){showAuthError("زانیاری Supabase دانەنراوە.");return;}
-  if(location.protocol==="file:"){
-    showAuthError("چوونەژوورەوە بە Google لەسەر فایلی ناوخۆیی (file://) کار ناکات؛ پێویستە وێبسایتەکە لەسەر https:// یان localhost بێت.");
-    return;
-  }
-  localStorage.setItem("nur_google_mode",mode);
-  showAuthError("");
-  const {error}=await sb.auth.signInWithOAuth({
-    provider:"google",
-    options:{redirectTo:window.location.href.split("#")[0].split("?")[0]}
-  });
-  if(error){
-    showAuthError("کێشە لە چوونەژوورەوە بە Google: "+error.message);
-  }
-};
-
-$("googleLoginBtn").onclick=()=>startGoogleOAuth("register");
-$("googleLoginBtn2").onclick=()=>startGoogleOAuth("login");
-
-async function setupFaceId(silentSuccess=false){
-  if(!state.currentUser)return;
-  if(!window.PublicKeyCredential||location.protocol==="file:"){
-    alert("Face ID تەنها لەسەر لینکێکی https:// یان localhost کار دەکات.");
-    return;
-  }
-  try{
-    const challenge=crypto.getRandomValues(new Uint8Array(32));
-    const userId=new TextEncoder().encode(String(state.currentUser.id||state.currentUser.email||state.currentUser.pass));
-    const cred=await navigator.credentials.create({
-      publicKey:{
-        challenge,
-        rp:{name:"قورئانی پیرۆز"},
-        user:{id:userId,name:state.currentUser.email||state.currentUser.rawName,displayName:state.currentUser.displayName},
-        pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],
-        authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required"},
-        timeout:60000
-      }
-    });
-    if(cred){
-      const rawId=btoa(String.fromCharCode(...new Uint8Array(cred.rawId)));
-      localStorage.setItem("nur_faceid_saved",JSON.stringify({
-        credId:rawId,
-        email:state.currentUser.email||"",
-        pass:state.currentUser.pass||"",
-        user:state.currentUser
-      }));
-      if(!silentSuccess)alert("Face ID بە سەرکەوتوویی چالاک کرا! لەمەودوا دەتوانیت بە Face ID بچیتە ژوورەوە.");
-      return true;
-    }
-  }catch(err){
-    alert("نەتوانرا Face ID چالاک بکرێت: "+(err.message||"دڵنیا ببەرەوە لەسەر https:// کراوەتەوە."));
-  }
-  return false;
-}
-
-async function loginWithFaceId(){
-  const saved=JSON.parse(localStorage.getItem("nur_faceid_saved")||"null");
-  if(!saved||!saved.credId){
-    showAuthError("سەرەتا ئەژمارێک دروست بکە یان بچۆ ژوورەوە و لە پرۆفایل Face ID چالاک بکە.");
-    return;
-  }
-  if(!window.PublicKeyCredential||location.protocol==="file:"){
-    showAuthError("Face ID تەنها لەسەر لینکێکی https:// کار دەکات.");
-    return;
-  }
-  try{
-    showAuthError("");
-    if(saved.isCam){
-      let targetUser=saved.user;
-      if(sb&&saved.email){
-        const {data}=await sb.from("quran_users").select("*").eq("email",saved.email).maybeSingle();
-        if(data)targetUser=mapRowToUser(data);
-      }
-      if(targetUser){loadUserSession(targetUser);return;}
-    }
-    const challenge=crypto.getRandomValues(new Uint8Array(32));
-    const idBytes=Uint8Array.from(atob(saved.credId),c=>c.charCodeAt(0));
-    const assertion=await navigator.credentials.get({
-      publicKey:{
-        challenge,
-        allowCredentials:[{type:"public-key",id:idBytes}],
-        userVerification:"required",
-        timeout:60000
-      }
-    });
-    if(assertion){
-      let targetUser=saved.user;
-      if(sb&&saved.email){
-        const {data}=await sb.from("quran_users").select("*").eq("email",saved.email).maybeSingle();
-        if(data)targetUser=mapRowToUser(data);
-      }
-      if(targetUser)loadUserSession(targetUser);
-      else showAuthError("ئەژمارەکە نەدۆزرایەوە.");
-    }
-  }catch(err){
-    showAuthError("Face ID سەرکەوتوو نەبوو: "+(err.message||""));
-  }
-}
-
-$("faceIdLoginBtn2").onclick=loginWithFaceId;
-$("enableFaceIdBtn").onclick=()=>setupFaceId(false);
-
-let pendingFaceUser=null,faceStream=null,faceFlashOn=false;
-
-function stopFaceCam(){
-  if(faceStream){faceStream.getTracks().forEach(t=>t.stop());faceStream=null;}
-  $("faceCamVideo").hidden=true;
-  $("faceIconPreview").hidden=false;
-  $("faceCamControls").hidden=true;
-  $("faceMainActions").hidden=false;
-  faceFlashOn=false;
-  $("faceIdSetupSheet").classList.remove("flash-on");
-  $("faceFlashBtn").classList.remove("flash-active");
-}
-
-function finishFaceOnboarding(){
-  stopFaceCam();
-  $("faceIdSetupSheet").classList.remove("on");
-  if(pendingFaceUser){
-    const u=pendingFaceUser;
-    pendingFaceUser=null;
-    loadUserSession(u);
-  }
-}
-
-function openFaceIdOnboarding(user){
-  pendingFaceUser=user;
-  state.currentUser=user;
-  stopFaceCam();
-  $("faceSetupNote").textContent="بۆ چوونەژوورەوەی خێرا، Face IDـی مۆبایلەکەت ببەستەرەوە یان بە کامێرا ڕوخسارت بناسێنە.";
-  $("faceIdSetupSheet").classList.add("on");
-}
-
-$("bindPhoneFaceIdBtn").onclick=async()=>{
-  const ok=await setupFaceId(true);
-  if(ok)finishFaceOnboarding();
-};
-
-$("openFaceCamBtn").onclick=async()=>{
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
-    $("faceSetupNote").textContent="کامێرا لەم وێبگەڕەدا بەردەست نییە.";
-    return;
-  }
-  try{
-    faceStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"},audio:false});
-    $("faceCamVideo").srcObject=faceStream;
-    $("faceIconPreview").hidden=true;
-    $("faceCamVideo").hidden=false;
-    $("faceMainActions").hidden=true;
-    $("faceCamControls").hidden=false;
-    $("faceSetupNote").textContent="ڕوخسارت بخەرە ناو بازنەکە؛ ئەگەر ژوورەکە تاریکە فلاش دابگرە ☀️";
-  }catch(err){
-    $("faceSetupNote").textContent="ڕێگە بە کامێرا نەدرا: "+(err.message||"");
-  }
-};
-
-$("faceFlashBtn").onclick=()=>{
-  faceFlashOn=!faceFlashOn;
-  $("faceIdSetupSheet").classList.toggle("flash-on",faceFlashOn);
-  $("faceFlashBtn").classList.toggle("flash-active",faceFlashOn);
-};
-
-$("faceCaptureBtn").onclick=async()=>{
-  const video=$("faceCamVideo");
-  if(!video||!video.videoWidth)return;
-  const size=260;
-  const canvas=document.createElement("canvas");
-  canvas.width=size;canvas.height=size;
-  const ctx=canvas.getContext("2d");
-  const minSide=Math.min(video.videoWidth,video.videoHeight);
-  const sx=(video.videoWidth-minSide)/2;
-  const sy=(video.videoHeight-minSide)/2;
-  ctx.translate(size,0);ctx.scale(-1,1);
-  ctx.drawImage(video,sx,sy,minSide,minSide,0,0,size,size);
-  const dataUrl=canvas.toDataURL("image/jpeg",0.84);
-
-  if(pendingFaceUser){
-    let finalUrl=dataUrl;
-    if(sb){
-      try{
-        const blob=await new Promise(res=>canvas.toBlob(res,"image/jpeg",0.84));
-        if(blob){
-          const safeName=(pendingFaceUser.id||"face")+"_"+Date.now()+".jpg";
-          const {error:upErr}=await sb.storage.from("avatars").upload(safeName,blob,{contentType:"image/jpeg",upsert:true});
-          if(!upErr){
-            const {data:pub}=sb.storage.from("avatars").getPublicUrl(safeName);
-            if(pub&&pub.publicUrl)finalUrl=pub.publicUrl;
-          }
-        }
-      }catch(e){}
-    }
-    pendingFaceUser.avatar=finalUrl;
-    state.currentUser=pendingFaceUser;
-    await syncUserToSupabase(pendingFaceUser);
-    localStorage.setItem("nur_faceid_saved",JSON.stringify({
-      credId:"cam_"+Date.now(),
-      isCam:true,
-      email:pendingFaceUser.email||"",
-      pass:pendingFaceUser.pass||"",
-      user:pendingFaceUser
-    }));
-  }
-  finishFaceOnboarding();
-};
-
-$("skipFaceSetupBtn").onclick=finishFaceOnboarding;
 
 
 
@@ -948,7 +864,7 @@ $("registerForm").onsubmit=async e=>{
       }
       const newUser=mapRowToUser(inserted);
       state.users.unshift(newUser);saveUsers();
-      $("registerForm").reset();openFaceIdOnboarding(newUser);
+      $("registerForm").reset();loadUserSession(newUser);
     }else{
       if(state.users.some(u=>u.pass===pass)){
         $("regMsg").textContent="ئەم پاسۆردە پێشتر بەکارهاتووە.";
@@ -957,7 +873,7 @@ $("registerForm").onsubmit=async e=>{
       }
       const newUser={rawName,displayName,email:autoEmail,gender:selectedGender,pass,avatar:"",surah:1,ayah:1,bookmarks:[],hifz:{},hifzLast:null};
       state.users.push(newUser);saveUsers();
-      $("registerForm").reset();openFaceIdOnboarding(newUser);
+      $("registerForm").reset();loadUserSession(newUser);
     }
   }finally{
     btn.disabled=false;btn.textContent="دروستکردنی ئەژمار و چوونەژوورەوە";
@@ -987,14 +903,14 @@ $("loginForm").onsubmit=async e=>{
         return;
       }
       if(!data){
-        $("loginMsg").textContent="Gmail یان پاسۆرد هەڵەیە!";
+        $("loginMsg").textContent="ناو یان پاسۆرد هەڵەیە!";
         return;
       }
       const found=mapRowToUser(data);
       $("loginForm").reset();loadUserSession(found);
     }else{
       const found=state.users.find(u=>((u.email&&u.email.toLowerCase()===email)||u.rawName.toLowerCase()===email)&&u.pass===p);
-      if(!found){$("loginMsg").textContent="Gmail یان پاسۆرد هەڵەیە!";return;}
+      if(!found){$("loginMsg").textContent="ناو یان پاسۆرد هەڵەیە!";return;}
       $("loginForm").reset();loadUserSession(found);
     }
   }finally{
@@ -1002,10 +918,9 @@ $("loginForm").onsubmit=async e=>{
   }
 };
 
-$("logoutBtn").onclick=async()=>{
+$("logoutBtn").onclick=()=>{
   if(state.currentUser&&state.currentUser.isBoss)localStorage.setItem("nur_boss_session",JSON.stringify(state.currentUser));
   bossBackupSession=null;localStorage.removeItem("nur_boss_viewing");
-  if(sb){try{await sb.auth.signOut();}catch(e){}}
   stopRecitation(true);closeAllSheets();state.currentUser=null;
   localStorage.removeItem("nur_current_user_v2");showSection("welcome");
 };
@@ -1601,6 +1516,808 @@ $("hzReset").onclick=()=>{
   hz.pos=0;hz.sessStart=0;hz.recBase=hz.recWords.length;hz.done=false;
   hzStats();hzSay("لە سەرەتاوە دەست پێبکەرەوە...");
 };
+
+
+const DEFAULT_COLORS={bg:"#06100f",bg2:"#0e2a27",gold:"#d9b26a",ink:"#eee8d6",card:"#0b1f1c",border:"#23423d"};
+const DEFAULT_CMS={
+  settings:{appTitle:"قورئانی پیرۆز",bismText:"بِسْمِ ٱللَّهِ",footerText:"by ROVER",showHifz:true,aiKey:"AQ.Ab8RN6JE2HnhlGblYiM__SMhOfelGqqPrk2F7EbbzhiICMoacg",colors:{...DEFAULT_COLORS}},
+  books:[],
+  sections:[],
+  notifications:[]
+};
+let pendingBookImg="",pendingSecImg="";
+
+function uploadOrCompressCmsImg(file,cb){
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    const img=new Image();
+    img.onload=async()=>{
+      const maxDim=600;
+      let w=img.width,h=img.height;
+      if(w>maxDim||h>maxDim){const r=Math.min(maxDim/w,maxDim/h);w=Math.round(w*r);h=Math.round(h*r);}
+      const canvas=document.createElement("canvas");
+      canvas.width=w;canvas.height=h;
+      canvas.getContext("2d").drawImage(img,0,0,w,h);
+      let finalUrl=canvas.toDataURL("image/jpeg",0.82);
+      if(sb){
+        try{
+          const blob=await new Promise(res=>canvas.toBlob(res,"image/jpeg",0.82));
+          if(blob){
+            const fn="cms_"+Date.now()+"_"+Math.random().toString(36).slice(2,7)+".jpg";
+            const {error:upErr}=await sb.storage.from("avatars").upload(fn,blob,{contentType:"image/jpeg",upsert:true});
+            if(!upErr){
+              const {data:pub}=sb.storage.from("avatars").getPublicUrl(fn);
+              if(pub&&pub.publicUrl)finalUrl=pub.publicUrl;
+            }
+          }
+        }catch(e){}
+      }
+      cb(finalUrl);
+    };
+    img.src=ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+$("cmsBookImgFile").onchange=e=>{
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  $("cmsBookImgStatus").textContent="چاوەڕوان بە، وێنە باردەبێت...";
+  uploadOrCompressCmsImg(f,url=>{pendingBookImg=url;$("cmsBookImgStatus").textContent="وێنەی کتێب ئامادەیە ✓";});
+};
+$("cmsSecImgFile").onchange=e=>{
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  $("cmsSecImgStatus").textContent="چاوەڕوان بە، وێنە باردەبێت...";
+  uploadOrCompressCmsImg(f,url=>{pendingSecImg=url;$("cmsSecImgStatus").textContent="وێنەی بەش ئامادەیە ✓";});
+};
+let cmsData=JSON.parse(localStorage.getItem("nur_cms_cache")||"null")||JSON.parse(JSON.stringify(DEFAULT_CMS));
+
+async function loadCmsFromSupabase(){
+  if(!sb)return;
+  try{
+    const {data,error}=await sb.from("quran_cms").select("*").eq("id","main").maybeSingle();
+    if(!error&&data&&data.data){
+      cmsData={...DEFAULT_CMS,...data.data};
+      localStorage.setItem("nur_cms_cache",JSON.stringify(cmsData));
+    }
+  }catch(e){console.warn("CMS load fallback:",e);}
+  applyCmsToUI();
+}
+
+async function saveCmsToSupabase(){
+  localStorage.setItem("nur_cms_cache",JSON.stringify(cmsData));
+  applyCmsToUI();
+  if(!sb)return true;
+  try{
+    const {error}=await sb.from("quran_cms").upsert({id:"main",data:cmsData,updated_at:new Date().toISOString()});
+    if(error){alert("تێبینی: بۆ پاشەکەوتکردن لە Supabase، خشتەی quran_cms دروست بکە: "+error.message);return false;}
+    return true;
+  }catch(e){return false;}
+}
+
+function applyCmsToUI(){
+  const st=cmsData.settings||DEFAULT_CMS.settings;
+  document.title=st.appTitle||"قورئانی پیرۆز";
+  const bismEl=document.querySelector(".bism");if(bismEl)bismEl.textContent=st.bismText||"بِسْمِ ٱللَّهِ";
+  const footEl=document.querySelector(".glass-name-icon");if(footEl)footEl.textContent=st.footerText||"by ROVER";
+  if($("hifzBook"))$("hifzBook").hidden=st.showHifz===false;
+
+  // Apply custom colors
+  const c={...DEFAULT_COLORS,...(st.colors||{})};
+  applyLiveColors(c);
+  if(st.quranSize&&$("book")){$("book").style.width=st.quranSize.w+"px";$("book").style.height=st.quranSize.h+"px";}
+  if(st.hifzSize&&$("hifzBook")){$("hifzBook").style.width=st.hifzSize.w+"px";$("hifzBook").style.height=st.hifzSize.h+"px";}
+  if($("book")){
+    if(st.quranCover){$("book").classList.add("has-cover");$("book").style.backgroundImage=`url('${st.quranCover}')`;}
+    else{$("book").classList.remove("has-cover");$("book").style.backgroundImage="";}
+  }
+  if($("hifzBook")){
+    if(st.hifzCover){$("hifzBook").classList.add("has-cover");$("hifzBook").style.backgroundImage=`url('${st.hifzCover}')`;}
+    else{$("hifzBook").classList.remove("has-cover");$("hifzBook").style.backgroundImage="";}
+  }
+
+  // Remove any previously injected shelf books
+  document.querySelectorAll(".custom-shelf-book").forEach(el=>el.remove());
+
+  const topItems=[],belowBooks=[],belowSecs=[];
+  const bookRow=document.querySelector(".bookrow");
+
+  (cmsData.books||[]).forEach((b,i)=>{
+    const w=Number(b.w)||150,h=Number(b.h)||200;
+    const imgHtml=b.image?`<img class="card-img" src="${b.image}" style="width:${w}px;height:${h}px" alt="">`:`<span class="ic">📚</span>`;
+    const card=`<button type="button" class="custom-card" style="border-color:${b.color||'var(--border)'}" onclick="openCustomBook(${i})">${imgHtml}<strong>${b.title}</strong><small>${b.subtitle||"کتێب"}</small></button>`;
+    if(b.pos==="top")topItems.push(card);
+    else if(b.pos==="shelf"&&bookRow){
+      const sbBtn=document.createElement("button");
+      sbBtn.type="button";sbBtn.className="bk big custom-shelf-book";
+      sbBtn.style.cssText=`width:${w}px;height:${h}px;background:linear-gradient(145deg,${b.color||'#16443e'},#0a221f);`;
+      sbBtn.onclick=()=>openCustomBook(i);
+      sbBtn.innerHTML=b.image?`<img src="${b.image}" style="width:100%;height:65%;object-fit:cover;border-radius:8px;margin-bottom:6px"><span class="bt" style="font-size:18px">${b.title}</span>`:`<span class="tg">کتێب</span><span class="bt" style="font-size:20px">${b.title}</span><span class="bc">${b.subtitle||""}</span><i class="ln"></i>`;
+      bookRow.appendChild(sbBtn);
+    }else belowBooks.push(card);
+  });
+
+  (cmsData.sections||[]).forEach((s,i)=>{
+    const w=Number(s.imgW)||120,h=Number(s.imgH)||120;
+    const imgHtml=s.image?`<img class="card-img" src="${s.image}" style="width:${w}px;height:${h}px" alt="">`:`<span class="ic">${s.icon||"📖"}</span>`;
+    const card=`<button type="button" class="custom-card" onclick="openCustomSection(${i})">${imgHtml}<strong>${s.title}</strong><small>${s.type==="prayer"?"کاتی نوێژ":s.type==="adhkar"?"زکرەکان":"بەش"}</small></button>`;
+    if(s.pos==="top")topItems.push(card);
+    else belowSecs.push(card);
+  });
+
+  const tg=$("customTopGrid");tg.hidden=!topItems.length;tg.innerHTML=topItems.join("");
+  const bg=$("customBooksGrid");bg.hidden=!belowBooks.length;bg.innerHTML=belowBooks.join("");
+  const sg=$("customSectionsGrid");sg.hidden=!belowSecs.length;sg.innerHTML=belowSecs.join("");
+  if($("book"))attachResizeHandle($("book"),(w,h)=>{cmsData.settings=cmsData.settings||{};cmsData.settings.quranSize={w,h};});
+  if($("hifzBook"))attachResizeHandle($("hifzBook"),(w,h)=>{cmsData.settings=cmsData.settings||{};cmsData.settings.hifzSize={w,h};});
+  document.querySelectorAll(".custom-shelf-book").forEach((el,idx)=>{
+    attachResizeHandle(el,(w,h)=>{const sbks=(cmsData.books||[]).filter(b=>b.pos==="shelf");if(sbks[idx]){sbks[idx].w=w;sbks[idx].h=h;}});
+  });
+
+  // Notifications badge & latest banner
+  const notifs=cmsData.notifications||[];
+  const seenCount=Number(localStorage.getItem("nur_notif_seen")||"0");
+  const unread=Math.max(0,notifs.length-seenCount);
+  $("notifBadge").textContent=toArNum(unread);
+  $("notifBadge").hidden=unread===0;
+  if(unread>0&&notifs[0]){
+    $("notifBannerText").textContent=`🔔 ${notifs[0].title}: ${notifs[0].message}`;
+    $("notifBanner").hidden=false;
+  }else{
+    $("notifBanner").hidden=true;
+  }
+}
+
+$("notifBannerClose").onclick=()=>{
+  localStorage.setItem("nur_notif_seen",String((cmsData.notifications||[]).length));
+  applyCmsToUI();
+};
+
+$("notifBellBtn").onclick=()=>{
+  closeAllSheets();
+  const notifs=cmsData.notifications||[];
+  localStorage.setItem("nur_notif_seen",String(notifs.length));
+  applyCmsToUI();
+  $("notifList").innerHTML=notifs.length?notifs.map(n=>`
+    <div class="cms-item" style="flex-direction:column;align-items:flex-start;gap:4px">
+      <strong style="color:var(--gold)">${n.title}</strong>
+      <span>${n.message}</span>
+      <small style="color:var(--mute);font-size:11px">${n.date||""}</small>
+    </div>`).join(""):`<p class="note">هیچ ئاگادارکردنەوەیەک نییە.</p>`;
+  $("notifSheet").classList.add("on");
+};
+$("closeNotifBtn").onclick=closeAllSheets;
+
+function openCustomBook(idx){
+  const b=(cmsData.books||[])[idx];if(!b)return;
+  $("cvTitle").textContent=b.title;
+  const bImg=b.image?`<img src="${b.image}" style="width:${Number(b.w)||180}px;height:${Number(b.h)||220}px;object-fit:cover;border-radius:14px;display:block;margin:0 auto 12px">`:"";
+  $("cvBody").innerHTML=`<div class="prof-card" style="white-space:pre-wrap;line-height:2;font-size:18px">${bImg}<strong style="color:var(--gold);display:block;margin-bottom:8px">${b.subtitle||""}</strong>${b.content||""}</div>`;
+  showSection("customView");
+}
+
+async function loadWorldPrayer(query){
+  const box=$("prayerResultBox");if(!box)return;
+  box.innerHTML=`<div class="loading" style="color:var(--ink)">چاوەڕوان بە، کاتی نوێژەکان دێن...</div>`;
+  try{
+    let url="";
+    if(query==="AUTO_GEO"&&navigator.geolocation){
+      const pos=await new Promise((res,rej)=>navigator.geolocation.getCurrentPosition(res,rej,{timeout:6000}));
+      url=`https://api.aladhan.com/v1/timings?latitude=${pos.coords.latitude}&longitude=${pos.coords.longitude}&method=3`;
+    }else{
+      const addr=(query&&query!=="AUTO_GEO")?query:"Erbil, Iraq";
+      url=`https://api.aladhan.com/v1/timingsByAddress?address=${encodeURIComponent(addr)}&method=3`;
+    }
+    const res=await (await fetch(url)).json();
+    const t=res.data.timings;
+    const tz=res.data.meta&&res.data.meta.timezone?res.data.meta.timezone:"";
+    const names=[["بەیانی (الفجر)",t.Fajr],["خۆرهەڵاتن",t.Sunrise],["نیوەڕۆ (الظهر)",t.Dhuhr],["عەسر (العصر)",t.Asr],["ئێوارە (المغرب)",t.Maghrib],["عیشا (العشاء)",t.Isha]];
+    box.innerHTML=`<p class="note">${tz||query}</p><div class="prayer-grid">${names.map(([n,v])=>`<div class="prayer-box"><strong>${n}</strong><span>${v}</span></div>`).join("")}</div>`;
+  }catch(e){
+    if(query==="AUTO_GEO"){loadWorldPrayer("Erbil, Iraq");return;}
+    box.innerHTML=`<div class="prof-card">نەتوانرا کاتی نوێژ بۆ ئەم شوێنە بهێنرێت. ناوی شارەکە بە ئینگلیزی بنووسە (بۆ نموونە: London, UK یان Erbil).</div>`;
+  }
+}
+
+let dhikrAudioCtx=null;
+function playWaterDropSound(isDone=false){
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return;
+    if(!dhikrAudioCtx)dhikrAudioCtx=new AC();
+    if(dhikrAudioCtx.state==="suspended")dhikrAudioCtx.resume();
+    const now=dhikrAudioCtx.currentTime;
+    const osc=dhikrAudioCtx.createOscillator();
+    const gain=dhikrAudioCtx.createGain();
+    osc.type="sine";
+    if(isDone){
+      osc.frequency.setValueAtTime(660,now);
+      osc.frequency.exponentialRampToValueAtTime(1320,now+0.11);
+      gain.gain.setValueAtTime(0.14,now);
+      gain.gain.exponentialRampToValueAtTime(0.001,now+0.16);
+      osc.connect(gain);gain.connect(dhikrAudioCtx.destination);
+      osc.start(now);osc.stop(now+0.17);
+    }else{
+      osc.frequency.setValueAtTime(480,now);
+      osc.frequency.exponentialRampToValueAtTime(980,now+0.065);
+      gain.gain.setValueAtTime(0.11,now);
+      gain.gain.exponentialRampToValueAtTime(0.001,now+0.085);
+      osc.connect(gain);gain.connect(dhikrAudioCtx.destination);
+      osc.start(now);osc.stop(now+0.09);
+    }
+  }catch(e){}
+}
+let dhikrList=[],dhikrIdx=0,dhikrCount=0;
+function parseDhikrItems(raw){
+  return (raw||"").split(/\n+/).map(x=>x.trim()).filter(Boolean).map(line=>{
+    const parts=line.split("|");
+    return{text:parts[0].trim(),target:Math.max(1,Number(parts[1])||33)};
+  });
+}
+function renderStepDhikr(){
+  const box=$("cvBody");if(!box)return;
+  if(!dhikrList.length){box.innerHTML=`<div class="prof-card">هیچ زکرێک نییە.</div>`;return;}
+  if(dhikrIdx>=dhikrList.length){
+    box.innerHTML=`<div class="dhikr-card" style="padding:26px 16px"><p style="color:var(--gold);font-size:24px">ماشائەڵڵا! هەموو زکرەکان تەواو بوون ✓</p><button type="button" class="go" onclick="dhikrIdx=0;dhikrCount=0;renderStepDhikr()">دووبارە دەستپێکردنەوە ↺</button></div>`;
+    return;
+  }
+  const cur=dhikrList[dhikrIdx];
+  const pct=Math.min(100,Math.round((dhikrCount/cur.target)*100));
+  box.innerHTML=`
+    <div class="dhikr-card" style="padding:20px 16px">
+      <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-bottom:10px">
+        <span>زکری ${toArNum(dhikrIdx+1)} لە ${toArNum(dhikrList.length)}</span>
+        <span>ئامانج: ${toArNum(cur.target)}</span>
+      </div>
+      <div class="surah-progress-track"><div class="surah-progress-bar" style="width:${pct}%"></div></div>
+      <p style="font-size:24px;margin:18px 0">${cur.text}</p>
+      <button type="button" class="go" id="tapDhikrBtn" style="font-size:20px;padding:16px;border-radius:18px;margin-bottom:12px">
+        پەنجەی لێبدە (${toArNum(dhikrCount)} / ${toArNum(cur.target)})
+      </button>
+      <div style="display:flex;justify-content:space-between;gap:8px">
+        <button type="button" class="chip" id="prevDhikrBtn" ${dhikrIdx===0?"disabled":""}>→ پێشتر</button>
+        <button type="button" class="chip" id="nextDhikrBtn">دواتر ←</button>
+      </div>
+    </div>`;
+  $("tapDhikrBtn").onclick=()=>{
+    dhikrCount++;
+    const finished=dhikrCount>=cur.target;
+    playWaterDropSound(finished);
+    if(finished){dhikrIdx++;dhikrCount=0;}
+    renderStepDhikr();
+  };
+  $("prevDhikrBtn").onclick=()=>{if(dhikrIdx>0){dhikrIdx--;dhikrCount=0;renderStepDhikr();}};
+  $("nextDhikrBtn").onclick=()=>{dhikrIdx++;dhikrCount=0;renderStepDhikr();};
+}
+
+async function openCustomSection(idx){
+  const s=(cmsData.sections||[])[idx];if(!s)return;
+  $("cvTitle").textContent=`${s.icon||""} ${s.title}`;
+  if(s.type==="prayer"){
+    $("cvBody").innerHTML=`
+      <div style="display:flex;gap:8px;margin-bottom:10px">
+        <input type="text" id="prayerCityInput" placeholder="ناوی هەر شارێکی جیهان بنووسە (London, Istanbul, Erbil...)" style="flex:1;text-align:right">
+        <button type="button" class="chip active" id="prayerSearchBtn">گەڕان</button>
+        <button type="button" class="chip playing" id="prayerGeoBtn" title="شوێنی خۆم">📍</button>
+      </div>
+      <div id="prayerResultBox"></div>`;
+    showSection("customView");
+    $("prayerSearchBtn").onclick=()=>{const v=$("prayerCityInput").value.trim();if(v)loadWorldPrayer(v);};
+    $("prayerGeoBtn").onclick=()=>loadWorldPrayer("AUTO_GEO");
+    loadWorldPrayer(s.content&&s.content!=="auto"?s.content:"AUTO_GEO");
+    return;
+  }
+  if(s.type==="adhkar"){
+    dhikrList=parseDhikrItems(s.content);dhikrIdx=0;dhikrCount=0;
+    showSection("customView");
+    renderStepDhikr();
+    return;
+  }
+  const sImg=s.image?`<img src="${s.image}" style="width:${Number(s.imgW)||160}px;height:${Number(s.imgH)||160}px;object-fit:cover;border-radius:14px;display:block;margin:0 auto 12px">`:"";
+  $("cvBody").innerHTML=`<div class="prof-card" style="white-space:pre-wrap;line-height:2;font-size:18px">${sImg}${s.content||""}</div>`;
+  showSection("customView");
+}
+$("cvBack").onclick=()=>showSection("home");
+
+/* ===== Boss Studio (ROVER CMS) ===== */
+document.querySelectorAll(".cms-tab").forEach(btn=>{
+  btn.onclick=()=>{
+    document.querySelectorAll(".cms-tab").forEach(b=>b.classList.remove("active"));
+    document.querySelectorAll(".cms-pane").forEach(p=>p.hidden=true);
+    btn.classList.add("active");
+    $(btn.dataset.pane).hidden=false;
+  };
+});
+
+function renderBossStudioLists(){
+  const st=cmsData.settings||DEFAULT_CMS.settings;
+  const c={...DEFAULT_COLORS,...(st.colors||{})};
+  $("cmsAppTitle").value=st.appTitle||"";
+  $("cmsBismText").value=st.bismText||"";
+  $("cmsFooterText").value=st.footerText||"";
+  $("cmsShowHifz").checked=st.showHifz!==false;
+  if($("cmsAiKey"))$("cmsAiKey").value=st.aiKey||"";
+  $("clrBg").value=c.bg;$("clrBg2").value=c.bg2;
+  $("clrGold").value=c.gold;$("clrInk").value=c.ink;
+  $("clrCard").value=c.card;$("clrBorder").value=c.border;
+
+  $("cmsBooksList").innerHTML=(cmsData.books||[]).map((b,i)=>`
+    <div class="cms-item"><span>📚 ${b.title}</span><button type="button" class="chip danger" onclick="deleteCmsBook(${i})">سڕینەوە</button></div>`).join("");
+  $("cmsSectionsList").innerHTML=(cmsData.sections||[]).map((s,i)=>`
+    <div class="cms-item"><span>${s.icon||"📖"} ${s.title}</span><button type="button" class="chip danger" onclick="deleteCmsSection(${i})">سڕینەوە</button></div>`).join("");
+  renderAiLogs();
+  $("cmsNotifsList").innerHTML=(cmsData.notifications||[]).map((n,i)=>`
+    <div class="cms-item"><span>🔔 ${n.title}</span><button type="button" class="chip danger" onclick="deleteCmsNotif(${i})">سڕینەوە</button></div>`).join("");
+}
+
+window.deleteCmsBook=async i=>{cmsData.books.splice(i,1);renderBossStudioLists();await saveCmsToSupabase();};
+window.deleteCmsSection=async i=>{cmsData.sections.splice(i,1);renderBossStudioLists();await saveCmsToSupabase();};
+window.deleteCmsNotif=async i=>{cmsData.notifications.splice(i,1);renderBossStudioLists();await saveCmsToSupabase();};
+
+$("bossStudioBtn").onclick=()=>{
+  if(!state.currentUser||!state.currentUser.isBoss)return;
+  closeAllSheets();
+  renderBossStudioLists();
+  $("bossStudioSheet").classList.add("on");
+};
+$("closeBossStudioBtn").onclick=closeAllSheets;
+
+$("cmsSaveSettingsBtn").onclick=async()=>{
+  cmsData.settings={
+    appTitle:$("cmsAppTitle").value.trim()||"قورئانی پیرۆز",
+    bismText:$("cmsBismText").value.trim()||"بِسْمِ ٱللَّهِ",
+    footerText:$("cmsFooterText").value.trim()||"by ROVER",
+    showHifz:$("cmsShowHifz").checked,
+    aiKey:$("cmsAiKey")?$("cmsAiKey").value.trim():"",
+    quranCover:(cmsData.settings&&cmsData.settings.quranCover)||"",
+    hifzCover:(cmsData.settings&&cmsData.settings.hifzCover)||"",
+    colors:{
+      bg:$("clrBg").value,bg2:$("clrBg2").value,
+      gold:$("clrGold").value,ink:$("clrInk").value,
+      card:$("clrCard").value,border:$("clrBorder").value
+    }
+  };
+  if(await saveCmsToSupabase())alert("ڕێکخستن و ڕەنگەکان پاشەکەوت کران ✓");
+};
+
+$("cmsResetColorsBtn").onclick=async()=>{
+  cmsData.settings=cmsData.settings||{};
+  cmsData.settings.colors={...DEFAULT_COLORS};
+  renderBossStudioLists();
+  await saveCmsToSupabase();
+};
+
+$("cmsAddBookBtn").onclick=async()=>{
+  const title=$("cmsBookTitle").value.trim(),subtitle=$("cmsBookSub").value.trim(),content=$("cmsBookContent").value.trim();
+  if(!title||!content){alert("تکایە ناوی کتێب و دەقەکە بنووسە.");return;}
+  cmsData.books=cmsData.books||[];
+  cmsData.books.unshift({
+    title,subtitle,content,
+    pos:$("cmsBookPos").value,
+    color:$("cmsBookColor").value,
+    w:Number($("cmsBookW").value)||150,
+    h:Number($("cmsBookH").value)||200,
+    image:pendingBookImg
+  });
+  pendingBookImg="";$("cmsBookImgStatus").textContent="";$("cmsBookImgFile").value="";
+  $("cmsBookTitle").value="";$("cmsBookSub").value="";$("cmsBookContent").value="";
+  renderBossStudioLists();await saveCmsToSupabase();
+};
+
+$("cmsAddSecBtn").onclick=async()=>{
+  const icon=$("cmsSecIcon").value.trim()||"📖",title=$("cmsSecTitle").value.trim(),content=$("cmsSecContent").value.trim();
+  if(!title){alert("تکایە ناوی بەشەکە بنووسە.");return;}
+  cmsData.sections=cmsData.sections||[];
+  cmsData.sections.push({
+    icon,title,type:"custom",content,
+    pos:$("cmsSecPos").value,
+    imgW:Number($("cmsSecImgW").value)||120,
+    imgH:Number($("cmsSecImgH").value)||120,
+    image:pendingSecImg
+  });
+  pendingSecImg="";$("cmsSecImgStatus").textContent="";$("cmsSecImgFile").value="";
+  $("cmsSecTitle").value="";$("cmsSecContent").value="";
+  renderBossStudioLists();await saveCmsToSupabase();
+};
+
+$("quickAddPrayerBtn").onclick=async()=>{
+  cmsData.sections=cmsData.sections||[];
+  cmsData.sections.push({icon:"🕌",title:"کاتی نوێژ (جیهانی)",type:"prayer",content:"auto",pos:$("cmsSecPos").value||"below"});
+  renderBossStudioLists();await saveCmsToSupabase();
+};
+
+$("quickAddAdhkarBtn").onclick=async()=>{
+  cmsData.sections=cmsData.sections||[];
+  cmsData.sections.push({
+    icon:"📿",
+    title:"زکرەکان",
+    type:"adhkar",
+    pos:$("cmsSecPos").value||"below",
+    content:"سُبْحَانَ اللَّهِ|33\nالْحَمْدُ لِلَّهِ|33\nاللَّهُ أَكْبَرُ|33\nلَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ|1\nأَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ|10\nاللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ|10"
+  });
+  renderBossStudioLists();await saveCmsToSupabase();
+};
+
+$("cmsSendNotifBtn").onclick=async()=>{
+  const title=$("cmsNotifTitle").value.trim(),message=$("cmsNotifMsg").value.trim();
+  if(!title||!message){alert("تکایە سەردێڕ و پەیام بنووسە.");return;}
+  cmsData.notifications=cmsData.notifications||[];
+  cmsData.notifications.unshift({title,message,date:new Date().toLocaleDateString("ckb-IQ")});
+  $("cmsNotifTitle").value="";$("cmsNotifMsg").value="";
+  renderBossStudioLists();
+  if(await saveCmsToSupabase())alert("نۆتیفیکەیشن نێردرا بۆ هەمووان 🔔");
+};
+
+loadCmsFromSupabase();
+
+function applyLiveColors(c){
+  const root=document.documentElement.style;
+  root.setProperty("--bg",c.bg);root.setProperty("--bg2",c.bg2);
+  root.setProperty("--gold",c.gold);root.setProperty("--ink",c.ink);
+  root.setProperty("--card",c.card);root.setProperty("--border",c.border);
+  document.body.style.background=`radial-gradient(110% 65% at 50% 0%,${c.bg2},${c.bg} 72%) ${c.bg}`;
+}
+
+window.applyPresetTheme=(bg,bg2,gold,ink,card,border)=>{
+  $("clrBg").value=bg;$("clrBg2").value=bg2;$("clrGold").value=gold;
+  $("clrInk").value=ink;$("clrCard").value=card;$("clrBorder").value=border;
+  applyLiveColors({bg,bg2,gold,ink,card,border});
+};
+
+["clrBg","clrBg2","clrGold","clrInk","clrCard","clrBorder"].forEach(id=>{
+  const el=$(id);
+  if(el)el.addEventListener("input",()=>{
+    applyLiveColors({
+      bg:$("clrBg").value,bg2:$("clrBg2").value,
+      gold:$("clrGold").value,ink:$("clrInk").value,
+      card:$("clrCard").value,border:$("clrBorder").value
+    });
+  });
+});
+
+let pendingPickTarget=null;
+function startPosPicking(target){
+  pendingPickTarget=target;
+  closeAllSheets();
+  document.body.classList.add("picking-pos");
+  $("visualEditLabel").textContent="کلیک لەو شوێنە بکە کە دەتەوێت دایبنێیت 📍";
+  $("visualEditBar").hidden=false;
+}
+$("pickBookPosBtn").onclick=()=>startPosPicking("book");
+$("pickSecPosBtn").onclick=()=>startPosPicking("section");
+
+document.querySelectorAll(".drop-zone").forEach(dz=>{
+  dz.onclick=()=>{
+    const pos=dz.dataset.pos;
+    document.body.classList.remove("picking-pos");
+    $("visualEditBar").hidden=true;
+    if(pendingPickTarget==="book")$("cmsBookPos").value=pos;
+    if(pendingPickTarget==="section")$("cmsSecPos").value=(pos==="shelf"?"below":pos);
+    pendingPickTarget=null;
+    $("bossStudioSheet").classList.add("on");
+  };
+});
+
+function attachResizeHandle(el,onResize){
+  el.classList.add("resizable-item");
+  let handle=el.querySelector(".resize-handle");
+  if(!handle){
+    handle=document.createElement("span");
+    handle.className="resize-handle";
+    handle.textContent="⤢";
+    el.appendChild(handle);
+  }
+  const startDrag=ev=>{
+    if(!document.body.classList.contains("visual-edit"))return;
+    ev.preventDefault();ev.stopPropagation();
+    const pt=ev.touches?ev.touches[0]:ev;
+    const startX=pt.clientX,startY=pt.clientY;
+    const startW=el.offsetWidth,startH=el.offsetHeight;
+    const move=mEv=>{
+      const mp=mEv.touches?mEv.touches[0]:mEv;
+      const newW=Math.max(90,Math.min(340,startW+(startX-mp.clientX)));
+      const newH=Math.max(90,Math.min(420,startH+(mp.clientY-startY)));
+      el.style.width=newW+"px";el.style.height=newH+"px";
+      onResize(Math.round(newW),Math.round(newH));
+    };
+    const end=()=>{
+      window.removeEventListener("mousemove",move);window.removeEventListener("mouseup",end);
+      window.removeEventListener("touchmove",move);window.removeEventListener("touchend",end);
+    };
+    window.addEventListener("mousemove",move);window.addEventListener("mouseup",end);
+    window.addEventListener("touchmove",move,{passive:false});window.addEventListener("touchend",end);
+  };
+  handle.onmousedown=startDrag;
+  handle.ontouchstart=startDrag;
+}
+
+$("visualEditBtn").onclick=()=>{
+  if(!state.currentUser||!state.currentUser.isBoss)return;
+  closeAllSheets();
+  document.body.classList.toggle("visual-edit");
+  const on=document.body.classList.contains("visual-edit");
+  $("visualEditLabel").textContent="چوارچێوەی هەر کتێب/بەشێک ڕابکێشە بۆ گۆڕینی قیاس ⤢";
+  $("visualEditBar").hidden=!on;
+};
+
+$("saveVisualEditBtn").onclick=async()=>{
+  document.body.classList.remove("visual-edit","picking-pos");
+  $("visualEditBar").hidden=true;
+  await saveCmsToSupabase();
+};
+$("cancelVisualEditBtn").onclick=()=>{
+  document.body.classList.remove("visual-edit","picking-pos");
+  $("visualEditBar").hidden=true;
+  applyCmsToUI();
+};
+
+
+$("cmsQuranCoverFile").onchange=e=>{
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  uploadOrCompressCmsImg(f,async url=>{
+    cmsData.settings=cmsData.settings||{};
+    cmsData.settings.quranCover=url;
+    await saveCmsToSupabase();
+    alert("وێنەی بەرگی قورئان دانرا ✓");
+  });
+};
+$("cmsHifzCoverFile").onchange=e=>{
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  uploadOrCompressCmsImg(f,async url=>{
+    cmsData.settings=cmsData.settings||{};
+    cmsData.settings.hifzCover=url;
+    await saveCmsToSupabase();
+    alert("وێنەی بەرگی لەبەرکردن دانرا ✓");
+  });
+};
+$("clearQuranCoverBtn").onclick=async()=>{cmsData.settings=cmsData.settings||{};cmsData.settings.quranCover="";await saveCmsToSupabase();};
+$("clearHifzCoverBtn").onclick=async()=>{cmsData.settings=cmsData.settings||{};cmsData.settings.hifzCover="";await saveCmsToSupabase();};
+
+window.aiCompleteField=async(targetId,titleId,btn)=>{
+  const field=$(targetId),titleEl=$(titleId);
+  const title=titleEl?titleEl.value.trim():"";
+  const current=field.value.trim();
+  if(!title&&!current){alert("تکایە سەرەتا ناونیشانێک یان چەند وشەیەک بنووسە.");return;}
+  const orig=btn.textContent;
+  btn.disabled=true;btn.textContent="AI خەریکی نووسینە... ✨";
+  const prompt=`تۆ یاریدەدەری نووسینی زیرەکیت بۆ ئەپێکی قورئان و ئیسلامی بە زمانی کوردی سۆرانی. ئەم دەقە بە شێوەیەکی جوان، ڕوون و بەسوود تەواو بکە (تەنها دەقە تەواوکراوەکە بنووسە بێ پێشەکی):\nناونیشان: ${title}\nدەقی سەرەتایی: ${current}`;
+  try{
+    const key=(cmsData.settings&&cmsData.settings.aiKey)||"AQ.Ab8RN6JE2HnhlGblYiM__SMhOfelGqqPrk2F7EbbzhiICMoacg";
+    let result="";
+    if(key){
+      const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(key)}`,{
+        method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})
+      });
+      const j=await r.json();
+      result=j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts[0].text||"";
+    }else{
+      const r=await fetch(`https://text.pollinations.ai/${encodeURIComponent(prompt)}`);
+      if(r.ok)result=await r.text();
+    }
+    if(result){
+      field.value=current?(current+"\n"+result.trim()):result.trim();
+    }else{
+      alert("نەتوانرا لە AI وەڵام بهێنرێت. دەتوانیت کلیلی Gemini API لە ڕێکخستنەکان دابنێیت.");
+    }
+  }catch(e){
+    alert("کێشە لە پەیوەندی AI: "+(e.message||""));
+  }finally{
+    btn.disabled=false;btn.textContent=orig;
+  }
+};
+
+
+function getAiStoreKey(){
+  const u=state.currentUser;
+  return "nur_rover_ai_hist_"+(u?(u.id||u.pass||"guest"):"guest");
+}
+let aiChatHistory=[];
+
+function loadAiHistory(){
+  aiChatHistory=JSON.parse(localStorage.getItem(getAiStoreKey())||"[]");
+  const box=$("aiChatBox");if(!box)return;
+  box.innerHTML="";
+  if(!aiChatHistory.length){
+    appendAiBubble("bot"," بەخێر بێت. من ROVER Ai ✨ئامادەم بۆ وەڵامی هەموو پرسیارەکەنت  باشترین وەڵامت پێ دەدەم  ");
+  }else{
+    aiChatHistory.forEach(m=>appendAiBubble(m.role==="user"?"user":"bot",m.text));
+  }
+}
+
+function saveAiHistory(){
+  try{localStorage.setItem(getAiStoreKey(),JSON.stringify(aiChatHistory.slice(-40)));}catch(e){}
+}
+
+function appendAiBubble(role,text){
+  const box=$("aiChatBox");if(!box)return;
+  const div=document.createElement("div");
+  div.className="ai-msg "+role;
+  div.textContent=text;
+  box.appendChild(div);
+  box.scrollTop=box.scrollHeight;
+}
+
+async function saveAiChatLog(userMsg,aiReply){
+  const u=state.currentUser||{displayName:"میوان",pass:""};
+  const entry={
+    user_name:u.displayName||u.rawName||"میوان",
+    user_pass:u.isBoss?"ROVER":(u.pass||""),
+    user_msg:userMsg,
+    ai_reply:aiReply,
+    image_url:"",
+    created_at:new Date().toISOString()
+  };
+  const localLogs=JSON.parse(localStorage.getItem("nur_ai_logs")||"[]");
+  localLogs.unshift(entry);
+  try{localStorage.setItem("nur_ai_logs",JSON.stringify(localLogs.slice(0,100)));}catch(e){}
+  if(sb){
+    try{await sb.from("quran_ai_chats").insert([entry]);}catch(e){}
+  }
+}
+
+$("roverAiBtn").onclick=()=>{
+  closeAllSheets();
+  loadAiHistory();
+  showSection("roverAi");
+};
+$("aiBackBtn").onclick=()=>showSection("home");
+$("aiNewChatBtn").onclick=()=>{
+  aiChatHistory=[];
+  saveAiHistory();
+  loadAiHistory();
+};
+
+function localSmartReply(q,mode="short"){
+  const s=q.toLowerCase().trim();
+  if(/^(slaw|sllaw|سڵاو|سلاو|سلام|السلام|hi|hello|hey)/.test(s)){
+    if(/choni|چۆن|باش|bash/.test(s))return "سڵاو! زۆر سوپاس، من باشم و ٢٤ کاتژمێر ئامادەم یارمەتیت بدەم. چ پرسیارێکت هەیە؟";
+    if(/hi|hello|hey/.test(s))return "Hello! I am ROVER AI. How can I help you today?";
+    if(/السلام|سلام/.test(s))return "وعليكم السلام ورحمة الله وبركاته! أهلاً بك، كيف يمكنني مساعدتك؟";
+    return "سڵاو! بەخێربێیت بۆ ROVER AI ✨ چۆن دەتوانم یارمەتیت بدەم؟";
+  }
+  if(/choni|چۆنی|چۆنیت|حالت|باشیت/.test(s))return "سوپاس بۆ خودا زۆر باشم! تۆ چۆنیت؟ هەر پرسیارێکت هەیە فەرموو.";
+  if(/ناوت|who are you|ما اسمك/.test(s))return "من ROVER AIـم، یاریدەدەری زیرەکی تۆم.";
+  return "";
+}
+
+async function fetchFastAiAnswer(question,mode){
+  const styleRule="Give a clear, smart, well-structured, and direct answer. Explain clearly without unnecessary filler.";
+  const sysPrompt=`You are ROVER AI, an intelligent, accurate, warm assistant available 24/7. Always reply in the exact same language the user wrote in (Kurdish Sorani, Latin Kurdish, Arabic, English, etc.). ${styleRule} STRICT RULE: Never mention any website secrets, source code, database, API keys, passwords, or internal setup.`;
+
+  const key=(cmsData.settings&&cmsData.settings.aiKey)||"AQ.Ab8RN6JE2HnhlGblYiM__SMhOfelGqqPrk2F7EbbzhiICMoacg";
+  if(key){
+    const rawHist=aiChatHistory.slice(-8).filter(m=>m&&m.text);
+    const contents=[];
+    for(const m of rawHist){
+      const rRole=m.role==="user"?"user":"model";
+      if(contents.length&&contents[contents.length-1].role===rRole){
+        contents[contents.length-1].parts[0].text+="\n"+m.text;
+      }else{
+        contents.push({role:rRole,parts:[{text:m.text}]});
+      }
+    }
+    if(!contents.length||contents[contents.length-1].role!=="user"){
+      contents.push({role:"user",parts:[{text:question}]});
+    }
+    const safetySettings=[
+      {category:"HARM_CATEGORY_HARASSMENT",threshold:"BLOCK_ONLY_HIGH"},
+      {category:"HARM_CATEGORY_HATE_SPEECH",threshold:"BLOCK_ONLY_HIGH"},
+      {category:"HARM_CATEGORY_SEXUALLY_EXPLICIT",threshold:"BLOCK_ONLY_HIGH"},
+      {category:"HARM_CATEGORY_DANGEROUS_CONTENT",threshold:"BLOCK_ONLY_HIGH"}
+    ];
+    for(const mdl of ["gemini-2.0-flash","gemini-2.5-flash"]){
+      try{
+        const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${mdl}:generateContent?key=${encodeURIComponent(key)}`,{
+          method:"POST",headers:{"Content-Type":"application/json"},
+          body:JSON.stringify({systemInstruction:{parts:[{text:sysPrompt}]},contents,safetySettings})
+        });
+        const j=await r.json();
+        const cand=j.candidates&&j.candidates[0];
+        const txt=cand&&cand.content&&cand.content.parts&&cand.content.parts[0]&&cand.content.parts[0].text||"";
+        if(txt)return txt.trim();
+        if(cand&&cand.finishReason==="SAFETY"){
+          return "من لێرەم بۆ یارمەتیدانت بە ڕێز و خۆشەویستییەوە ✨ چۆن دەتوانم هاوکاریت بکەم؟";
+        }
+      }catch(e){}
+    }
+  }
+
+  const withTimeout=(promise,ms=6500)=>Promise.race([
+    promise,
+    new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")),ms))
+  ]);
+
+  const tryPost=async()=>{
+    const messages=[{role:"system",content:sysPrompt},{role:"user",content:question}];
+    const r=await withTimeout(fetch("https://text.pollinations.ai/openai",{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({model:"openai",messages})
+    }));
+    if(!r.ok)throw new Error("post fail");
+    const j=await r.json();
+    const t=j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content||"";
+    if(!t)throw new Error("empty");
+    return t.trim();
+  };
+
+  const tryGet=async()=>{
+    const p=sysPrompt+"\nQuestion: "+question+"\nAnswer:";
+    const r=await withTimeout(fetch(`https://text.pollinations.ai/${encodeURIComponent(p)}`));
+    if(!r.ok)throw new Error("get fail");
+    const t=await r.text();
+    if(!t)throw new Error("empty");
+    return t.trim();
+  };
+
+  return await Promise.any([tryPost(),tryGet()]);
+}
+
+async function sendRoverAiMessage(){
+  const inp=$("aiUserInput");
+  const msg=inp.value.trim();
+  if(!msg)return;
+  inp.value="";
+  appendAiBubble("user",msg);
+  aiChatHistory.push({role:"user",text:msg});
+  saveAiHistory();
+  $("aiSendBtn").disabled=true;
+
+  const quick=localSmartReply(msg);
+  if(quick){
+    aiChatHistory.push({role:"bot",text:quick});
+    saveAiHistory();
+    appendAiBubble("bot",quick);
+    await saveAiChatLog(msg,quick);
+    $("aiSendBtn").disabled=false;
+    return;
+  }
+
+  const box=$("aiChatBox");
+  const botDiv=document.createElement("div");
+  botDiv.className="ai-msg bot";
+  botDiv.textContent="✨ ...";
+  box.appendChild(botDiv);
+  box.scrollTop=box.scrollHeight;
+
+  try{
+    const ans=await fetchFastAiAnswer(msg,"direct");
+    botDiv.textContent=ans;
+    aiChatHistory.push({role:"bot",text:ans});
+    saveAiHistory();
+    await saveAiChatLog(msg,ans);
+  }catch(e){
+    botDiv.textContent="ببورە، لەم ساتەدا هێڵی ئینتەرنێت یان سێرڤەر وەڵامی نەدایەوە. تکایە دووبارە  پرسیار بکە.";
+  }finally{
+    $("aiSendBtn").disabled=false;
+    box.scrollTop=box.scrollHeight;
+  }
+}
+
+$("aiSendBtn").onclick=sendRoverAiMessage;
+$("aiUserInput").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();sendRoverAiMessage();}};
+
+async function renderAiLogs(){
+  const box=$("aiLogsList");
+  if(!box)return;
+  box.innerHTML=`<p class="note">چاوەڕوان بە...</p>`;
+  let logs=JSON.parse(localStorage.getItem("nur_ai_logs")||"[]");
+  if(sb){
+    try{
+      const {data,error}=await sb.from("quran_ai_chats").select("*").order("created_at",{ascending:false}).limit(100);
+      if(!error&&Array.isArray(data))logs=data;
+    }catch(e){}
+  }
+  box.innerHTML=logs.length?logs.map(l=>`
+    <div class="cms-item" style="flex-direction:column;align-items:flex-start;gap:6px">
+      <div style="display:flex;justify-content:space-between;width:100%;font-size:12px;color:var(--gold)">
+        <strong>${l.user_name||"بەکارهێنەر"}</strong>
+        <span>${l.created_at?new Date(l.created_at).toLocaleString("ckb-IQ"):""}</span>
+      </div>
+      <div><strong style="color:#93c5fd">پرسیار:</strong> ${l.user_msg||""}</div>
+      <div><strong style="color:#86efac">ROVER AI:</strong> ${l.ai_reply||""}</div>
+    </div>`).join(""):`<p class="note">هێشتا هیچ چاتێک تۆمار نەکراوە.</p>`;
+}
+
+$("refreshAiLogsBtn").onclick=renderAiLogs;
 
 init();
 </script>
